@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — A district number has to match exactly
+
+"6" used to match district 16 and district 60. "District 6" matched nobody, because the word district is not stored. A number now matches that district only, and the word district is ignored. House district numbers start over in each county, so the page says to choose the county too.
+
 ## 2026-12-02 — Legislators use the same kind of search as bills
 
 The form is a labeled search, a chamber, and a county, then Search. County is a list because Rockingham and Belknap are counties, and a person will not guess that word. A district number goes in the search box, and it stays a box because House district 22 and Senate district 22 are different. A single-letter middle name is shown with a period. The roster is not consistent about that, and the page is.

@@ -11,6 +11,7 @@ import { addDays, chamberName, formatDay, formatSpan, formatWhen, generalLabel, 
 import { describeBill, hearingFactLabel, lifeLabel, readDocketLine } from "./plain";
 import { partyMark, sponsorSide } from "./side";
 import { formatPerson } from "./name";
+import { memberMatches, memberTerms } from "./member-query";
 import { compareBills } from "./sort";
 import type { Outcome } from "./plain";
 import type {
@@ -344,17 +345,12 @@ export function searchHearings(query: HearingSearch) {
 }
 
 export function searchMembers(query: { q: string; chamber: string; county: string; page: number }) {
-  const terms = query.q
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean);
+  const terms = memberTerms(query.q);
   const county = query.county.toLowerCase();
   const matched = members.filter((member) => {
     if (query.chamber && member.chamber !== query.chamber) return false;
     if (county && member.county.toLowerCase() !== county) return false;
-    if (!terms.length) return true;
-    const hay = `${member.name} ${formatPerson(member.name)} ${member.county} ${member.city} ${member.party} ${member.district}`.toLowerCase();
-    return terms.every((term) => hay.includes(term));
+    return memberMatches(member, terms, formatPerson(member.name));
   });
   matched.sort(
     (a, b) => a.last.localeCompare(b.last, "en", { sensitivity: "base" }) || a.name.localeCompare(b.name, "en", { sensitivity: "base" }),
