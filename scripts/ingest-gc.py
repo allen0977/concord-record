@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 import urllib.request
 from html import unescape
 from collections import Counter, defaultdict
@@ -157,9 +158,18 @@ def fetch(url: str, data: bytes | None = None, headers: dict | None = None) -> b
     h = {"User-Agent": UA, "Accept": "*/*"}
     if headers:
         h.update(headers)
-    req = urllib.request.Request(url, data=data, headers=h)
-    with urllib.request.urlopen(req, timeout=90) as res:
-        return res.read()
+    last: Exception | None = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, data=data, headers=h)
+            with urllib.request.urlopen(req, timeout=90) as res:
+                return res.read()
+        except Exception as exc:
+            last = exc
+            if attempt == 2:
+                raise
+            time.sleep(2 * (attempt + 1))
+    raise last if last else RuntimeError(url)
 
 
 def dump(name: str) -> list[str]:
@@ -263,16 +273,27 @@ def fetch_detail(event_id: str, et: str) -> dict:
         f"{BASE}/house/schedule/eventDetails.aspx?event={event_id}&et={et}",
         f"{BASE}/senate/schedule/eventDetails.aspx?event={event_id}&et={et}",
     ]
+    labels = (
+        "pageBody_lblDate",
+        "pageBody_lblTime",
+        "pageBody_lblETime",
+        "pageBody_lblBuilding",
+        "pageBody_lblRoom",
+        "pageBody_lblEvent",
+    )
     html = ""
     official = urls[0]
+    best = -1
     for url in urls:
         try:
-            html = fetch(url).decode("utf-8", "replace")
+            candidate = fetch(url).decode("utf-8", "replace")
         except Exception:
             continue
-        if span(html, "pageBody_lblEvent") or "pageBody_lblDate" in html:
+        score = sum(1 for element_id in labels if span(candidate, element_id))
+        if score > best:
+            best = score
+            html = candidate
             official = url
-            break
     rows = []
     for time, number, title in re.findall(
         r"<tr[^>]*>\s*<td[^>]*>(.*?)</td>\s*<td[^>]*>.*?>(.*?)</a>\s*</td>\s*<td[^>]*>(.*?)</td>",
