@@ -14,7 +14,7 @@ export const Route = createFileRoute("/member/$personId")({
     <div>
       <h1 className="font-serif text-3xl font-medium">That member is not on the current roster.</h1>
       <Link to="/members" search={{ q: "" }} className="mt-4 inline-block text-accent">
-        Back to members
+        Back to legislators
       </Link>
     </div>
   ),
@@ -29,7 +29,7 @@ function MemberPage() {
     <article>
       <p className="text-sm">
         <Link to="/members" search={{ q: "" }} className="font-medium text-accent">
-          Members
+          Legislators
         </Link>
       </p>
       <h1 className="mt-3 font-serif text-4xl font-medium tracking-tight">{member.name}</h1>

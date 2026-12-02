@@ -12,7 +12,7 @@ export const Route = createFileRoute("/hearings")({
   }),
   loaderDeps: ({ search }) => search,
   loader: ({ deps }) => loadHearings({ data: deps }),
-  head: () => ({ meta: [{ title: "Hearings · Concord Record" }] }),
+  head: () => ({ meta: [{ title: "Past hearings · Concord Record" }] }),
   component: HearingsPage,
 });
 
@@ -23,9 +23,9 @@ function HearingsPage() {
   return (
     <div>
       <PageIntro
-        kicker="Hearings"
-        title="What the committees actually took up."
-        lede="Each line was pulled out of the docket, so it stays after the official calendar rolls forward. Search a topic, a bill number, or a room."
+        kicker="Past hearings"
+        title="What committees already heard."
+        lede="These hearings already happened. They stay here after the official calendar moves on. To attend one, use Speak."
       />
       <form
         key={JSON.stringify(search)}

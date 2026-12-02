@@ -33,7 +33,7 @@ function BillsPage() {
       <PageIntro
         kicker="Bills"
         title="One page for the bill, not six."
-        lede="The list opens on bills that are still moving. Laws and bills that died are one switch away. The 2026 table has official titles. 2025 is still here as docket text."
+        lede="The list opens on bills that are still moving. Each row is one sentence about where that bill stands. A switch shows laws and bills that already died."
       />
       <BillFilters key={JSON.stringify({ ...search, page: 1 })} search={search} facets={data.facets} />
 

@@ -4,6 +4,18 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — The menu names the job, and Schedule leaves it
+
+The home cards already said "Where you can still speak" and "What happened this week." The menu said Upcoming, Hearings, Schedule, and Members. A newcomer cannot tell Hearings from Schedule, and Members does not mean "who represents my town."
+
+The menu is now Speak, This week, Bills, Past hearings, and Legislators. The routes did not move. Speak is still `/upcoming`. Past hearings is still `/hearings`. Legislators is still `/members`.
+
+Schedule stays at `/schedule` and is linked from the home page as "Boards and commissions." It is not in the menu, because it is mostly boards and it sat beside Hearings as if it were the same list. Citizens Count and GovTrack do not put two calendars in the top menu. A hearing you can attend is Speak. A hearing that already happened is Past hearings.
+
+Each of those pages says, in one or two sentences, what the list is and what it is not. Speak points at Past hearings. Past hearings points at Speak. Legislators says a town search matches a mailing address. The home page has a card, "Who represents my town," that leaves the site for Citizens Count.
+
+Do not put Schedule back in the menu, and do not rename these to the filing-cabinet words.
+
 ## 2026-12-02 — Sign-in forms are links, not prefilled forms
 
 The House remote testimony page requires an account before it shows a bill. The Senate form is an ASP.NET postback. Its bill dropdown stays disabled until a hearing date is chosen. Sending `?bill=HB112` does not select a bill.

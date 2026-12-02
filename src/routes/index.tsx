@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageIntro, controlClass } from "@/components/shell";
 import { loadHome } from "@/lib/legislature/api";
+import { CITIZENS_TOWN } from "@/lib/legislature/civic";
 
 export const Route = createFileRoute("/")({
   loader: () => loadHome(),
@@ -15,14 +16,14 @@ function Home() {
       <PageIntro
         kicker="House and Senate, kept"
         title="What they are meeting about, without the scavenger hunt."
-        lede="The General Court site shows about a week of the calendar and hides the docket behind another click. This record keeps the bills, the hearing lines, and the published schedule in one place."
+        lede="Bills, hearings, and what changed, in one place. The official site keeps about a week of the calendar and puts the rest behind another click."
       />
 
       <form action="/bills" method="get" className="rounded-3xl border border-line bg-raised p-4 sm:p-5">
         <input type="hidden" name="year" value="all" />
         <input type="hidden" name="moving" value="all" />
         <label className="block text-sm font-medium" htmlFor="home-q">
-          Search bills, sponsors, or docket text
+          Search a bill, a topic, or a name
         </label>
         <div className="mt-2 flex flex-col gap-2 sm:flex-row">
           <input id="home-q" name="q" placeholder="Education, HB 112, a sponsor's name" className={controlClass} />
@@ -41,12 +42,16 @@ function Home() {
           <p className="font-medium">What happened this week</p>
           <p className="mt-1 text-sm text-muted">The last seven days of bill actions. If none are recorded, it shows the newest week instead.</p>
         </Link>
+        <a href={CITIZENS_TOWN} className="rounded-3xl border border-line bg-raised px-4 py-4 hover:border-accent sm:col-span-2" target="_blank" rel="noreferrer">
+          <p className="font-medium">Who represents my town</p>
+          <p className="mt-1 text-sm text-muted">Not this site. Citizens Count matches a town, including cities that are split into wards.</p>
+        </a>
       </div>
 
       <dl className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <Stat label="Bills with titles" value={data.meta.titledBillCount.toLocaleString()} note="2026 session table" />
-        <Stat label="Hearings kept" value={data.meta.hearingCount.toLocaleString()} note="Parsed from the docket" />
-        <Stat label="Still on the calendar" value={data.upcomingCount.toLocaleString()} note="Official short window" />
+        <Stat label="Bills with titles" value={data.meta.titledBillCount.toLocaleString()} note="2026 session" />
+        <Stat label="Past hearings" value={data.meta.hearingCount.toLocaleString()} note="Already happened" />
+        <Stat label="On the short calendar" value={data.upcomingCount.toLocaleString()} note="Mostly boards" />
       </dl>
 
       <section className="mt-10">
@@ -78,9 +83,9 @@ function Home() {
       <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
         <section>
           <div className="mb-4 flex items-end justify-between">
-            <h2 className="font-serif text-2xl font-medium tracking-tight">On the calendar</h2>
+            <h2 className="font-serif text-2xl font-medium tracking-tight">Boards and commissions</h2>
             <Link to="/schedule" className="text-sm font-medium text-accent">
-              Full schedule
+              Full list
             </Link>
           </div>
           {data.upcoming.length === 0 ? (
@@ -101,7 +106,7 @@ function Home() {
           <div className="mb-4 flex items-end justify-between">
             <h2 className="font-serif text-2xl font-medium tracking-tight">Recently touched</h2>
             <Link to="/hearings" search={{ q: "", topic: "", kind: "", page: 1 }} className="text-sm font-medium text-accent">
-              Hearing archive
+              Past hearings
             </Link>
           </div>
           <ul className="divide-y divide-line rounded-3xl border border-line bg-raised">

@@ -5,7 +5,7 @@ import { CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN } from "@/lib/legislatu
 
 export const Route = createFileRoute("/upcoming")({
   loader: () => loadUpcoming(),
-  head: () => ({ meta: [{ title: "Upcoming · Concord Record" }] }),
+  head: () => ({ meta: [{ title: "Speak · Concord Record" }] }),
   component: UpcomingPage,
 });
 
@@ -16,9 +16,9 @@ function UpcomingPage() {
   return (
     <div>
       <PageIntro
-        kicker="Upcoming"
+        kicker="Speak"
         title="Where you can still speak."
-        lede="Bill hearings dated today or later. A public hearing is where you can testify. An executive session is where the committee votes, and you can watch."
+        lede="Bill hearings dated today or later. A public hearing is where you can testify. An executive session is where the committee votes, and you can watch. Hearings that already happened are under Past hearings."
       />
       <p className="mb-8 max-w-3xl text-sm text-muted">
         To register support or opposition, use the{" "}

@@ -15,7 +15,7 @@ function WeekPage() {
     <div>
       <PageIntro
         kicker="This week"
-        title="What changed."
+        title="What happened this week."
         lede={
           data.usingLatest
             ? `Nothing is dated in the last seven days. The newest action in this record is ${data.newestAction}, so this page shows ${data.span} instead.`

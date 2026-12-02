@@ -14,9 +14,9 @@ function SchedulePage() {
   return (
     <div>
       <PageIntro
-        kicker="Schedule"
-        title="The published calendar, with the room still attached."
-        lede="House and Senate calendars only keep a short window, and right now that window is mostly statutory commissions rather than standing-committee bill hearings. Rooms and buildings are saved with each entry. Older bill hearings live in the hearing archive."
+        kicker="Boards and commissions"
+        title="The short official calendar."
+        lede="Most of what is published here is a board or a commission, not a hearing on a bill. Hearings you can still attend are on Speak. Hearings that already happened are on Past hearings."
       />
       <MeetingList title="Upcoming" meetings={data.upcoming} empty="Nothing dated today or later in the published window." />
       <div className="mt-10">

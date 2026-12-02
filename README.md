@@ -51,14 +51,14 @@ The ingest reads the public dump at `https://gc.nh.gov/dynamicdatadump/` plus th
 
 ## Pages
 
-- **Home.** Search, then two doors: where you can still speak, and what changed. Topics below count bills that are still moving.
+- **Home.** Search, then three doors: where you can still speak, what changed, and who represents your town. The town card leaves the site for Citizens Count. Topics below count bills that are still moving. Boards and commissions are lower on the page, not in the menu.
 - **This week** (`/week`). Bills whose last action falls in the last seven days. Signed, vetoed, or ended bills are listed first. If nothing is dated in those seven days, the page says so and shows the newest week in the record instead. It must not pretend that older week is this week.
-- **Upcoming** (`/upcoming`). Bill hearings dated today or later. A public hearing is where someone can testify. An executive session is where the committee votes and the public watches. If none are dated today or later, say Concord is quiet. Boards and commissions on the official calendar are listed under that, and labeled as not bill hearings.
+- **Speak** (`/upcoming`). Bill hearings dated today or later. A public hearing is where someone can testify. An executive session is where the committee votes and the public watches. If none are dated today or later, say Concord is quiet. The page points to Past hearings for the ones that already happened.
 - **Bills.** Default filter is bills that are still moving. "All" shows the rest. Committee names repeat across chambers, so the menu groups House and Senate, and choosing a chamber filters the list.
 - **Bill.** One sentence, the facts, sponsors, hearings, and the docket newest-first. The gray text is the official line. Dotted words are codes.
-- **Hearings.** The archive parsed out of the docket, not the short official calendar.
-- **Schedule.** The published House and Senate calendar. Mostly boards and commissions. Not the same list as hearings.
-- **Members.** Roster joined to sponsored bills. A town search matches the mailing city on the roster.
+- **Past hearings** (`/hearings`). The archive parsed out of the docket, not the short official calendar. The page says these already happened.
+- **Boards and commissions** (`/schedule`). The published House and Senate calendar. Not in the top menu. Not the same list as hearings.
+- **Legislators** (`/members`). Roster joined to sponsored bills. A town search matches the mailing city, and the page says so.
 
 ## Status sentences
 

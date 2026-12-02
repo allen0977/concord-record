@@ -9,7 +9,7 @@ export const Route = createFileRoute("/members")({
   }),
   loaderDeps: ({ search }) => search,
   loader: ({ deps }) => loadMembers({ data: deps.q }),
-  head: () => ({ meta: [{ title: "Members · Concord Record" }] }),
+  head: () => ({ meta: [{ title: "Legislators · Concord Record" }] }),
   component: MembersPage,
 });
 
@@ -20,9 +20,9 @@ function MembersPage() {
   return (
     <div>
       <PageIntro
-        kicker="Members"
+        kicker="Legislators"
         title="Who filed it."
-        lede="The current House and Senate roster, joined to the bills they sponsored. Search a name, town, or county."
+        lede="The current House and Senate. Search a name to see the bills they sponsored. A town often matches the State House, where their mail goes, not the town they represent."
       />
       <p className="mb-6 max-w-3xl text-sm text-muted">
         A town search here matches the mailing address, which is often the State House.{" "}
@@ -35,7 +35,7 @@ function MembersPage() {
         <label className="sr-only" htmlFor="member-q">
           Search members
         </label>
-        <input id="member-q" name="q" defaultValue={search.q} placeholder="Name, town, or county" className={controlClass} />
+        <input id="member-q" name="q" defaultValue={search.q} placeholder="A legislator's name" className={controlClass} />
         <button type="submit" className="inline-flex h-11 items-center justify-center rounded-lg bg-accent px-5 font-medium text-accent-fg">
           Search
         </button>

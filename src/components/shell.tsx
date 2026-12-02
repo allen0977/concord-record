@@ -3,11 +3,10 @@ import { formatWhen } from "@/lib/legislature/format";
 
 const LINKS = [
   { to: "/week", label: "This week" },
-  { to: "/upcoming", label: "Upcoming" },
+  { to: "/upcoming", label: "Speak" },
   { to: "/bills", label: "Bills" },
-  { to: "/hearings", label: "Hearings" },
-  { to: "/schedule", label: "Schedule" },
-  { to: "/members", label: "Members" },
+  { to: "/hearings", label: "Past hearings" },
+  { to: "/members", label: "Legislators" },
 ] as const;
 
 export function Shell({
