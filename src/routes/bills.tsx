@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Field, lifeClass, PageIntro, Pager, SideMark, controlClass } from "@/components/shell";
 import { loadBills } from "@/lib/legislature/api";
 import type { BillSearch } from "@/lib/legislature/types";
@@ -39,7 +39,7 @@ function BillsPage() {
       <BillFilters key={JSON.stringify({ ...search, page: 1 })} search={search} facets={data.facets} />
 
       <div className="mt-6">
-        <BillsPager search={search} page={data.page} pages={data.pages} total={data.total} />
+        <BillsPager search={search} page={data.page} pages={data.pages} total={data.total} showOrder />
       </div>
 
       {data.items.length === 0 ? (
@@ -109,6 +109,7 @@ function BillFilters({
 
   return (
     <form action="/bills" method="get" className="grid grid-cols-1 gap-3 rounded-3xl border border-line bg-raised p-4 sm:grid-cols-2 lg:grid-cols-3">
+      <input type="hidden" name="sort" value={search.sort} />
       <div className="sm:col-span-2 lg:col-span-3">
         <Field label="Search">
           <input name="q" defaultValue={search.q} placeholder="School funding, a bill number, a name" className={controlClass} />
@@ -172,12 +173,6 @@ function BillFilters({
           })}
         </select>
       </Field>
-      <Field label="Order">
-        <select name="sort" defaultValue={search.sort} className={controlClass}>
-          <option value="recent">Latest action</option>
-          <option value="number">Bill number</option>
-        </select>
-      </Field>
       <div className="flex items-end">
         <button type="submit" className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-accent px-4 font-medium text-accent-fg">
           Apply
@@ -194,13 +189,25 @@ function keptCommittee(committees: { code: string; chamber: string }[], chamber:
   return committees.some((item) => item.code === committee && item.chamber === allowed) ? committee : "";
 }
 
-function BillsPager({ search, page, pages, total }: { search: BillSearch; page: number; pages: number; total: number }) {
+function BillsPager({
+  search,
+  page,
+  pages,
+  total,
+  showOrder,
+}: {
+  search: BillSearch;
+  page: number;
+  pages: number;
+  total: number;
+  showOrder?: boolean;
+}) {
   return (
     <Pager
       page={page}
       pages={pages}
       total={total}
-      detail={search.sort === "number" ? "bill number" : "latest action"}
+      aside={showOrder ? <OrderControl search={search} /> : undefined}
       previous={
         page > 1 ? (
           <Link to="/bills" search={{ ...search, page: page - 1 }} className={pageLink}>
@@ -216,5 +223,25 @@ function BillsPager({ search, page, pages, total }: { search: BillSearch; page: 
         ) : undefined
       }
     />
+  );
+}
+
+function OrderControl({ search }: { search: BillSearch }) {
+  const navigate = useNavigate();
+  return (
+    <label className="flex items-center gap-2 text-sm text-muted">
+      Order
+      <select
+        className={`${controlClass} w-auto`}
+        value={search.sort}
+        onChange={(event) => {
+          const sort = event.target.value === "number" ? "number" : "recent";
+          void navigate({ to: "/bills", search: { ...search, sort, page: 1 } });
+        }}
+      >
+        <option value="recent">Latest action</option>
+        <option value="number">Bill number</option>
+      </select>
+    </label>
   );
 }

@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — Order sits with the page buttons, not in the filter
+
+Changing the order is not a search. The control is on the same row as Previous and Next, and it takes effect as soon as it changes. Apply keeps whatever order is already chosen. The bottom of a long list has the page buttons only.
+
 ## 2026-12-02 — Bills can be ordered two ways
 
 The bill list defaults to the latest docket line. The count says so. The other order is bill number, so a committee list reads HB 2 before HB 10. An exact bill number still comes first either way. Past hearings, Speak, and This week stay in time order and have no sort control.
