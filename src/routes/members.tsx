@@ -2,13 +2,14 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Offsite, Field, PageIntro, PageWord, Pager, SearchMark, SideMark, controlClass } from "@/components/shell";
 import { loadMembers } from "@/lib/legislature/api";
 import { CITIZENS_TOWN } from "@/lib/legislature/civic";
+import { asQuery } from "@/lib/legislature/query";
 
 const pageLink = "inline-flex h-11 items-center rounded-lg border border-line bg-raised px-3 font-medium";
 const pageNext = "inline-flex h-11 items-center rounded-lg bg-accent px-3 font-medium text-accent-fg";
 
 export const Route = createFileRoute("/members")({
   validateSearch: (search: Record<string, unknown>) => ({
-    q: typeof search.q === "string" ? search.q : "",
+    q: asQuery(search.q, 120),
     chamber: search.chamber === "H" || search.chamber === "S" ? search.chamber : "",
     county: typeof search.county === "string" ? search.county : "",
     page: Math.max(1, Math.floor(Number(search.page)) || 1),

@@ -2,10 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { BillNumber, Field, PageIntro, PageWord, Pager, SearchMark, SideMark, controlClass } from "@/components/shell";
 import { loadHearings } from "@/lib/legislature/api";
 import type { HearingSearch } from "@/lib/legislature/types";
+import { asQuery } from "@/lib/legislature/query";
 
 export const Route = createFileRoute("/hearings")({
   validateSearch: (search: Record<string, unknown>): HearingSearch => ({
-    q: typeof search.q === "string" ? search.q : "",
+    q: asQuery(search.q, 200),
     topic: typeof search.topic === "string" ? search.topic : "",
     kind: search.kind === "hearing" || search.kind === "executive" || search.kind === "work" ? search.kind : "",
     page: Math.max(1, Math.floor(Number(search.page)) || 1),

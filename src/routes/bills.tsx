@@ -3,13 +3,14 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { BillNumber, ChamberWord, Field, lifeClass, PageIntro, PageWord, Pager, SearchMark, SideMark, controlClass } from "@/components/shell";
 import { loadBills } from "@/lib/legislature/api";
 import type { BillSearch } from "@/lib/legislature/types";
+import { asQuery } from "@/lib/legislature/query";
 
 const pageLink = "inline-flex h-11 items-center rounded-lg border border-line bg-raised px-3 font-medium";
 const pageNext = "inline-flex h-11 items-center rounded-lg bg-accent px-3 font-medium text-accent-fg";
 
 export const Route = createFileRoute("/bills")({
   validateSearch: (search: Record<string, unknown>): BillSearch => ({
-    q: typeof search.q === "string" ? search.q : "",
+    q: asQuery(search.q, 200),
     topic: typeof search.topic === "string" ? search.topic : "",
     chamber: search.chamber === "H" || search.chamber === "S" ? search.chamber : "",
     status: typeof search.status === "string" ? search.status : "",

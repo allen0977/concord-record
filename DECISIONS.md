@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — A number in the search box is still text
+
+The address bar reads a bare 6 as a number, and the page was throwing that away. The search then showed everyone, which is why Abbas appeared for a district he is not in. A typed number is kept, on legislators, bills, and past hearings.
+
 ## 2026-12-02 — A district number has to match exactly
 
 "6" used to match district 16 and district 60. "District 6" matched nobody, because the word district is not stored. A number now matches that district only, and the word district is ignored. House district numbers start over in each county, so the page says to choose the county too.

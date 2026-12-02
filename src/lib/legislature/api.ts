@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { asQuery } from "./query";
 import type { BillSearch, HearingSearch } from "./types";
 
 function billSearch(input: unknown): BillSearch {
@@ -8,7 +9,7 @@ function billSearch(input: unknown): BillSearch {
   const year = search.year === "2025" || search.year === "all" ? search.year : "2026";
   const moving = search.moving === "all" ? "all" : "moving";
   return {
-    q: typeof search.q === "string" ? search.q.slice(0, 200) : "",
+    q: asQuery(search.q, 200),
     topic: typeof search.topic === "string" ? search.topic.slice(0, 80) : "",
     chamber,
     status: typeof search.status === "string" ? search.status.slice(0, 8) : "",
@@ -25,7 +26,7 @@ function hearingSearch(input: unknown): HearingSearch {
   const page = Number(search.page);
   const kind = search.kind === "hearing" || search.kind === "executive" || search.kind === "work" ? search.kind : "";
   return {
-    q: typeof search.q === "string" ? search.q.slice(0, 200) : "",
+    q: asQuery(search.q, 200),
     topic: typeof search.topic === "string" ? search.topic.slice(0, 80) : "",
     kind,
     page: Number.isFinite(page) && page > 0 ? Math.floor(page) : 1,
@@ -83,7 +84,7 @@ export const loadMembers = createServerFn({ method: "GET" })
     const search = (input ?? {}) as { q?: unknown; chamber?: unknown; county?: unknown; page?: unknown };
     const page = Number(search.page);
     return {
-      q: typeof search.q === "string" ? search.q.slice(0, 120) : "",
+      q: asQuery(search.q, 120),
       chamber: search.chamber === "H" || search.chamber === "S" ? search.chamber : "",
       county: typeof search.county === "string" ? search.county.slice(0, 40) : "",
       page: Number.isFinite(page) && page > 0 ? Math.floor(page) : 1,
