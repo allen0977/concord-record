@@ -36,7 +36,7 @@ function UpcomingPage() {
           {data.days.map((day) => (
             <section key={day.day}>
               <h2 className="font-serif text-2xl font-medium tracking-tight">{day.label}</h2>
-              <ul className="mt-4 divide-y divide-line rounded-3xl border border-line bg-raised">
+              <ul className="mt-4 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
                 {day.items.map((item) => (
                   <li key={`${item.billId}-${item.time}-${item.note}`}>
                     <Link to="/bill/$billId" params={{ billId: item.billId }} className="block px-4 py-4 hover:bg-paper sm:px-5">

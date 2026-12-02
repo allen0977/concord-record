@@ -53,7 +53,7 @@ export function BillRow({ bill, role }: { bill: BillRowBill; role?: string }) {
 
 export function BillList<T extends BillRowBill>({ bills, roleFor }: { bills: T[]; roleFor?: (bill: T) => string | undefined }) {
   return (
-    <ul className="divide-y divide-line rounded-3xl border border-line bg-raised">
+    <ul className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
       {bills.map((bill) => (
         <li key={bill.id}>
           <BillRow bill={bill} role={roleFor?.(bill)} />

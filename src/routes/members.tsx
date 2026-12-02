@@ -86,7 +86,7 @@ function MembersPage() {
       {data.items.length === 0 ? (
         <p className="mt-8 text-muted">No legislator matched. Try a last name, or set the chamber back to either.</p>
       ) : (
-        <ul className="mt-4 divide-y divide-line rounded-3xl border border-line bg-raised">
+        <ul className="mt-4 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
           {data.items.map((member) => {
             const place = [member.county, member.district ? `District ${member.district}` : ""].filter(Boolean).join(" · ");
             return (

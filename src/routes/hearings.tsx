@@ -90,7 +90,7 @@ function HearingsPage() {
       {data.items.length === 0 ? (
         <p className="mt-8 text-muted">No hearing lines matched.</p>
       ) : (
-        <ul className="mt-4 divide-y divide-line rounded-3xl border border-line bg-raised">
+        <ul className="mt-4 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
           {data.items.map((item, index) => (
             <li key={`${item.billId}-${item.when}-${index}`}>
               <Link to="/bill/$billId" params={{ billId: item.billId }} className="block px-4 py-4 hover:bg-paper sm:px-5">
