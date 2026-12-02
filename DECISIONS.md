@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — The party wash is the same color, mostly clear
+
+A border alone was hard to see. The mark now has a wash of its own red, blue, or plum, mostly clear, so the paper shows through.
+
 ## 2026-12-02 — A party mark is a border, not a pastel
 
 The pink and blue fills were the only bright patches on the paper. Republican, Democrat, and both parties are now a darker red, blue, or plum border with the same color for the letter. Independent stays a plain line.

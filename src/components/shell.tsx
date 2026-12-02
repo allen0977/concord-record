@@ -14,7 +14,7 @@ export function SideMark({ side, large = false }: { side: string; large?: boolea
   if (side !== "R" && side !== "D" && side !== "both" && side !== "I") return null;
   const label = side === "both" ? "Both" : side;
   const tone =
-    side === "R" ? "border border-gop text-gop" : side === "D" ? "border border-dem text-dem" : side === "both" ? "border border-mix text-mix" : "border border-line text-ink";
+    side === "R" ? "border border-gop bg-gop/30 text-gop" : side === "D" ? "border border-dem bg-dem/30 text-dem" : side === "both" ? "border border-mix bg-mix/30 text-mix" : "border border-line bg-ink/8 text-ink";
   const name = side === "R" ? "Republican" : side === "D" ? "Democrat" : side === "both" ? "Sponsors from both parties" : "Independent";
   const size = large ? "px-2.5 py-1 text-lg" : "px-2 py-0.5 text-sm";
   return (
