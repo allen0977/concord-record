@@ -13,6 +13,8 @@
   --color-chip: #e7e1d6;
   --color-accent: #1f3d4c;
   --color-accent-fg: #f6f3ec;
+  --color-law: #1d5c3a;
+  --color-ended: #7a332c;
 }
 
 @layer base {

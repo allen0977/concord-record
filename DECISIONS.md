@@ -4,6 +4,16 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — Color means a bill's life, and the archive steps back
+
+The home page no longer leads with counts of the archive. Those numbers described the files, not a job. The kicker "House and Senate, kept" is gone for the same reason.
+
+On a bill, the sentence is the page. House status, Senate status, and the subject box are gone. The topic chip already names the subject. What remains is the chamber, the committees, the chapter, and the hearing.
+
+The official docket is closed until someone opens "Official record." The glossary stays inside it, so the codes appear when the official lines do.
+
+Color is used in two places only. "Became law" is green and "Ended" is brick, on that word alone, in lists and on the bill. Still moving and waiting stay in the existing ink. The Speak card on the home page has a spruce edge. Topics are not colored.
+
 ## 2026-12-02 — Copy link is on a bill and on a legislator only
 
 The address is already the shareable link, and people do not copy it, especially on a phone. A bill page and a legislator's page each have one **Copy link** control. It copies the address of that page and says "Link copied." There is no row of social icons. Speak, This week, the home page, and the lists do not get the control.

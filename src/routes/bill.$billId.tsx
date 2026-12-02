@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { CopyLink } from "@/components/shell";
+import { CopyLink, lifeClass } from "@/components/shell";
 import { loadBill } from "@/lib/legislature/api";
 import { CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN } from "@/lib/legislature/civic";
 import { keyFor, splitOfficial, type Code } from "@/lib/legislature/shorthand";
@@ -45,7 +45,9 @@ function BillPage() {
       <p className="mt-3 max-w-3xl text-xl leading-snug text-ink">{bill.title}</p>
       <p className="mt-4 max-w-3xl text-lg font-medium leading-snug">{bill.plain}</p>
       <p className="mt-1 text-sm font-medium text-muted">
-        {bill.life} · {bill.status}
+        <span className={lifeClass(bill.life)}>{bill.life}</span>
+        {" · "}
+        {bill.status}
       </p>
 
       {bill.topics.length ? (
@@ -66,11 +68,8 @@ function BillPage() {
 
       <dl className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Fact label="Chamber of origin" value={bill.chamber} />
-        <Fact label="Subject" value={bill.subjectName || "Not coded"} />
         <Fact label="House committee" value={bill.houseCommittee || "None listed"} />
         <Fact label="Senate committee" value={bill.senateCommittee || "None listed"} />
-        <Fact label="House status" value={bill.houseStatus || "Not listed"} />
-        <Fact label="Senate status" value={bill.senateStatus || "Not listed"} />
         {bill.chapter ? <Fact label="Chapter" value={bill.chapter} /> : null}
         {bill.nextHearing ? (
           <Fact label={bill.hearingLabel} value={`${bill.nextHearing}${bill.nextPlace ? ` · ${bill.nextPlace}` : ""}`} />
@@ -147,14 +146,14 @@ function BillPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="font-serif text-2xl font-medium">Docket</h2>
-        <p className="mt-2 max-w-3xl text-sm text-muted">
-          Newest action first. The sentence is a reading of that line. The gray text is the official wording. Dotted words are codes. Hover one on a computer, or tap it. The list under the docket spells out every code and phrase on this bill.
-        </p>
         {bill.docket.length === 0 ? (
-          <p className="mt-3 text-muted">No docket lines for this bill.</p>
+          <p className="text-muted">No official lines for this bill.</p>
         ) : (
-          <>
+          <details>
+            <summary className="cursor-pointer font-serif text-2xl font-medium">Official record</summary>
+            <p className="mt-3 max-w-3xl text-sm text-muted">
+              Newest action first. The sentence is a reading of that line. The gray text is the wording Concord used. Dotted words are codes. Hover one on a computer, or tap it.
+            </p>
             <ol className="mt-4 space-y-4">
               {bill.docket.map((entry, index) => (
                 <li key={`${entry.when}-${index}`} className="border-l-2 border-line pl-4">
@@ -167,7 +166,7 @@ function BillPage() {
               ))}
             </ol>
             <Shorthand texts={bill.docket.map((entry) => entry.text)} />
-          </>
+          </details>
         )}
       </section>
     </article>

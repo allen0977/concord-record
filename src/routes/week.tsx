@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageIntro } from "@/components/shell";
+import { lifeClass, PageIntro } from "@/components/shell";
 import { loadWeek } from "@/lib/legislature/api";
 
 export const Route = createFileRoute("/week")({
@@ -74,7 +74,7 @@ function ActionList({
                   <li key={bill.id}>
                     <Link to="/bill/$billId" params={{ billId: bill.id }} className="block px-4 py-4 hover:bg-paper sm:px-5">
                       <p className="text-sm text-muted">
-                        {bill.number} · {bill.life}
+                        {bill.number} · <span className={lifeClass(bill.life)}>{bill.life}</span>
                       </p>
                       <p className="mt-1 font-medium">{bill.title}</p>
                       <p className="mt-1 text-sm text-ink">{bill.plain}</p>

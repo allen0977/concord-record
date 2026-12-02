@@ -1,5 +1,5 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { CopyLink } from "@/components/shell";
+import { CopyLink, lifeClass } from "@/components/shell";
 import { loadMember } from "@/lib/legislature/api";
 
 export const Route = createFileRoute("/member/$personId")({
@@ -56,7 +56,7 @@ function MemberPage() {
             <li key={bill.id}>
               <Link to="/bill/$billId" params={{ billId: bill.id }} className="block px-4 py-3 hover:bg-paper">
                 <p className="text-sm text-muted">
-                  {bill.number} · {bill.prime ? "Prime sponsor" : "Co-sponsor"} · {bill.life}
+                  {bill.number} · {bill.prime ? "Prime sponsor" : "Co-sponsor"} · <span className={lifeClass(bill.life)}>{bill.life}</span>
                 </p>
                 <p className="mt-1">{bill.title}</p>
                 <p className="mt-1 text-sm text-muted">{bill.status}</p>

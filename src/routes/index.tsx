@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageIntro, controlClass } from "@/components/shell";
+import { lifeClass, PageIntro, controlClass } from "@/components/shell";
 import { loadHome } from "@/lib/legislature/api";
 import { CITIZENS_TOWN } from "@/lib/legislature/civic";
 
@@ -14,7 +14,6 @@ function Home() {
   return (
     <div>
       <PageIntro
-        kicker="House and Senate, kept"
         title="What they are meeting about, without the scavenger hunt."
         lede="Bills, hearings, and what changed, in one place. The official site keeps about a week of the calendar and puts the rest behind another click."
       />
@@ -34,7 +33,7 @@ function Home() {
       </form>
 
       <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Link to="/upcoming" className="rounded-3xl border border-line bg-raised px-4 py-4 hover:border-accent">
+        <Link to="/upcoming" className="rounded-3xl border border-line border-l-2 border-l-accent bg-raised px-4 py-4 hover:border-accent">
           <p className="font-medium">Where you can still speak</p>
           <p className="mt-1 text-sm text-muted">Hearings from today forward. Public hearings are marked as the place to testify.</p>
         </Link>
@@ -47,12 +46,6 @@ function Home() {
           <p className="mt-1 text-sm text-muted">Not this site. Citizens Count matches a town, including cities that are split into wards.</p>
         </a>
       </div>
-
-      <dl className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <Stat label="Bills with titles" value={data.meta.titledBillCount.toLocaleString()} note="2026 session" />
-        <Stat label="Past hearings" value={data.meta.hearingCount.toLocaleString()} note="Already happened" />
-        <Stat label="On the short calendar" value={data.upcomingCount.toLocaleString()} note="Mostly boards" />
-      </dl>
 
       <section className="mt-10">
         <div className="mb-4 flex items-end justify-between gap-3">
@@ -75,9 +68,7 @@ function Home() {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-sm text-muted">
-          Counts are 2026 bills still moving. Finished laws and killed bills stay in the list if you switch “Which bills” to everything. A bill can sit in more than one topic.
-        </p>
+        <p className="mt-3 text-sm text-muted">Counts are bills still moving. A bill can be in more than one topic.</p>
       </section>
 
       <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
@@ -114,7 +105,7 @@ function Home() {
               <li key={bill.id}>
                 <Link to="/bill/$billId" params={{ billId: bill.id }} className="block px-4 py-4 hover:bg-paper">
                   <p className="text-sm text-muted">
-                    {bill.number} · {bill.life}
+                    {bill.number} · <span className={lifeClass(bill.life)}>{bill.life}</span>
                   </p>
                   <p className="mt-1 font-medium">{bill.title}</p>
                   <p className="mt-1 text-sm text-muted">{bill.plain}</p>
@@ -124,16 +115,6 @@ function Home() {
           </ul>
         </section>
       </div>
-    </div>
-  );
-}
-
-function Stat({ label, value, note }: { label: string; value: string; note: string }) {
-  return (
-    <div className="rounded-3xl border border-line bg-raised px-4 py-4">
-      <dt className="text-sm text-muted">{label}</dt>
-      <dd className="mt-1 font-serif text-3xl font-medium tabular-nums tracking-tight">{value}</dd>
-      <dd className="text-sm text-faint">{note}</dd>
     </div>
   );
 }

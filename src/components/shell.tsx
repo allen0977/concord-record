@@ -10,6 +10,12 @@ const LINKS = [
   { to: "/members", label: "Legislators" },
 ] as const;
 
+export function lifeClass(life: string): string {
+  if (life === "Became law") return "text-law";
+  if (life === "Ended") return "text-ended";
+  return "";
+}
+
 export function CopyLink() {
   const [copied, setCopied] = useState(false);
 
