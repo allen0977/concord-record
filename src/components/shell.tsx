@@ -16,7 +16,7 @@ export function SideMark({ side, large = false }: { side: string; large?: boolea
   const tone =
     side === "R" ? "border border-gop bg-gop/30 text-gop" : side === "D" ? "border border-dem bg-dem/30 text-dem" : side === "both" ? "border border-mix bg-mix/30 text-mix" : "border border-line bg-ink/8 text-ink";
   const name = side === "R" ? "Republican" : side === "D" ? "Democrat" : side === "both" ? "Sponsors from both parties" : "Independent";
-  const size = large ? "px-2.5 py-1 text-lg" : "px-2 py-0.5 text-sm";
+  const size = large ? "px-2.5 py-1 text-lg" : "px-1.5 text-xs leading-5";
   return (
     <span className={`inline-flex items-center rounded-md font-medium ${size} ${tone}`}>
       {label}
