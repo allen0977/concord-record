@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { formatWhen } from "@/lib/legislature/format";
+import { formatRead } from "@/lib/legislature/format";
 
 const LINKS = [
   { to: "/week", label: "This week" },
@@ -58,9 +58,19 @@ export function Shell({
         {children}
       </main>
       <footer className="border-t border-line">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>Public legislative data, rearranged. Not an official General Court site.</p>
-          <p>Record read {formatWhen(generatedAt) || generatedAt}.</p>
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-6 text-sm text-muted sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-xl">
+            <p>Public legislative data, rearranged. Not an official General Court site.</p>
+            <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+              <a href="https://gc.nh.gov" className="font-medium text-accent" target="_blank" rel="noreferrer">
+                General Court
+              </a>
+              <Link to="/schedule" className="font-medium text-accent">
+                Boards and commissions
+              </Link>
+            </p>
+          </div>
+          <p>Record read {formatRead(generatedAt)}.</p>
         </div>
       </footer>
     </div>

@@ -15,7 +15,7 @@ import urllib.request
 from html import unescape
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -633,7 +633,7 @@ def main() -> None:
     members.sort(key=lambda item: (item["chamber"], item["last"], item["name"]))
 
     meta = {
-        "generatedAt": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+        "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "billCount": len(bills),
         "titledBillCount": sum(1 for bill in bills if bill["titled"]),
         "docketCount": sum(len(rows) for rows in dockets.values()),

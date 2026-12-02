@@ -31,6 +31,21 @@ export function formatWhen(iso: string): string {
   return `${date} · ${hour}:${match[5]} ${ap}`;
 }
 
+export function formatRead(iso: string): string {
+  const zoned = /(?:Z|[+-]\d{2}:?\d{2})$/.test(iso) ? iso : `${iso}Z`;
+  const date = new Date(zoned);
+  if (Number.isNaN(date.getTime())) return formatWhen(iso);
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZoneName: "short",
+  }).format(date);
+}
+
 export function roomOnly(place: string): string {
   return place
     .replace(/\b\d{1,2}:\d{2}\s*(?:am|pm)\b/gi, "")

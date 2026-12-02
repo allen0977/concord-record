@@ -4,6 +4,12 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — The footer holds the official site, and the clock is Eastern
+
+The General Court site and the board calendar are not jobs a newcomer starts with, so they stay out of the menu. Both are in the footer: a link to gc.nh.gov, and Boards and commissions, which is still `/schedule`.
+
+"Record read" was printing the clock digits as stored. The ingest ran in UTC and did not say so, so 03:39 UTC was shown as 3:39 AM. The stamp is now UTC with a Z. The footer formats it in America/New_York and includes EST or EDT. Hearing dates are already Eastern wall times and still use `formatWhen`, which does not shift the clock.
+
 ## 2026-12-02 — The menu names the job, and Schedule leaves it
 
 The home cards already said "Where you can still speak" and "What happened this week." The menu said Upcoming, Hearings, Schedule, and Members. A newcomer cannot tell Hearings from Schedule, and Members does not mean "who represents my town."

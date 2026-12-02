@@ -57,7 +57,7 @@ The ingest reads the public dump at `https://gc.nh.gov/dynamicdatadump/` plus th
 - **Bills.** Default filter is bills that are still moving. "All" shows the rest. Committee names repeat across chambers, so the menu groups House and Senate, and choosing a chamber filters the list.
 - **Bill.** One sentence, the facts, sponsors, hearings, and the docket newest-first. The gray text is the official line. Dotted words are codes.
 - **Past hearings** (`/hearings`). The archive parsed out of the docket, not the short official calendar. The page says these already happened.
-- **Boards and commissions** (`/schedule`). The published House and Senate calendar. Not in the top menu. Not the same list as hearings.
+- **Boards and commissions** (`/schedule`). The published House and Senate calendar. Not in the top menu. Linked from the footer and from the home page. Not the same list as hearings.
 - **Legislators** (`/members`). Roster joined to sponsored bills. A town search matches the mailing city, and the page says so.
 
 ## Status sentences
