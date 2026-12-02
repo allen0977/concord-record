@@ -83,35 +83,25 @@ function BillPage() {
         </a>
       </p>
 
-      <section className="mt-10 max-w-3xl">
+      <section className="mt-8 max-w-3xl">
         <h2 className="font-serif text-2xl font-medium">Weigh in</h2>
         <p className="mt-2 text-sm text-muted">
-          The sign-in forms cannot open on {bill.number}. You pick the hearing date, then the bill. The House form asks you to sign in to an account first.
+          The forms cannot open on {bill.number}. Pick the hearing date, then the bill. The House form asks for an account first. Citizens Count writes the staff summary.
         </p>
-        <ul className="mt-3 space-y-2 text-sm font-medium">
-          <li>
-            <a href={HOUSE_SIGN_IN} className="text-accent" target="_blank" rel="noreferrer">
-              House sign-in form
-            </a>
-          </li>
-          <li>
-            <a href={SENATE_SIGN_IN} className="text-accent" target="_blank" rel="noreferrer">
-              Senate sign-in form
-            </a>
-          </li>
-          <li>
-            <a href={bill.citizensUrl} className="text-accent" target="_blank" rel="noreferrer">
-              Citizens Count summary of {bill.number}
-            </a>
-            <span className="font-normal text-muted">. Their staff write the plain-language version.</span>
-          </li>
-          <li>
-            <a href={CITIZENS_TESTIFY} className="text-accent" target="_blank" rel="noreferrer">
-              How a hearing works
-            </a>
-            <span className="font-normal text-muted">, also from Citizens Count.</span>
-          </li>
-        </ul>
+        <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+          <a href={HOUSE_SIGN_IN} className="text-accent" target="_blank" rel="noreferrer">
+            House sign-in
+          </a>
+          <a href={SENATE_SIGN_IN} className="text-accent" target="_blank" rel="noreferrer">
+            Senate sign-in
+          </a>
+          <a href={bill.citizensUrl} className="text-accent" target="_blank" rel="noreferrer">
+            Citizens Count
+          </a>
+          <a href={CITIZENS_TESTIFY} className="text-accent" target="_blank" rel="noreferrer">
+            How a hearing works
+          </a>
+        </p>
       </section>
 
       <section className="mt-10">
