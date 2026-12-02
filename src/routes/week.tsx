@@ -19,7 +19,7 @@ function WeekPage() {
         title="What happened this week."
         lede={
           data.usingLatest
-            ? `Nothing is dated in the last seven days. The newest action in this record is ${data.newestAction}, so this page shows ${data.span} instead.`
+            ? `Nothing is dated in the last seven days. The paper trail stops at ${data.newestAction}, so this page shows ${data.span} instead.`
             : `Bills touched ${data.span}. What was signed, vetoed, or ended is listed first.`
         }
       />
