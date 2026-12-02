@@ -53,10 +53,10 @@ function BillsPage() {
           {data.items.map((bill) => (
             <li key={bill.id}>
               <Link to="/bill/$billId" params={{ billId: bill.id }} className="block px-4 py-4 hover:bg-paper sm:px-5">
-                <p className="flex flex-wrap items-center gap-2">
+                <div className="flex items-center justify-between gap-3">
                   <BillNumber number={bill.number} className="font-medium tracking-wide" />
                   <SideMark side={bill.side} />
-                </p>
+                </div>
                 <p className="mt-1 text-lg leading-snug">{bill.title}</p>
                 {bill.sponsors ? <p className="mt-2 text-sm font-medium text-ink">{bill.sponsors}</p> : null}
                 <p className="mt-2 text-sm text-ink">
