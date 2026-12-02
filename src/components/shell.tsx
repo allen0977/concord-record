@@ -70,7 +70,7 @@ export function Shell({
       <header className="border-b border-line bg-paper">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 min-[840px]:flex-row min-[840px]:items-end min-[840px]:justify-between">
           <Link to="/" className="block shrink-0">
-            <p className="text-sm font-medium tracking-wide text-muted">New Hampshire General Court, rearranged</p>
+            <p className="text-sm font-medium tracking-wide text-muted">An unofficial record of the General Court</p>
             <p className="font-serif text-2xl font-medium tracking-tight whitespace-nowrap text-ink hover:text-accent">
               Concord Record
             </p>
