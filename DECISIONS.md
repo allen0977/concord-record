@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — One dry clause on the board calendar
+
+The title stays "The short official calendar." The new sentence is that a board meeting is useful and rarely why you came, then the page still points to Speak and Past hearings. No joke on a date, a bill, or a sign-in.
+
 ## 2026-12-02 — A finished bill does not ask you to weigh in
 
 Sign-in forms and "how a hearing works" are for a bill that is still moving. A law, or a bill that ended, keeps the official page and Citizens Count. It does not invite testimony.

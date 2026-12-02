@@ -16,7 +16,7 @@ function SchedulePage() {
       <PageIntro
         kicker="Boards and commissions"
         title="The short official calendar."
-        lede="Most of what is published here is a board or a commission, not a hearing on a bill. Hearings you can still attend are on Speak. Hearings that already happened are on Past hearings."
+        lede="Most of what is published here is a board or a commission, not a hearing on a bill. Useful, and rarely the reason you came. Hearings you can still attend are on Speak. Hearings that already happened are on Past hearings."
       />
       <MeetingList title="Upcoming" meetings={data.upcoming} empty="Nothing dated today or later in the published window." />
       <div className="mt-10">
