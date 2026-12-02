@@ -27,7 +27,7 @@ function HearingsPage() {
       <PageIntro
         kicker="Past hearings"
         title="What committees already heard."
-        lede="These hearings already happened. They stay here after the official calendar moves on. To attend one, use Speak."
+        lede="These hearings already happened. The calendar forgets. This page does not. To attend one, use Speak."
       />
       <form
         key={JSON.stringify(search)}

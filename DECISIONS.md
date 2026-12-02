@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — Past hearings says the calendar forgets
+
+The page still says these hearings already happened, and that a hearing you can attend is on Speak. The new clause is only that the official calendar moves on and this page does not.
+
 ## 2026-12-02 — A week section hides a count of zero or one
 
 "Signed, vetoed, or ended" followed by 0 repeated the sentence underneath. One bill is already visible. The number appears only when there are two or more.
