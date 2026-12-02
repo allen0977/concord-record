@@ -4,6 +4,12 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — Speak keeps one dry sentence, even when the list is full
+
+The empty calendar already says Concord is quiet, which is not the same as finished. That line disappears once hearings are scheduled. The page then needs its own sentence, because that is when someone is about to stand up.
+
+The sentence is: "You do not have to be a lawyer. You do have to be brief." It is the citizen-legislature fact, not a joke about a bill, a member, or a vote. Do not add a second line of voice on this page.
+
 ## 2026-12-02 — The footer holds the official site, and the clock is Eastern
 
 The General Court site and the board calendar are not jobs a newcomer starts with, so they stay out of the menu. Both are in the footer: a link to gc.nh.gov, and Boards and commissions, which is still `/schedule`.

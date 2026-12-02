@@ -18,7 +18,7 @@ function UpcomingPage() {
       <PageIntro
         kicker="Speak"
         title="Where you can still speak."
-        lede="Bill hearings dated today or later. A public hearing is where you can testify. An executive session is where the committee votes, and you can watch. Hearings that already happened are under Past hearings."
+        lede="Bill hearings dated today or later. You do not have to be a lawyer. You do have to be brief. A public hearing is where you testify. An executive session is where the committee votes, and you can watch. Hearings that already happened are under Past hearings."
       />
       <p className="mb-8 max-w-3xl text-sm text-muted">
         To register support or opposition, use the{" "}
