@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — The header says rearranged
+
+"New Hampshire General Court" alone could be read as the official site. The header now says it is rearranged, which is the same word as the footer. The line may wrap on a narrow screen.
+
 ## 2026-12-02 — Both stays purple, and the list mark is smaller
 
 The plum wash read as brown. Both is a clearer purple, in the same border-and-wash treatment as the red and the blue. On a bill row and a sponsor, the mark is a size smaller, so it is a cue and not the thing you came to read. The title-sized mark is unchanged.
