@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — The header is The Unofficial NH General Court
+
+"An unofficial record" was accurate and too long. The kicker is now "The Unofficial NH General Court." Unofficial is part of the name, so a visitor does not have to read a sentence to see it.
+
 ## 2026-12-02 — The header says unofficial, not rearranged
 
 "Rearranged" still led with the official name, so it read as their subtitle. The kicker is now "An unofficial record of the General Court." The footer keeps "rearranged."
