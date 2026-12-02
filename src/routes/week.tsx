@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BillList } from "@/components/bill-row";
-import { PageIntro } from "@/components/shell";
+import { PageIntro, sectionClass } from "@/components/shell";
 import { loadWeek } from "@/lib/legislature/api";
 
 export const Route = createFileRoute("/week")({
@@ -59,7 +59,7 @@ function ActionList({
 }) {
   return (
     <section>
-      <h2 className="font-serif text-2xl font-medium tracking-tight">
+      <h2 className={sectionClass}>
         {title}
         <span className="ml-2 text-base font-normal text-muted">{count}</span>
       </h2>

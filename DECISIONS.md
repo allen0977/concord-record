@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — The pages use one set of parts
+
+Search buttons, page buttons, section titles, and topic chips are the same objects everywhere. Speak and Past hearings use one meeting row, and that row uses the same bill number, party mark, and chamber as a bill. The current page in the menu is marked for a screen reader. A keyboard outline is the same accent on every link and button. Counts say bills or hearings, not records.
+
 ## 2026-12-02 — The party mark stays on the bill, not the name under it
 
 A bill row already shows R, D, or Both beside the number. Repeating it beside Jay D. Markell was the same fact twice. The names under the title are names only. On the bill's own sponsor list, each person still has the mark, because that row has no bill number.

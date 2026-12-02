@@ -81,6 +81,7 @@ export function Shell({
                 <Link
                   key={link.to}
                   to={link.to}
+                  aria-current={active ? "page" : undefined}
                   className={
                     active
                       ? "inline-flex h-11 items-center rounded-lg bg-accent px-3 text-sm font-medium whitespace-nowrap text-accent-fg"
@@ -143,6 +144,13 @@ export function Field({ label, children }: { label: string; children: React.Reac
     </label>
   );
 }
+
+export const sectionClass = "font-serif text-2xl font-medium tracking-tight";
+export const chipClass = "rounded-md bg-chip px-2 py-1 text-xs font-medium text-ink";
+export const buttonClass =
+  "inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 font-medium text-accent-fg";
+export const pageLinkClass = "inline-flex h-11 items-center rounded-lg border border-line bg-raised px-3 font-medium";
+export const pageNextClass = "inline-flex h-11 items-center rounded-lg bg-accent px-3 font-medium text-accent-fg";
 
 export const controlClass =
   "h-11 w-full rounded-lg border border-line bg-raised px-3 text-base text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";

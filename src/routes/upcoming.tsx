@@ -1,5 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { BillNumber, Offsite, PageIntro, SideMark } from "@/components/shell";
+import { createFileRoute } from "@tanstack/react-router";
+import { SessionRow } from "@/components/session-row";
+import { Offsite, PageIntro, sectionClass } from "@/components/shell";
 import { loadUpcoming } from "@/lib/legislature/api";
 import { CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN } from "@/lib/legislature/civic";
 
@@ -35,31 +36,23 @@ function UpcomingPage() {
         <div className="space-y-8">
           {data.days.map((day) => (
             <section key={day.day}>
-              <h2 className="font-serif text-2xl font-medium tracking-tight">{day.label}</h2>
-              <ul className="mt-4 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
+              <h3 className="font-medium">{day.label}</h3>
+              <ul className="mt-3 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
                 {day.items.map((item) => (
                   <li key={`${item.billId}-${item.time}-${item.note}`}>
-                    <Link to="/bill/$billId" params={{ billId: item.billId }} className="block px-4 py-4 hover:bg-paper sm:px-5">
-                      <span className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                        <p className="text-sm text-muted">{item.note}</p>
-                        <p className="ml-auto text-right text-sm text-muted">{[item.time, item.place].filter(Boolean).join(" · ")}</p>
-                      </span>
-                      <p className="mt-1 flex flex-wrap items-baseline gap-2 font-medium">
-                        <BillNumber number={item.number} />
-                        <SideMark side={item.side} />
-                        <span>· {item.title}</span>
-                      </p>
-                      <p className="mt-1 text-sm text-ink">{item.plain}</p>
-                      {item.topics.length ? (
-                        <p className="mt-2 flex flex-wrap gap-2">
-                          {item.topics.map((topic) => (
-                            <span key={topic} className="rounded-md bg-chip px-2 py-1 text-xs font-medium text-ink">
-                              {topic}
-                            </span>
-                          ))}
-                        </p>
-                      ) : null}
-                    </Link>
+                    <SessionRow
+                      item={{
+                        billId: item.billId,
+                        kind: item.note,
+                        when: item.time,
+                        place: item.place,
+                        number: item.number,
+                        side: item.side,
+                        title: item.title,
+                        plain: item.plain,
+                        topics: item.topics,
+                      }}
+                    />
                   </li>
                 ))}
               </ul>
@@ -69,7 +62,7 @@ function UpcomingPage() {
       )}
 
       <section className="mt-10">
-        <h2 className="font-serif text-2xl font-medium tracking-tight">Still on the official calendar</h2>
+        <h2 className={sectionClass}>Still on the official calendar</h2>
         <p className="mt-2 max-w-3xl text-sm text-muted">
           These are boards and commissions, not hearings on a bill. You can attend, but this is not the meeting where the public testifies on legislation.
         </p>
@@ -80,7 +73,7 @@ function UpcomingPage() {
             {data.calendar.map((day) => (
               <section key={day.day}>
                 <h3 className="font-medium">{day.label}</h3>
-                <ul className="mt-3 divide-y divide-line rounded-3xl border border-line bg-raised">
+                <ul className="mt-3 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
                   {day.items.map((meeting) => (
                     <li key={meeting.id} className="px-4 py-4 sm:px-5">
                       <p className="text-sm text-muted">{meeting.time}</p>

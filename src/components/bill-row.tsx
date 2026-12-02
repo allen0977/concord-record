@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { BillNumber, ChamberWord, SideMark, lifeClass } from "@/components/shell";
+import { BillNumber, ChamberWord, SideMark, chipClass, lifeClass } from "@/components/shell";
 
 export type BillRowBill = {
   id: string;
@@ -44,16 +44,21 @@ export function BillRow({ bill, role }: { bill: BillRowBill; role?: string }) {
           {bill.committee ? <span className="mt-0.5 block sm:mt-0 sm:inline">{bill.committee}</span> : null}
         </p>
       ) : null}
-      {bill.topics.length ? (
-        <p className="mt-2 flex flex-wrap gap-2">
-          {bill.topics.map((topic) => (
-            <span key={topic} className="rounded-md bg-chip px-2 py-1 text-xs font-medium text-ink">
-              {topic}
-            </span>
-          ))}
-        </p>
-      ) : null}
+      <TopicChips topics={bill.topics} />
     </Link>
+  );
+}
+
+export function TopicChips({ topics }: { topics: string[] }) {
+  if (!topics.length) return null;
+  return (
+    <p className="mt-2 flex flex-wrap gap-2">
+      {topics.map((topic) => (
+        <span key={topic} className={chipClass}>
+          {topic}
+        </span>
+      ))}
+    </p>
   );
 }
 

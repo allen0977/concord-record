@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Offsite, PageIntro } from "@/components/shell";
+import { Offsite, PageIntro, sectionClass } from "@/components/shell";
 import { loadSchedule } from "@/lib/legislature/api";
 
 export const Route = createFileRoute("/schedule")({
@@ -45,11 +45,11 @@ function MeetingList({
 }) {
   return (
     <section>
-      <h2 className="font-serif text-2xl font-medium tracking-tight">{title}</h2>
+      <h2 className={sectionClass}>{title}</h2>
       {meetings.length === 0 ? (
         <p className="mt-3 text-muted">{empty}</p>
       ) : (
-        <ul className="mt-4 divide-y divide-line rounded-3xl border border-line bg-raised">
+        <ul className="mt-4 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
           {meetings.map((meeting) => (
             <li key={meeting.id} className="px-4 py-4 sm:px-5">
               <p className="text-sm text-muted">

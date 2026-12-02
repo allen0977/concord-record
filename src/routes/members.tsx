@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Offsite, Field, PageIntro, PageWord, Pager, SearchMark, SideMark, controlClass } from "@/components/shell";
+import { Offsite, Field, PageIntro, PageWord, Pager, SearchMark, SideMark, buttonClass, controlClass, pageLinkClass, pageNextClass } from "@/components/shell";
 import { loadMembers } from "@/lib/legislature/api";
 import { CITIZENS_TOWN } from "@/lib/legislature/civic";
 import { asQuery, searchAction } from "@/lib/legislature/query";
 
-const pageLink = "inline-flex h-11 items-center rounded-lg border border-line bg-raised px-3 font-medium";
-const pageNext = "inline-flex h-11 items-center rounded-lg bg-accent px-3 font-medium text-accent-fg";
+const pageLink = pageLinkClass;
+const pageNext = pageNextClass;
 
 export const Route = createFileRoute("/members")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -71,7 +71,7 @@ function MembersPage() {
           </select>
         </Field>
         <div className="flex items-end">
-          <button type="submit" className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 font-medium text-accent-fg">
+          <button type="submit" className={buttonClass}>
             <SearchMark />
             Search
           </button>

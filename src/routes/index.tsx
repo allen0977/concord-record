@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BillList } from "@/components/bill-row";
-import { ExternalMark, PageIntro, SearchMark, controlClass } from "@/components/shell";
+import { ExternalMark, Field, PageIntro, SearchMark, buttonClass, controlClass, sectionClass } from "@/components/shell";
 import { loadHome } from "@/lib/legislature/api";
 import { CITIZENS_TOWN } from "@/lib/legislature/civic";
+import { searchAction } from "@/lib/legislature/query";
 
 export const Route = createFileRoute("/")({
   loader: () => loadHome(),
@@ -19,15 +20,24 @@ function Home() {
         lede="Bills, hearings, and what changed, in one place. The official site keeps about a week of the calendar and puts the rest behind another click."
       />
 
-      <form action="/bills" method="get" className="rounded-3xl border border-line bg-raised p-4 sm:p-5">
+      <form
+        action="/bills"
+        method="get"
+        className="rounded-3xl border border-line bg-raised p-4 sm:p-5"
+        onSubmit={(event) => {
+          event.preventDefault();
+          window.location.assign(searchAction(event.currentTarget));
+        }}
+      >
         <input type="hidden" name="year" value="all" />
         <input type="hidden" name="moving" value="all" />
-        <label className="block text-sm font-medium" htmlFor="home-q">
-          Search a bill, a topic, or a name
-        </label>
-        <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-          <input id="home-q" name="q" placeholder="Education, HB 112, a sponsor's name" className={controlClass} />
-          <button type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-5 font-medium text-accent-fg">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
+          <div className="min-w-0 flex-1">
+            <Field label="Search a bill, a topic, or a name">
+              <input name="q" placeholder="Education, HB 112, a sponsor's name" className={controlClass} />
+            </Field>
+          </div>
+          <button type="submit" className={`${buttonClass} sm:w-auto`}>
             <SearchMark />
             Search
           </button>
@@ -49,13 +59,13 @@ function Home() {
             <ExternalMark />
           </p>
           <p className="mt-1 text-sm text-muted">Not this site. Citizens Count matches a town, including cities that are split into wards.</p>
-          <span className="sr-only">Opens another site.</span>
+          <span className="sr-only"> (opens another site)</span>
         </a>
       </div>
 
       <section className="mt-10">
         <div className="mb-4 flex items-end justify-between gap-3">
-          <h2 className="font-serif text-2xl font-medium tracking-tight">Browse by topic</h2>
+          <h2 className={sectionClass}>Browse by topic</h2>
           <Link to="/bills" search={{ q: "", topic: "", chamber: "", status: "", year: "2026", committee: "", moving: "moving", sort: "recent", page: 1 }} className="text-sm font-medium text-accent">
             Still moving
           </Link>
@@ -80,7 +90,7 @@ function Home() {
       <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
         <section>
           <div className="mb-4 flex items-end justify-between">
-            <h2 className="font-serif text-2xl font-medium tracking-tight">Boards and commissions</h2>
+            <h2 className={sectionClass}>Boards and commissions</h2>
             <Link to="/schedule" className="text-sm font-medium text-accent">
               Full list
             </Link>
@@ -88,7 +98,7 @@ function Home() {
           {data.upcoming.length === 0 ? (
             <p className="text-muted">Nothing upcoming in the published window.</p>
           ) : (
-            <ul className="divide-y divide-line rounded-3xl border border-line bg-raised">
+            <ul className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
               {data.upcoming.map((meeting) => (
                 <li key={meeting.id} className="px-4 py-4">
                   <p className="text-sm text-muted">{meeting.kind} · {meeting.when}</p>
@@ -101,7 +111,7 @@ function Home() {
         </section>
         <section>
           <div className="mb-4 flex items-end justify-between">
-            <h2 className="font-serif text-2xl font-medium tracking-tight">Recently touched</h2>
+            <h2 className={sectionClass}>Recently touched</h2>
             <Link to="/hearings" search={{ q: "", topic: "", kind: "", page: 1 }} className="text-sm font-medium text-accent">
               Past hearings
             </Link>

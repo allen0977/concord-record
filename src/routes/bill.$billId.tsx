@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { BillNumber, CopyLink, lifeClass, MailLink, Offsite, SideMark } from "@/components/shell";
+import { BillNumber, CopyLink, MailLink, Offsite, SideMark, chipClass, lifeClass, sectionClass } from "@/components/shell";
 import { loadBill } from "@/lib/legislature/api";
 import { CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN } from "@/lib/legislature/civic";
 import { keyFor, splitOfficial, type Code } from "@/lib/legislature/shorthand";
@@ -62,7 +62,7 @@ function BillPage() {
               <Link
                 to="/bills"
                 search={{ q: "", topic, chamber: "", status: "", year: "2026", committee: "", moving: "moving", sort: "recent", page: 1 }}
-                className="inline-flex rounded-md bg-chip px-2 py-1 text-sm font-medium hover:bg-accent hover:text-accent-fg"
+                className={`inline-flex hover:bg-accent hover:text-accent-fg ${chipClass}`}
               >
                 {topic}
               </Link>
@@ -88,7 +88,7 @@ function BillPage() {
       </p>
 
       <section className="mt-8 max-w-3xl">
-        <h2 className="font-serif text-2xl font-medium">Weigh in</h2>
+        <h2 className={sectionClass}>Weigh in</h2>
         <p className="mt-2 text-sm text-muted">
           The forms cannot open on {bill.number}. Pick the hearing date, then the bill. The House form asks for an account first. Citizens Count writes the staff summary.
         </p>
@@ -101,11 +101,11 @@ function BillPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="font-serif text-2xl font-medium">Sponsors</h2>
+        <h2 className={sectionClass}>Sponsors</h2>
         {bill.sponsors.length === 0 ? (
           <p className="mt-3 text-muted">No sponsors in the current roster file.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-line rounded-3xl border border-line bg-raised">
+          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
             {bill.sponsors.map((sponsor) => (
               <li key={`${sponsor.id}-${sponsor.name}`} className="px-4 py-3">
                 <div className="flex items-center justify-between gap-3">
@@ -129,11 +129,11 @@ function BillPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="font-serif text-2xl font-medium">Hearings</h2>
+        <h2 className={sectionClass}>Hearings</h2>
         {bill.hearings.length === 0 ? (
           <p className="mt-3 text-muted">No hearing, executive session, or work session line was found.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-line rounded-3xl border border-line bg-raised">
+          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
             {bill.hearings.map((hearing, index) => (
               <li key={`${hearing.when}-${index}`} className="px-4 py-3">
                 <p className="text-sm text-muted">
@@ -151,7 +151,7 @@ function BillPage() {
           <p className="text-muted">No official lines for this bill.</p>
         ) : (
           <details>
-            <summary className="cursor-pointer font-serif text-2xl font-medium">Official record</summary>
+            <summary className={`cursor-pointer ${sectionClass}`}>Official record</summary>
             <p className="mt-3 max-w-3xl text-sm text-muted">
               Newest action first. The sentence is a reading of that line. The gray text is the wording Concord used. Dotted words are codes. Hover one on a computer, or tap it.
             </p>

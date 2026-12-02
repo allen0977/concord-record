@@ -1,6 +1,6 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { BillList } from "@/components/bill-row";
-import { CopyLink, MailLink, SideMark } from "@/components/shell";
+import { CopyLink, MailLink, SideMark, sectionClass } from "@/components/shell";
 import { loadMember } from "@/lib/legislature/api";
 
 export const Route = createFileRoute("/member/$personId")({
@@ -29,8 +29,8 @@ function MemberPage() {
 
   return (
     <article>
-      <p className="text-sm">
-        <Link to="/members" search={{ q: "", chamber: "", county: "", page: 1 }} className="font-medium text-accent">
+      <p className="text-sm font-medium text-muted">
+        <Link to="/members" search={{ q: "", chamber: "", county: "", page: 1 }} className="text-accent">
           Legislators
         </Link>
       </p>
@@ -49,7 +49,7 @@ function MemberPage() {
           <MailLink email={member.email} className="text-sm font-medium text-accent" />
         </p>
       ) : null}
-      <h2 className="mt-10 font-serif text-2xl font-medium">Sponsored bills</h2>
+      <h2 className={`mt-10 ${sectionClass}`}>Sponsored bills</h2>
       {member.bills.length === 0 ? (
         <p className="mt-3 text-muted">No sponsored bills in this session table.</p>
       ) : (

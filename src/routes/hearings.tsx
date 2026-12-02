@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BillNumber, Field, PageIntro, PageWord, Pager, SearchMark, SideMark, controlClass } from "@/components/shell";
+import { Field, PageIntro, PageWord, Pager, SearchMark, buttonClass, controlClass, pageLinkClass, pageNextClass } from "@/components/shell";
+import { SessionRow } from "@/components/session-row";
 import { loadHearings } from "@/lib/legislature/api";
 import type { HearingSearch } from "@/lib/legislature/types";
-import { asQuery } from "@/lib/legislature/query";
+import { asQuery, searchAction } from "@/lib/legislature/query";
 
 export const Route = createFileRoute("/hearings")({
   validateSearch: (search: Record<string, unknown>): HearingSearch => ({
@@ -32,9 +33,13 @@ function HearingsPage() {
         key={JSON.stringify(search)}
         action="/hearings"
         method="get"
-        className="grid grid-cols-1 gap-3 rounded-3xl border border-line bg-raised p-4 sm:grid-cols-3"
+        className="grid grid-cols-1 gap-3 rounded-3xl border border-line bg-raised p-4 sm:grid-cols-2 lg:grid-cols-3"
+        onSubmit={(event) => {
+          event.preventDefault();
+          window.location.assign(searchAction(event.currentTarget));
+        }}
       >
-        <div className="sm:col-span-3">
+        <div className="sm:col-span-2 lg:col-span-3">
           <Field label="Search">
             <input name="q" defaultValue={search.q} placeholder="Education, Room 100, HB 112" className={controlClass} />
           </Field>
@@ -58,7 +63,7 @@ function HearingsPage() {
           </select>
         </Field>
         <div className="flex items-end">
-          <button type="submit" className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 font-medium text-accent-fg">
+          <button type="submit" className={buttonClass}>
             <SearchMark />
             Search
           </button>
@@ -70,16 +75,17 @@ function HearingsPage() {
           page={data.page}
           pages={data.pages}
           total={data.total}
+          unit="hearings"
           previous={
             data.page > 1 ? (
-              <Link to="/hearings" search={{ ...search, page: data.page - 1 }} aria-label="Previous page" className="inline-flex h-11 items-center rounded-lg border border-line bg-raised px-3 font-medium">
+              <Link to="/hearings" search={{ ...search, page: data.page - 1 }} aria-label="Previous page" className={pageLinkClass}>
                 <PageWord direction="back">Previous</PageWord>
               </Link>
             ) : undefined
           }
           next={
             data.page < data.pages ? (
-              <Link to="/hearings" search={{ ...search, page: data.page + 1 }} aria-label="Next page" className="inline-flex h-11 items-center rounded-lg bg-accent px-3 font-medium text-accent-fg">
+              <Link to="/hearings" search={{ ...search, page: data.page + 1 }} aria-label="Next page" className={pageNextClass}>
                 <PageWord direction="forward">Next</PageWord>
               </Link>
             ) : undefined
@@ -93,29 +99,18 @@ function HearingsPage() {
         <ul className="mt-4 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
           {data.items.map((item, index) => (
             <li key={`${item.billId}-${item.when}-${index}`}>
-              <Link to="/bill/$billId" params={{ billId: item.billId }} className="block px-4 py-4 hover:bg-paper sm:px-5">
-                <span className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <p className="text-sm text-muted">{item.kind}</p>
-                  <p className="ml-auto text-right text-sm text-muted">
-                    {item.when}
-                    {item.place ? ` · ${item.place}` : ""}
-                  </p>
-                </span>
-                <p className="mt-1 flex flex-wrap items-baseline gap-2 font-medium">
-                  <BillNumber number={item.number} />
-                  <SideMark side={item.side} />
-                  <span>· {item.title}</span>
-                </p>
-                {item.topics.length ? (
-                  <p className="mt-2 flex flex-wrap gap-2">
-                    {item.topics.map((topic) => (
-                      <span key={topic} className="rounded-md bg-chip px-2 py-1 text-xs font-medium text-ink">
-                        {topic}
-                      </span>
-                    ))}
-                  </p>
-                ) : null}
-              </Link>
+              <SessionRow
+                  item={{
+                    billId: item.billId,
+                    kind: item.kind,
+                    when: item.when,
+                    place: item.place,
+                    number: item.number,
+                    side: item.side,
+                    title: item.title,
+                    topics: item.topics,
+                  }}
+                />
             </li>
           ))}
         </ul>

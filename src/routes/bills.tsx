@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { BillList } from "@/components/bill-row";
-import { Field, PageIntro, PageWord, Pager, SearchMark, controlClass } from "@/components/shell";
+import { Field, PageIntro, PageWord, Pager, SearchMark, buttonClass, controlClass, pageLinkClass, pageNextClass } from "@/components/shell";
 import { loadBills } from "@/lib/legislature/api";
 import type { BillSearch } from "@/lib/legislature/types";
 import { asQuery, searchAction } from "@/lib/legislature/query";
 
-const pageLink = "inline-flex h-11 items-center rounded-lg border border-line bg-raised px-3 font-medium";
-const pageNext = "inline-flex h-11 items-center rounded-lg bg-accent px-3 font-medium text-accent-fg";
+const pageLink = pageLinkClass;
+const pageNext = pageNextClass;
 
 export const Route = createFileRoute("/bills")({
   validateSearch: (search: Record<string, unknown>): BillSearch => ({
@@ -150,7 +150,7 @@ function BillFilters({
         </select>
       </Field>
       <div className="flex items-end">
-        <button type="submit" className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 font-medium text-accent-fg">
+        <button type="submit" className={buttonClass}>
           <SearchMark />
           Search
         </button>
@@ -184,6 +184,7 @@ function BillsPager({
       page={page}
       pages={pages}
       total={total}
+      unit="bills"
       aside={showSort ? <SortControl search={search} /> : undefined}
       previous={
         page > 1 ? (
