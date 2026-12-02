@@ -385,15 +385,7 @@ export function getMember(id: string) {
     .map((item) => {
       const bill = billsById.get(item.billId);
       if (!bill) return null;
-      return {
-        id: bill.id,
-        number: bill.number,
-        title: bill.title || "Title is not in the current bill table",
-        prime: item.prime,
-        status: outcomeFor(bill).sentence,
-        life: lifeLabel(outcomeFor(bill).kind),
-        side: sponsorSide(bill.sponsors.map((sponsor) => sponsor.party)),
-      };
+      return { ...billHit(bill), prime: item.prime };
     })
     .filter((item): item is NonNullable<typeof item> => item !== null);
   const code = partyMark(member.party);

@@ -1,5 +1,6 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { BillNumber, CopyLink, lifeClass, MailLink, SideMark } from "@/components/shell";
+import { BillList } from "@/components/bill-row";
+import { CopyLink, MailLink, SideMark } from "@/components/shell";
 import { loadMember } from "@/lib/legislature/api";
 
 export const Route = createFileRoute("/member/$personId")({
@@ -52,19 +53,9 @@ function MemberPage() {
       {member.bills.length === 0 ? (
         <p className="mt-3 text-muted">No sponsored bills in this session table.</p>
       ) : (
-        <ul className="mt-3 divide-y divide-line rounded-3xl border border-line bg-raised">
-          {member.bills.map((bill) => (
-            <li key={bill.id}>
-              <Link to="/bill/$billId" params={{ billId: bill.id }} className="block px-4 py-3 hover:bg-paper">
-                <p className="text-sm text-muted">
-                  <BillNumber number={bill.number} /> <SideMark side={bill.side} /> · {bill.prime ? "Prime sponsor" : "Co-sponsor"} · <span className={lifeClass(bill.life)}>{bill.life}</span>
-                </p>
-                <p className="mt-1">{bill.title}</p>
-                <p className="mt-1 text-sm text-muted">{bill.status}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-3">
+          <BillList bills={member.bills} roleFor={(bill) => (bill.prime ? "Prime sponsor" : "Co-sponsor")} />
+        </div>
       )}
     </article>
   );

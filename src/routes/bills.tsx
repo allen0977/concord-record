@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { BillNumber, ChamberWord, Field, lifeClass, PageIntro, PageWord, Pager, SearchMark, SideMark, controlClass } from "@/components/shell";
+import { BillList } from "@/components/bill-row";
+import { Field, PageIntro, PageWord, Pager, SearchMark, controlClass } from "@/components/shell";
 import { loadBills } from "@/lib/legislature/api";
 import type { BillSearch } from "@/lib/legislature/types";
 import { asQuery } from "@/lib/legislature/query";
@@ -50,43 +51,9 @@ function BillsPage() {
             : "Nothing matched. Try a broader topic, or switch the session year to both."}
         </p>
       ) : (
-        <ul className="mt-4 divide-y divide-line rounded-3xl border border-line bg-raised">
-          {data.items.map((bill) => (
-            <li key={bill.id}>
-              <Link to="/bill/$billId" params={{ billId: bill.id }} className="block px-4 py-4 hover:bg-paper sm:px-5">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="flex min-w-0 flex-wrap items-center gap-2">
-                    <BillNumber number={bill.number} label={false} className="font-medium tracking-wide" />
-                    <SideMark side={bill.side} />
-                  </p>
-                  <ChamberWord number={bill.number} />
-                </div>
-                <p className="mt-1 text-lg leading-snug">{bill.title}</p>
-                {bill.sponsors ? <p className="mt-2 text-sm font-medium text-ink">{bill.sponsors}</p> : null}
-                <p className="mt-2 text-sm text-ink">
-                  <span className={`font-medium ${lifeClass(bill.life)}`}>{bill.life}</span>
-                  {bill.plain ? ` · ${bill.plain}` : ""}
-                </p>
-                {bill.subjectName || bill.committee ? (
-                  <p className="mt-2 text-sm text-muted">
-                    {bill.subjectName ? <span className="block sm:inline">{bill.subjectName}</span> : null}
-                    {bill.subjectName && bill.committee ? <span className="hidden sm:inline"> · </span> : null}
-                    {bill.committee ? <span className="mt-0.5 block sm:mt-0 sm:inline">{bill.committee}</span> : null}
-                  </p>
-                ) : null}
-                {bill.topics.length ? (
-                  <p className="mt-2 flex flex-wrap gap-2">
-                    {bill.topics.map((topic) => (
-                      <span key={topic} className="rounded-md bg-chip px-2 py-1 text-xs font-medium text-ink">
-                        {topic}
-                      </span>
-                    ))}
-                  </p>
-                ) : null}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-4">
+          <BillList bills={data.items} />
+        </div>
       )}
 
       <div className="mt-6">

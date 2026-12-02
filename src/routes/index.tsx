@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BillNumber, ExternalMark, lifeClass, PageIntro, SearchMark, SideMark, controlClass } from "@/components/shell";
+import { BillList } from "@/components/bill-row";
+import { ExternalMark, PageIntro, SearchMark, controlClass } from "@/components/shell";
 import { loadHome } from "@/lib/legislature/api";
 import { CITIZENS_TOWN } from "@/lib/legislature/civic";
 
@@ -105,23 +106,7 @@ function Home() {
               Past hearings
             </Link>
           </div>
-          <ul className="divide-y divide-line rounded-3xl border border-line bg-raised">
-            {data.recent.map((bill) => (
-              <li key={bill.id}>
-                <Link to="/bill/$billId" params={{ billId: bill.id }} className="block px-4 py-4 hover:bg-paper">
-                  <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
-                    <BillNumber number={bill.number} />
-                    <SideMark side={bill.side} />
-                    <span>
-                      · <span className={lifeClass(bill.life)}>{bill.life}</span>
-                    </span>
-                  </p>
-                  <p className="mt-1 font-medium">{bill.title}</p>
-                  <p className="mt-1 text-sm text-muted">{bill.plain}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <BillList bills={data.recent} />
         </section>
       </div>
     </div>

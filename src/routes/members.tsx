@@ -38,7 +38,17 @@ function MembersPage() {
         </Offsite>
         , including the cities that are split into wards. House district numbers start over in each county, so district 6 is a different seat in Belknap than in Cheshire. Choose the county, then search the number.
       </p>
-      <form key={`${search.q}|${search.chamber}|${search.county}`} action="/members" method="get" className="grid grid-cols-1 gap-3 rounded-3xl border border-line bg-raised p-4 sm:grid-cols-2 lg:grid-cols-3">
+      <form
+        key={`${search.q}|${search.chamber}|${search.county}`}
+        action="/members"
+        method="get"
+        className="grid grid-cols-1 gap-3 rounded-3xl border border-line bg-raised p-4 sm:grid-cols-2 lg:grid-cols-3"
+        onSubmit={(event) => {
+          for (const field of event.currentTarget.elements) {
+            if ((field instanceof HTMLInputElement || field instanceof HTMLSelectElement) && field.name && field.value === "") field.disabled = true;
+          }
+        }}
+      >
         <div className="sm:col-span-2 lg:col-span-3">
           <Field label="Search">
             <input name="q" defaultValue={search.q} placeholder="A name or a district" className={controlClass} />

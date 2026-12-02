@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — A bill is one row, wherever it is shown
+
+The bill list, a legislator's bills, the home page, and This week all use the same row. A person's own page adds one line the others do not: Prime sponsor or Co-sponsor. Hearings stay a meeting, not a bill. A copied search is a plain address, such as /members?q=Lino+M.+Avellani, with the blanks and the page number left off.
+
 ## 2026-12-02 — A number in the search box is still text
 
 The address bar reads a bare 6 as a number, and the page was throwing that away. The search then showed everyone, which is why Abbas appeared for a district he is not in. A typed number is kept, on legislators, bills, and past hearings.
