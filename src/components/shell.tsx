@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { formatRead } from "@/lib/legislature/format";
 
@@ -8,6 +9,25 @@ const LINKS = [
   { to: "/hearings", label: "Past hearings" },
   { to: "/members", label: "Legislators" },
 ] as const;
+
+export function CopyLink() {
+  const [copied, setCopied] = useState(false);
+
+  return (
+    <button
+      type="button"
+      className="text-sm font-medium text-accent"
+      onClick={() => {
+        void navigator.clipboard.writeText(window.location.href).then(() => {
+          setCopied(true);
+          window.setTimeout(() => setCopied(false), 2000);
+        });
+      }}
+    >
+      <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>
+    </button>
+  );
+}
 
 export function Shell({
   generatedAt,

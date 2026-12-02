@@ -1,4 +1,5 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { CopyLink } from "@/components/shell";
 import { loadMember } from "@/lib/legislature/api";
 
 export const Route = createFileRoute("/member/$personId")({
@@ -35,6 +36,9 @@ function MemberPage() {
       <h1 className="mt-3 font-serif text-4xl font-medium tracking-tight">{member.name}</h1>
       <p className="mt-2 text-muted">
         {[member.chamber, member.party, member.district ? `District ${member.district}` : "", place].filter(Boolean).join(" · ")}
+      </p>
+      <p className="mt-3">
+        <CopyLink />
       </p>
       {member.email ? (
         <p className="mt-2">

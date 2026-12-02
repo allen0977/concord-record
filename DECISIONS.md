@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — Copy link is on a bill and on a legislator only
+
+The address is already the shareable link, and people do not copy it, especially on a phone. A bill page and a legislator's page each have one **Copy link** control. It copies the address of that page and says "Link copied." There is no row of social icons. Speak, This week, the home page, and the lists do not get the control.
+
 ## 2026-12-02 — A bad import fails at startup, and the sentence has tests
 
 The JSON used to be parsed and asserted into a type. A missing field or a broken file would surface as a crash on whichever page touched it first. `corpus.ts` now checks the fields a page will read, and throws `CorpusError` with the file name and the record. The server does not start on a half-loaded corpus.

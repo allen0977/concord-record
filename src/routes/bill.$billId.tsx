@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { CopyLink } from "@/components/shell";
 import { loadBill } from "@/lib/legislature/api";
 import { CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN } from "@/lib/legislature/civic";
 import { keyFor, splitOfficial, type Code } from "@/lib/legislature/shorthand";
@@ -42,6 +43,9 @@ function BillPage() {
       <p className="mt-4 max-w-3xl text-lg font-medium leading-snug">{bill.plain}</p>
       <p className="mt-1 text-sm font-medium text-muted">
         {bill.life} · {bill.status}
+      </p>
+      <p className="mt-3">
+        <CopyLink />
       </p>
 
       {bill.topics.length ? (

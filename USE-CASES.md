@@ -8,7 +8,7 @@ The person in mind is a neighbor, not a lawyer and not a staffer. A legislator i
 
 They arrive with one question. The home page is the only place that teaches the doors. The menu is for the second visit, and its words have to match the cards.
 
-**They heard a bill number.** Someone says "HB 112." They type it into the search. The bill page gives the title, one sentence on where it stands, and the docket under that. **Weigh in** sends them to the House or Senate sign-in form and says the form will not open on that bill. They pick the hearing date, then the number. Citizens Count is there when they want a staff summary.
+**They heard a bill number.** Someone says "HB 112." They type it into the search. The bill page gives the title, one sentence on where it stands, and the docket under that. **Copy link** copies the address of that bill. **Weigh in** sends them to the House or Senate sign-in form and says the form will not open on that bill. They pick the hearing date, then the number. Citizens Count is there when they want a staff summary.
 
 **They care about a subject, not a number.** They choose Education, or Housing, on the home page. The list is bills still moving. They open two or three, read the sentence, and leave. They do not start on Past hearings or on the board calendar.
 
@@ -24,7 +24,7 @@ What they are here for is a bill they can name, a topic they can name, or a hear
 
 They already have the official site, a committee clerk, and a calendar email. They open this when those are slower than one sentence. There is no account and no "my committee" saved for them.
 
-**They want their own bills.** They search their name on Legislators. Each sponsored bill has the same sentence a constituent would see, and a prime sponsorship is marked apart from a co-sponsor.
+**They want their own bills.** They search their name on Legislators. Each sponsored bill has the same sentence a constituent would see, and a prime sponsorship is marked apart from a co-sponsor. **Copy link** on that person's page is the address to send.
 
 **They want their committee.** They open Bills, choose House or Senate, then the committee, and leave the list on still moving. That is the pile their committee has not finished. Past hearings is what that committee already took up. Speak is everything still ahead, and it is not filtered to one committee, so they scan it.
 
@@ -55,3 +55,4 @@ Past hearings and the board calendar sound alike and are not. One is the history
 - Put the board calendar back beside Past hearings.
 - Give a legislator a different status sentence from the one a neighbor sees.
 - Hide Speak or This week behind Bills. Those are the two visits that are about time, not about search.
+- Add a row of share icons. Copy link belongs on a bill and on a legislator, and nowhere else.
