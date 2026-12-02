@@ -190,7 +190,7 @@ export function Pager({
   );
 }
 
-export function BillNumber({ number, className }: { number: string; className?: string }) {
+export function BillNumber({ number, className, label = true }: { number: string; className?: string; label?: boolean }) {
   const match = /^([A-Za-z]+)\s*(.*)$/.exec(number.trim());
   const kind = match ? BILL_KINDS[match[1].toUpperCase()] : undefined;
   if (!kind) return <span className={className}>{number}</span>;
@@ -202,11 +202,20 @@ export function BillNumber({ number, className }: { number: string; className?: 
           {kind.spoken} {match?.[2]}
         </span>
       </span>
-      <span aria-hidden="true" className="text-sm font-sans font-normal text-muted">
-        {kind.label}
-      </span>
+      {label ? (
+        <span aria-hidden="true" className="text-sm font-sans font-normal text-muted">
+          {kind.label}
+        </span>
+      ) : null}
     </span>
   );
+}
+
+export function ChamberWord({ number }: { number: string }) {
+  const match = /^([A-Za-z]+)/.exec(number.trim());
+  const label = match ? BILL_KINDS[match[1].toUpperCase()]?.label : "";
+  if (!label) return null;
+  return <span aria-hidden="true" className="shrink-0 text-sm text-muted">{label}</span>;
 }
 
 const BILL_KINDS: Record<string, { spoken: string; label: string }> = {
