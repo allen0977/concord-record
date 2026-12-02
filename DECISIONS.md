@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — Legislators use the same kind of search as bills
+
+The form is a labeled search, a chamber, and a county, then Search. County is a list because Rockingham and Belknap are counties, and a person will not guess that word. A district number goes in the search box, and it stays a box because House district 22 and Senate district 22 are different. A single-letter middle name is shown with a period. The roster is not consistent about that, and the page is.
+
 ## 2026-12-02 — Legislators are a directory, not a second bill list
 
 The list is last name, and it says so. There is no Sort control. A directory has one order people look for, and a menu would only crowd the page buttons. The party chip sits beside the name, in the same colors as a bill. An independent gets the chip and no new color. County and district stay on the left. The bill count stays on the right, with House or Senate under it. The list pages like the others, twenty at a time.

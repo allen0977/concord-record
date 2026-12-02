@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Offsite, PageIntro, PageWord, Pager, SearchMark, SideMark, controlClass } from "@/components/shell";
+import { Offsite, Field, PageIntro, PageWord, Pager, SearchMark, SideMark, controlClass } from "@/components/shell";
 import { loadMembers } from "@/lib/legislature/api";
 import { CITIZENS_TOWN } from "@/lib/legislature/civic";
 
@@ -9,6 +9,8 @@ const pageNext = "inline-flex h-11 items-center rounded-lg bg-accent px-3 font-m
 export const Route = createFileRoute("/members")({
   validateSearch: (search: Record<string, unknown>) => ({
     q: typeof search.q === "string" ? search.q : "",
+    chamber: search.chamber === "H" || search.chamber === "S" ? search.chamber : "",
+    county: typeof search.county === "string" ? search.county : "",
     page: Math.max(1, Math.floor(Number(search.page)) || 1),
   }),
   loaderDeps: ({ search }) => search,
@@ -35,15 +37,35 @@ function MembersPage() {
         </Offsite>
         , including the cities that are split into wards.
       </p>
-      <form key={search.q} action="/members" method="get" className="flex flex-col gap-2 rounded-3xl border border-line bg-raised p-4 sm:flex-row">
-        <label className="sr-only" htmlFor="member-q">
-          Search members
-        </label>
-        <input id="member-q" name="q" defaultValue={search.q} placeholder="A legislator's name" className={controlClass} />
-        <button type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-5 font-medium text-accent-fg">
-          <SearchMark />
-          Search
-        </button>
+      <form key={`${search.q}|${search.chamber}|${search.county}`} action="/members" method="get" className="grid grid-cols-1 gap-3 rounded-3xl border border-line bg-raised p-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="sm:col-span-2 lg:col-span-3">
+          <Field label="Search">
+            <input name="q" defaultValue={search.q} placeholder="A name or a district" className={controlClass} />
+          </Field>
+        </div>
+        <Field label="Chamber">
+          <select name="chamber" defaultValue={search.chamber} className={controlClass}>
+            <option value="">Either</option>
+            <option value="H">House</option>
+            <option value="S">Senate</option>
+          </select>
+        </Field>
+        <Field label="County">
+          <select name="county" defaultValue={search.county} className={controlClass}>
+            <option value="">Any county</option>
+            {data.facets.counties.map((county) => (
+              <option key={county} value={county}>
+                {county}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <div className="flex items-end">
+          <button type="submit" className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 font-medium text-accent-fg">
+            <SearchMark />
+            Search
+          </button>
+        </div>
       </form>
 
       <div className="mt-6">
@@ -51,7 +73,7 @@ function MembersPage() {
       </div>
 
       {data.items.length === 0 ? (
-        <p className="mt-8 text-muted">No legislator matched. Try a last name.</p>
+        <p className="mt-8 text-muted">No legislator matched. Try a last name, or set the chamber back to either.</p>
       ) : (
         <ul className="mt-4 divide-y divide-line rounded-3xl border border-line bg-raised">
           {data.items.map((member) => {
@@ -95,7 +117,7 @@ function MembersPager({
   pages,
   total,
 }: {
-  search: { q: string; page: number };
+  search: { q: string; chamber: string; county: string; page: number };
   page: number;
   pages: number;
   total: number;
@@ -109,14 +131,14 @@ function MembersPager({
       note="last name"
       previous={
         page > 1 ? (
-          <Link to="/members" search={{ q: search.q, page: page - 1 }} aria-label="Previous page" className={pageLink}>
+          <Link to="/members" search={{ q: search.q, chamber: search.chamber, county: search.county, page: page - 1 }} aria-label="Previous page" className={pageLink}>
             <PageWord direction="back">Previous</PageWord>
           </Link>
         ) : undefined
       }
       next={
         page < pages ? (
-          <Link to="/members" search={{ q: search.q, page: page + 1 }} aria-label="Next page" className={pageNext}>
+          <Link to="/members" search={{ q: search.q, chamber: search.chamber, county: search.county, page: page + 1 }} aria-label="Next page" className={pageNext}>
             <PageWord direction="forward">Next</PageWord>
           </Link>
         ) : undefined

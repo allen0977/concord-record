@@ -10,6 +10,7 @@ import { readBills, readDockets, readHearings, readLookups, readMeetings, readMe
 import { addDays, chamberName, formatDay, formatSpan, formatWhen, generalLabel, kindLabel, roomOnly, todayInConcord, weekdayLabel } from "./format";
 import { describeBill, hearingFactLabel, lifeLabel, readDocketLine } from "./plain";
 import { partyMark, sponsorSide } from "./side";
+import { formatPerson } from "./name";
 import { compareBills } from "./sort";
 import type { Outcome } from "./plain";
 import type {
@@ -89,7 +90,7 @@ function sponsorLine(bill: Bill): string {
   const lead = (primes.length ? primes : named.slice(0, 1)).slice(0, 2);
   if (!lead.length) return "";
   const extra = named.length - lead.length;
-  const base = lead.map((sponsor) => sponsor.name).join(", ");
+  const base = lead.map((sponsor) => formatPerson(sponsor.name)).join(", ");
   return extra > 0 ? `${base} and ${extra} more` : base;
 }
 
@@ -264,7 +265,7 @@ export function getBill(id: string) {
     side: sponsorSide(bill.sponsors.map((sponsor) => sponsor.party)),
     sponsors: bill.sponsors.map((sponsor) => ({
       id: sponsor.id,
-      name: sponsor.name || "Not on the current roster",
+      name: sponsor.name ? formatPerson(sponsor.name) : "Not on the current roster",
       party: sponsor.party,
       email: membersById.get(sponsor.id)?.email ?? "",
       prime: sponsor.prime,
@@ -342,14 +343,17 @@ export function searchHearings(query: HearingSearch) {
   };
 }
 
-export function searchMembers(query: { q: string; page: number }) {
+export function searchMembers(query: { q: string; chamber: string; county: string; page: number }) {
   const terms = query.q
     .toLowerCase()
     .split(/\s+/)
     .filter(Boolean);
+  const county = query.county.toLowerCase();
   const matched = members.filter((member) => {
+    if (query.chamber && member.chamber !== query.chamber) return false;
+    if (county && member.county.toLowerCase() !== county) return false;
     if (!terms.length) return true;
-    const hay = `${member.name} ${member.county} ${member.city} ${member.party} ${member.district}`.toLowerCase();
+    const hay = `${member.name} ${formatPerson(member.name)} ${member.county} ${member.city} ${member.party} ${member.district}`.toLowerCase();
     return terms.every((term) => hay.includes(term));
   });
   matched.sort(
@@ -362,9 +366,12 @@ export function searchMembers(query: { q: string; page: number }) {
     total: matched.length,
     page,
     pages,
+    facets: {
+      counties: [...new Set(members.map((member) => member.county).filter(Boolean))].sort((a, b) => a.localeCompare(b)),
+    },
     items: matched.slice(start, start + PAGE).map((member) => ({
       id: member.id,
-      name: member.name,
+      name: formatPerson(member.name),
       chamber: chamberName(member.chamber),
       party: partyMark(member.party),
       county: member.county,
@@ -396,7 +403,7 @@ export function getMember(id: string) {
   const code = partyMark(member.party);
   return {
     id: member.id,
-    name: member.name,
+    name: formatPerson(member.name),
     chamber: chamberName(member.chamber),
     party: code === "R" ? "Republican" : code === "D" ? "Democrat" : code === "I" ? "Independent" : member.party,
     partyCode: code,

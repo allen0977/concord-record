@@ -80,10 +80,12 @@ export const loadWeek = createServerFn({ method: "GET" }).handler(async () => {
 
 export const loadMembers = createServerFn({ method: "GET" })
   .validator((input: unknown) => {
-    const search = (input ?? {}) as { q?: unknown; page?: unknown };
+    const search = (input ?? {}) as { q?: unknown; chamber?: unknown; county?: unknown; page?: unknown };
     const page = Number(search.page);
     return {
       q: typeof search.q === "string" ? search.q.slice(0, 120) : "",
+      chamber: search.chamber === "H" || search.chamber === "S" ? search.chamber : "",
+      county: typeof search.county === "string" ? search.county.slice(0, 40) : "",
       page: Number.isFinite(page) && page > 0 ? Math.floor(page) : 1,
     };
   })
