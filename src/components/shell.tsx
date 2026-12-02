@@ -162,13 +162,13 @@ export function Pager({
   next?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+    <div className="flex flex-col gap-3 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
       <p className="text-muted">
         {total.toLocaleString()} records
         {pages > 1 ? ` · page ${page} of ${pages}` : ""}
       </p>
       {aside || pages > 1 ? (
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-nowrap items-center gap-2">
           {aside}
           {pages > 1 ? (
             <>

@@ -235,10 +235,11 @@ function BillsPager({
 function SortControl({ search }: { search: BillSearch }) {
   const navigate = useNavigate();
   return (
-    <label className="flex items-center gap-2 text-sm text-muted">
-      Sort
+    <label className="flex items-center text-sm text-muted">
+      <span className="sr-only">Sort</span>
       <select
-        className={`${controlClass} w-auto`}
+        aria-label="Sort"
+        className={`${controlClass} w-auto text-sm`}
         value={search.sort}
         onChange={(event) => {
           const sort = event.target.value === "number" ? "number" : "recent";
