@@ -1,5 +1,5 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { CopyLink, lifeClass, SideMark } from "@/components/shell";
+import { CopyLink, lifeClass, MailLink, SideMark } from "@/components/shell";
 import { loadMember } from "@/lib/legislature/api";
 
 export const Route = createFileRoute("/member/$personId")({
@@ -42,9 +42,7 @@ function MemberPage() {
       </p>
       {member.email ? (
         <p className="mt-2">
-          <a className="text-sm font-medium text-accent" href={`mailto:${member.email}`}>
-            {member.email}
-          </a>
+          <MailLink email={member.email} className="text-sm font-medium text-accent" />
         </p>
       ) : null}
       <h2 className="mt-10 font-serif text-2xl font-medium">Sponsored bills</h2>

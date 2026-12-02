@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageIntro, controlClass } from "@/components/shell";
+import { Offsite, PageIntro, SearchMark, controlClass } from "@/components/shell";
 import { loadMembers } from "@/lib/legislature/api";
 import { CITIZENS_TOWN } from "@/lib/legislature/civic";
 
@@ -26,9 +26,9 @@ function MembersPage() {
       />
       <p className="mb-6 max-w-3xl text-sm text-muted">
         A town search here matches the mailing address, which is often the State House.{" "}
-        <a href={CITIZENS_TOWN} className="font-medium text-accent" target="_blank" rel="noreferrer">
+        <Offsite href={CITIZENS_TOWN} className="font-medium text-accent">
           Citizens Count lists who represents a town
-        </a>
+        </Offsite>
         , including the cities that are split into wards.
       </p>
       <form key={search.q} action="/members" method="get" className="flex flex-col gap-2 rounded-3xl border border-line bg-raised p-4 sm:flex-row">
@@ -36,7 +36,8 @@ function MembersPage() {
           Search members
         </label>
         <input id="member-q" name="q" defaultValue={search.q} placeholder="A legislator's name" className={controlClass} />
-        <button type="submit" className="inline-flex h-11 items-center justify-center rounded-lg bg-accent px-5 font-medium text-accent-fg">
+        <button type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-5 font-medium text-accent-fg">
+          <SearchMark />
           Search
         </button>
       </form>

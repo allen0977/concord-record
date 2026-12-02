@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — Three marks, and the page buttons keep their words
+
+A magnifying glass sits on Search. A small arrow marks a link that leaves the site. An envelope marks an email. Nothing else gets an icon. Previous and Next keep the words and gain a chevron. The brackets alone look like code, and the words are how this site talks.
+
 ## 2026-12-02 — The words are Sort and Search
 
 Sort is the word people already know from other lists. Order sounds like a court order. The filter button says Search, not Apply or Submit. Apply sounds like an application, and Submit sounds like sending one. The same button on Past hearings says Search. Home and Legislators already did.

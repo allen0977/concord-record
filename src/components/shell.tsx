@@ -101,9 +101,9 @@ export function Shell({
           <div className="max-w-xl">
             <p>Public legislative data, rearranged. Not an official General Court site.</p>
             <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-              <a href="https://gc.nh.gov" className="font-medium text-accent" target="_blank" rel="noreferrer">
+              <Offsite href="https://gc.nh.gov" className="font-medium text-accent">
                 General Court
-              </a>
+              </Offsite>
               <Link to="/schedule" className="font-medium text-accent">
                 Boards and commissions
               </Link>
@@ -172,12 +172,90 @@ export function Pager({
           {aside}
           {pages > 1 ? (
             <>
-              {previous ?? <span className="inline-flex h-11 items-center rounded-lg px-3 text-faint">Previous</span>}
-              {next ?? <span className="inline-flex h-11 items-center rounded-lg px-3 text-faint">Next</span>}
+              {previous ?? (
+                <span className="inline-flex h-11 items-center rounded-lg px-3 text-faint">
+                  <PageWord direction="back">Previous</PageWord>
+                </span>
+              )}
+              {next ?? (
+                <span className="inline-flex h-11 items-center rounded-lg px-3 text-faint">
+                  <PageWord direction="forward">Next</PageWord>
+                </span>
+              )}
             </>
           ) : null}
         </div>
       ) : null}
     </div>
+  );
+}
+
+function Mark({ children, className = "h-4 w-4" }: { children: React.ReactNode; className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true" className={`inline-block shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {children}
+    </svg>
+  );
+}
+
+export function SearchMark() {
+  return (
+    <Mark>
+      <circle cx="7" cy="7" r="4.25" />
+      <path d="M10.5 10.5 13.5 13.5" />
+    </Mark>
+  );
+}
+
+export function ExternalMark() {
+  return (
+    <Mark className="h-3.5 w-3.5">
+      <path d="M6.5 3.5H3.75A1.25 1.25 0 0 0 2.5 4.75v7.5c0 .69.56 1.25 1.25 1.25h7.5c.69 0 1.25-.56 1.25-1.25V9.5" />
+      <path d="M9 2.5h4.5V7" />
+      <path d="M13.5 2.5 7.5 8.5" />
+    </Mark>
+  );
+}
+
+export function MailMark() {
+  return (
+    <Mark className="h-3.5 w-3.5">
+      <rect x="2" y="3.5" width="12" height="9" rx="1.25" />
+      <path d="m3 5 5 4 5-4" />
+    </Mark>
+  );
+}
+
+export function PageWord({ direction, children }: { direction: "back" | "forward"; children: React.ReactNode }) {
+  const mark = (
+    <Mark className="h-4 w-4">
+      <path d={direction === "back" ? "M10 3.5 5.5 8 10 12.5" : "M6 3.5 10.5 8 6 12.5"} />
+    </Mark>
+  );
+  return (
+    <span className="inline-flex items-center gap-1">
+      {direction === "back" ? mark : null}
+      {children}
+      {direction === "forward" ? mark : null}
+    </span>
+  );
+}
+
+export function Offsite({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
+  return (
+    <a href={href} className={["inline-flex items-center gap-1", className].filter(Boolean).join(" ")} target="_blank" rel="noreferrer">
+      {children}
+      <ExternalMark />
+      <span className="sr-only"> (opens another site)</span>
+    </a>
+  );
+}
+
+export function MailLink({ email, className }: { email: string; className?: string }) {
+  return (
+    <a href={`mailto:${email}`} className={["inline-flex items-center gap-1.5", className].filter(Boolean).join(" ")}>
+      <MailMark />
+      {email}
+    </a>
   );
 }

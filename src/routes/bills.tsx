@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Field, lifeClass, PageIntro, Pager, SideMark, controlClass } from "@/components/shell";
+import { Field, lifeClass, PageIntro, PageWord, Pager, SearchMark, SideMark, controlClass } from "@/components/shell";
 import { loadBills } from "@/lib/legislature/api";
 import type { BillSearch } from "@/lib/legislature/types";
 
@@ -174,7 +174,8 @@ function BillFilters({
         </select>
       </Field>
       <div className="flex items-end">
-        <button type="submit" className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-accent px-4 font-medium text-accent-fg">
+        <button type="submit" className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 font-medium text-accent-fg">
+          <SearchMark />
           Search
         </button>
       </div>
@@ -211,14 +212,14 @@ function BillsPager({
       previous={
         page > 1 ? (
           <Link to="/bills" search={{ ...search, page: page - 1 }} className={pageLink}>
-            Previous
+            <PageWord direction="back">Previous</PageWord>
           </Link>
         ) : undefined
       }
       next={
         page < pages ? (
           <Link to="/bills" search={{ ...search, page: page + 1 }} className={pageNext}>
-            Next
+            <PageWord direction="forward">Next</PageWord>
           </Link>
         ) : undefined
       }

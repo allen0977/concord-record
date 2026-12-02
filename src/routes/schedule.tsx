@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageIntro } from "@/components/shell";
+import { Offsite, PageIntro } from "@/components/shell";
 import { loadSchedule } from "@/lib/legislature/api";
 
 export const Route = createFileRoute("/schedule")({
@@ -58,9 +58,9 @@ function MeetingList({
               </p>
               <p className="mt-1 font-medium">{meeting.title}</p>
               {meeting.place ? <p className="text-sm text-muted">{meeting.place}</p> : null}
-              <a href={meeting.officialUrl} className="mt-2 inline-flex text-sm font-medium text-accent" target="_blank" rel="noreferrer">
+              <Offsite href={meeting.officialUrl} className="mt-2 text-sm font-medium text-accent">
                 Official details
-              </a>
+              </Offsite>
             </li>
           ))}
         </ul>

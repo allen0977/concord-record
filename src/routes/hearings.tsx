@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Field, PageIntro, Pager, SideMark, controlClass } from "@/components/shell";
+import { Field, PageIntro, PageWord, Pager, SearchMark, SideMark, controlClass } from "@/components/shell";
 import { loadHearings } from "@/lib/legislature/api";
 import type { HearingSearch } from "@/lib/legislature/types";
 
@@ -57,7 +57,8 @@ function HearingsPage() {
           </select>
         </Field>
         <div className="flex items-end">
-          <button type="submit" className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-accent px-4 font-medium text-accent-fg">
+          <button type="submit" className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 font-medium text-accent-fg">
+            <SearchMark />
             Search
           </button>
         </div>
@@ -71,14 +72,14 @@ function HearingsPage() {
           previous={
             data.page > 1 ? (
               <Link to="/hearings" search={{ ...search, page: data.page - 1 }} className="inline-flex h-11 items-center rounded-lg border border-line bg-raised px-3 font-medium">
-                Previous
+                <PageWord direction="back">Previous</PageWord>
               </Link>
             ) : undefined
           }
           next={
             data.page < data.pages ? (
               <Link to="/hearings" search={{ ...search, page: data.page + 1 }} className="inline-flex h-11 items-center rounded-lg bg-accent px-3 font-medium text-accent-fg">
-                Next
+                <PageWord direction="forward">Next</PageWord>
               </Link>
             ) : undefined
           }

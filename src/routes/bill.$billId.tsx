@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { CopyLink, lifeClass, SideMark } from "@/components/shell";
+import { CopyLink, lifeClass, MailLink, Offsite, SideMark } from "@/components/shell";
 import { loadBill } from "@/lib/legislature/api";
 import { CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN } from "@/lib/legislature/civic";
 import { keyFor, splitOfficial, type Code } from "@/lib/legislature/shorthand";
@@ -80,9 +80,9 @@ function BillPage() {
       </dl>
 
       <p className="mt-4">
-        <a href={bill.officialUrl} className="text-sm font-medium text-accent" target="_blank" rel="noreferrer">
+        <Offsite href={bill.officialUrl} className="text-sm font-medium text-accent">
           Open the official bill status page
-        </a>
+        </Offsite>
       </p>
 
       <section className="mt-8 max-w-3xl">
@@ -91,18 +91,10 @@ function BillPage() {
           The forms cannot open on {bill.number}. Pick the hearing date, then the bill. The House form asks for an account first. Citizens Count writes the staff summary.
         </p>
         <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
-          <a href={HOUSE_SIGN_IN} className="text-accent" target="_blank" rel="noreferrer">
-            House sign-in
-          </a>
-          <a href={SENATE_SIGN_IN} className="text-accent" target="_blank" rel="noreferrer">
-            Senate sign-in
-          </a>
-          <a href={bill.citizensUrl} className="text-accent" target="_blank" rel="noreferrer">
-            Citizens Count
-          </a>
-          <a href={CITIZENS_TESTIFY} className="text-accent" target="_blank" rel="noreferrer">
-            How a hearing works
-          </a>
+          <Offsite href={HOUSE_SIGN_IN} className="text-accent">House sign-in</Offsite>
+          <Offsite href={SENATE_SIGN_IN} className="text-accent">Senate sign-in</Offsite>
+          <Offsite href={bill.citizensUrl} className="text-accent">Citizens Count</Offsite>
+          <Offsite href={CITIZENS_TESTIFY} className="text-accent">How a hearing works</Offsite>
         </p>
       </section>
 
@@ -126,11 +118,7 @@ function BillPage() {
                     {[sponsor.prime ? "Prime" : "Co-sponsor", sponsor.party].filter(Boolean).join(" · ")}
                   </span>
                 </div>
-                {sponsor.email ? (
-                  <a className="text-sm font-medium text-accent" href={`mailto:${sponsor.email}`}>
-                    {sponsor.email}
-                  </a>
-                ) : null}
+                {sponsor.email ? <MailLink email={sponsor.email} className="text-sm font-medium text-accent" /> : null}
               </li>
             ))}
           </ul>

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageIntro, SideMark } from "@/components/shell";
+import { Offsite, PageIntro, SideMark } from "@/components/shell";
 import { loadUpcoming } from "@/lib/legislature/api";
 import { CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN } from "@/lib/legislature/civic";
 
@@ -21,19 +21,9 @@ function UpcomingPage() {
         lede="Bill hearings dated today or later. You do not have to be a lawyer. You do have to be brief. A public hearing is where you testify. An executive session is where the committee votes, and you can watch. Hearings that already happened are under Past hearings."
       />
       <p className="mb-8 max-w-3xl text-sm text-muted">
-        To register support or opposition, use the{" "}
-        <a href={HOUSE_SIGN_IN} className="font-medium text-accent" target="_blank" rel="noreferrer">
-          House sign-in form
-        </a>{" "}
-        or the{" "}
-        <a href={SENATE_SIGN_IN} className="font-medium text-accent" target="_blank" rel="noreferrer">
-          Senate sign-in form
-        </a>
-        . Neither one can open on a bill number. You pick the date, then the bill.{" "}
-        <a href={CITIZENS_TESTIFY} className="font-medium text-accent" target="_blank" rel="noreferrer">
-          Citizens Count explains how a hearing works
-        </a>
-        .
+        To register support or opposition, use the <Offsite href={HOUSE_SIGN_IN} className="font-medium text-accent">House sign-in form</Offsite> or the{" "}
+        <Offsite href={SENATE_SIGN_IN} className="font-medium text-accent">Senate sign-in form</Offsite>. Neither one can open on a bill number. You pick the date, then the bill.{" "}
+        <Offsite href={CITIZENS_TESTIFY} className="font-medium text-accent">Citizens Count explains how a hearing works</Offsite>.
       </p>
 
       {hearingCount === 0 ? (
@@ -96,9 +86,9 @@ function UpcomingPage() {
                       <p className="text-sm text-muted">{meeting.time}</p>
                       <p className="mt-1 font-medium">{meeting.title}</p>
                       {meeting.place ? <p className="text-sm text-muted">{meeting.place}</p> : null}
-                      <a href={meeting.officialUrl} className="mt-2 inline-flex text-sm font-medium text-accent" target="_blank" rel="noreferrer">
+                      <Offsite href={meeting.officialUrl} className="mt-2 text-sm font-medium text-accent">
                         Official details
-                      </a>
+                      </Offsite>
                     </li>
                   ))}
                 </ul>

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { lifeClass, PageIntro, SideMark, controlClass } from "@/components/shell";
+import { ExternalMark, lifeClass, PageIntro, SearchMark, SideMark, controlClass } from "@/components/shell";
 import { loadHome } from "@/lib/legislature/api";
 import { CITIZENS_TOWN } from "@/lib/legislature/civic";
 
@@ -26,7 +26,8 @@ function Home() {
         </label>
         <div className="mt-2 flex flex-col gap-2 sm:flex-row">
           <input id="home-q" name="q" placeholder="Education, HB 112, a sponsor's name" className={controlClass} />
-          <button type="submit" className="inline-flex h-11 items-center justify-center rounded-lg bg-accent px-5 font-medium text-accent-fg">
+          <button type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-5 font-medium text-accent-fg">
+            <SearchMark />
             Search
           </button>
         </div>
@@ -42,8 +43,12 @@ function Home() {
           <p className="mt-1 text-sm text-muted">The last seven days of bill actions. If none are recorded, it shows the newest week instead.</p>
         </Link>
         <a href={CITIZENS_TOWN} className="rounded-3xl border border-line bg-raised px-4 py-4 hover:border-accent sm:col-span-2" target="_blank" rel="noreferrer">
-          <p className="font-medium">Who represents my town</p>
+          <p className="flex items-center gap-2 font-medium">
+            Who represents my town
+            <ExternalMark />
+          </p>
           <p className="mt-1 text-sm text-muted">Not this site. Citizens Count matches a town, including cities that are split into wards.</p>
+          <span className="sr-only">Opens another site.</span>
         </a>
       </div>
 
