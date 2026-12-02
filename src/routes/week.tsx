@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { lifeClass, PageIntro } from "@/components/shell";
+import { lifeClass, PageIntro, SideMark } from "@/components/shell";
 import { loadWeek } from "@/lib/legislature/api";
 
 export const Route = createFileRoute("/week")({
@@ -73,8 +73,12 @@ function ActionList({
                 {day.items.map((bill) => (
                   <li key={bill.id}>
                     <Link to="/bill/$billId" params={{ billId: bill.id }} className="block px-4 py-4 hover:bg-paper sm:px-5">
-                      <p className="text-sm text-muted">
-                        {bill.number} · <span className={lifeClass(bill.life)}>{bill.life}</span>
+                      <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
+                        {bill.number}
+                        <SideMark side={bill.side} />
+                        <span>
+                          · <span className={lifeClass(bill.life)}>{bill.life}</span>
+                        </span>
                       </p>
                       <p className="mt-1 font-medium">{bill.title}</p>
                       <p className="mt-1 text-sm text-ink">{bill.plain}</p>

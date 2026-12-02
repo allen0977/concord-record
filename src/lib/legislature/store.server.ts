@@ -9,6 +9,7 @@ import { citizensCountUrl } from "./civic";
 import { readBills, readDockets, readHearings, readLookups, readMeetings, readMembers, readMeta } from "./corpus";
 import { addDays, chamberName, formatDay, formatSpan, formatWhen, generalLabel, kindLabel, roomOnly, todayInConcord, weekdayLabel } from "./format";
 import { describeBill, hearingFactLabel, lifeLabel, readDocketLine } from "./plain";
+import { sponsorSide } from "./side";
 import type { Outcome } from "./plain";
 import type {
   Bill,
@@ -108,6 +109,7 @@ function billHit(bill: Bill) {
     topics: bill.topics,
     committee: committee(bill.currentCommittee) || committee(bill.houseCommittee) || committee(bill.senateCommittee),
     sponsors: sponsorLine(bill),
+    side: sponsorSide(bill.sponsors.map((sponsor) => sponsor.party)),
     lastAction: formatWhen(bill.lastAction),
   };
 }
@@ -263,10 +265,12 @@ export function getBill(id: string) {
     senateCommittee: committee(bill.senateCommittee),
     currentCommittee: committee(bill.currentCommittee),
     topics: bill.topics,
+    side: sponsorSide(bill.sponsors.map((sponsor) => sponsor.party)),
     sponsors: bill.sponsors.map((sponsor) => ({
       id: sponsor.id,
       name: sponsor.name || "Not on the current roster",
       party: sponsor.party,
+      email: membersById.get(sponsor.id)?.email ?? "",
       prime: sponsor.prime,
       linked: Boolean(sponsor.name),
     })),
@@ -335,6 +339,7 @@ export function searchHearings(query: HearingSearch) {
         when: hearing.at ? formatWhen(hearing.at) : "Date not parsed",
         kind: kindLabel(hearing.kind),
         place: roomOnly(hearing.place),
+        side: sponsorSide(bill.sponsors.map((sponsor) => sponsor.party)),
         topics: bill.topics.slice().sort((a, b) => a.localeCompare(b)),
       };
     }),
@@ -380,6 +385,7 @@ export function getMember(id: string) {
         prime: item.prime,
         status: outcomeFor(bill).sentence,
         life: lifeLabel(outcomeFor(bill).kind),
+        side: sponsorSide(bill.sponsors.map((sponsor) => sponsor.party)),
       };
     })
     .filter((item): item is NonNullable<typeof item> => item !== null);
@@ -442,6 +448,7 @@ export function getUpcoming() {
         time: clock(hearing.at),
         place: roomOnly(hearing.place),
         note: attendNote(hearing.kind),
+        side: sponsorSide(bill.sponsors.map((sponsor) => sponsor.party)),
         speak: hearing.kind === "hearing",
         sort: `${hearing.kind === "hearing" ? "0" : hearing.kind === "work" ? "1" : "2"}-${hearing.at}`,
       },

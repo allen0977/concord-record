@@ -10,6 +10,19 @@ const LINKS = [
   { to: "/members", label: "Legislators" },
 ] as const;
 
+export function SideMark({ side }: { side: string }) {
+  if (side !== "R" && side !== "D" && side !== "both") return null;
+  const label = side === "both" ? "Both" : side;
+  const tone = side === "R" ? "bg-gop-bg text-gop" : side === "D" ? "bg-dem-bg text-dem" : "bg-mix-bg text-mix";
+  const name = side === "R" ? "Republican sponsors" : side === "D" ? "Democratic sponsors" : "Sponsors from both parties";
+  return (
+    <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-sm font-medium ${tone}`}>
+      {label}
+      <span className="sr-only">, {name}</span>
+    </span>
+  );
+}
+
 export function lifeClass(life: string): string {
   if (life === "Became law") return "text-law";
   if (life === "Ended") return "text-ended";

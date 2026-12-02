@@ -4,6 +4,12 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — A sponsor mark is a small chip, not a painted row
+
+A bill list shows R, D, or Both from the parties already stored on the sponsors. Lower case is treated as the same party. A blank party is ignored. An independent alone gets no chip. An independent alongside Republicans or Democrats counts as Both.
+
+The chip is letters plus a color, so it still reads without the color. Republican red is not the brick used for Ended. Democratic blue is not the spruce used for links. The row itself stays paper. The chip is inside the link, so it opens the bill. The sponsor list on that page includes the email. The public dump has no phone numbers, so none are shown.
+
 ## 2026-12-02 — Color means a bill's life, and the archive steps back
 
 The home page no longer leads with counts of the archive. Those numbers described the files, not a job. The kicker "House and Senate, kept" is gone for the same reason.

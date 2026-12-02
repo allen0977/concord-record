@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Field, PageIntro, Pager, controlClass } from "@/components/shell";
+import { Field, PageIntro, Pager, SideMark, controlClass } from "@/components/shell";
 import { loadHearings } from "@/lib/legislature/api";
 import type { HearingSearch } from "@/lib/legislature/types";
 
@@ -99,8 +99,10 @@ function HearingsPage() {
                     {item.place ? ` · ${item.place}` : ""}
                   </p>
                 </span>
-                <p className="mt-1 font-medium">
-                  {item.number} · {item.title}
+                <p className="mt-1 flex flex-wrap items-baseline gap-2 font-medium">
+                  {item.number}
+                  <SideMark side={item.side} />
+                  <span>· {item.title}</span>
                 </p>
                 {item.topics.length ? (
                   <p className="mt-2 flex flex-wrap gap-2">

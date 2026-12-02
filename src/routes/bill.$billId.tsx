@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { CopyLink, lifeClass } from "@/components/shell";
+import { CopyLink, lifeClass, SideMark } from "@/components/shell";
 import { loadBill } from "@/lib/legislature/api";
 import { CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN } from "@/lib/legislature/civic";
 import { keyFor, splitOfficial, type Code } from "@/lib/legislature/shorthand";
@@ -39,7 +39,10 @@ function BillPage() {
         {bill.year} session · LSR {bill.lsrNo || bill.lsr}
       </p>
       <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h1 className="font-serif text-4xl font-medium tracking-tight">{bill.number}</h1>
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="font-serif text-4xl font-medium tracking-tight">{bill.number}</h1>
+          <SideMark side={bill.side} />
+        </div>
         <CopyLink />
       </div>
       <p className="mt-3 max-w-3xl text-xl leading-snug text-ink">{bill.title}</p>
@@ -110,17 +113,24 @@ function BillPage() {
         ) : (
           <ul className="mt-3 divide-y divide-line rounded-3xl border border-line bg-raised">
             {bill.sponsors.map((sponsor) => (
-              <li key={`${sponsor.id}-${sponsor.name}`} className="flex items-baseline justify-between gap-3 px-4 py-3">
-                {sponsor.linked ? (
-                  <Link to="/member/$personId" params={{ personId: sponsor.id }} className="font-medium text-accent">
-                    {sponsor.name}
-                  </Link>
-                ) : (
-                  <span>{sponsor.name}</span>
-                )}
-                <span className="text-sm text-muted">
-                  {[sponsor.prime ? "Prime" : "Co-sponsor", sponsor.party].filter(Boolean).join(" · ")}
-                </span>
+              <li key={`${sponsor.id}-${sponsor.name}`} className="px-4 py-3">
+                <div className="flex items-baseline justify-between gap-3">
+                  {sponsor.linked ? (
+                    <Link to="/member/$personId" params={{ personId: sponsor.id }} className="font-medium text-accent">
+                      {sponsor.name}
+                    </Link>
+                  ) : (
+                    <span>{sponsor.name}</span>
+                  )}
+                  <span className="text-sm text-muted">
+                    {[sponsor.prime ? "Prime" : "Co-sponsor", sponsor.party].filter(Boolean).join(" · ")}
+                  </span>
+                </div>
+                {sponsor.email ? (
+                  <a className="text-sm font-medium text-accent" href={`mailto:${sponsor.email}`}>
+                    {sponsor.email}
+                  </a>
+                ) : null}
               </li>
             ))}
           </ul>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Field, lifeClass, PageIntro, Pager, controlClass } from "@/components/shell";
+import { Field, lifeClass, PageIntro, Pager, SideMark, controlClass } from "@/components/shell";
 import { loadBills } from "@/lib/legislature/api";
 import type { BillSearch } from "@/lib/legislature/types";
 
@@ -53,7 +53,10 @@ function BillsPage() {
             <li key={bill.id}>
               <Link to="/bill/$billId" params={{ billId: bill.id }} className="block px-4 py-4 hover:bg-paper sm:px-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="font-medium tracking-wide">{bill.number}</p>
+                  <p className="flex items-center gap-2 font-medium tracking-wide">
+                    {bill.number}
+                    <SideMark side={bill.side} />
+                  </p>
                   <p className={`text-sm ${lifeClass(bill.life) || "text-muted"}`}>{bill.life}</p>
                 </div>
                 <p className="mt-1 text-lg leading-snug">{bill.title}</p>
