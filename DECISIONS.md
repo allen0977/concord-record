@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — A bill row reads title, people, status, topic
+
+The number stays on top, because that is how the bills are told apart. Under it: the title, the sponsor names, then where it stands, then the topic chips. The official subject and the committee come last, and they stay quiet.
+
 ## 2026-12-02 — Sort does not say Sort on a narrow screen
 
 The menu already says Latest action or Bill number, so the word Sort is there for a screen reader and not on the page. The page buttons stay full height. On a phone the count sits on its own line, and Sort, Previous, and Next stay on one line instead of wrapping.

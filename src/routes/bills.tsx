@@ -53,23 +53,16 @@ function BillsPage() {
           {data.items.map((bill) => (
             <li key={bill.id}>
               <Link to="/bill/$billId" params={{ billId: bill.id }} className="block px-4 py-4 hover:bg-paper sm:px-5">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="flex flex-wrap items-center gap-2">
-                    <BillNumber number={bill.number} className="font-medium tracking-wide" />
-                    <SideMark side={bill.side} />
-                  </p>
-                  <p className={`text-sm ${lifeClass(bill.life) || "text-muted"}`}>{bill.life}</p>
-                </div>
+                <p className="flex flex-wrap items-center gap-2">
+                  <BillNumber number={bill.number} className="font-medium tracking-wide" />
+                  <SideMark side={bill.side} />
+                </p>
                 <p className="mt-1 text-lg leading-snug">{bill.title}</p>
-                <p className="mt-2 text-sm text-ink">{bill.plain}</p>
-                {bill.subjectName || bill.committee ? (
-                  <p className="mt-2 text-sm text-muted">
-                    {bill.subjectName ? <span className="block sm:inline">{bill.subjectName}</span> : null}
-                    {bill.subjectName && bill.committee ? <span className="hidden sm:inline"> · </span> : null}
-                    {bill.committee ? <span className="mt-0.5 block sm:mt-0 sm:inline">{bill.committee}</span> : null}
-                  </p>
-                ) : null}
-                {bill.sponsors ? <p className="mt-1 text-sm font-medium text-ink">{bill.sponsors}</p> : null}
+                {bill.sponsors ? <p className="mt-2 text-sm font-medium text-ink">{bill.sponsors}</p> : null}
+                <p className="mt-2 text-sm text-ink">
+                  <span className={`font-medium ${lifeClass(bill.life)}`}>{bill.life}</span>
+                  {bill.plain ? ` · ${bill.plain}` : ""}
+                </p>
                 {bill.topics.length ? (
                   <p className="mt-2 flex flex-wrap gap-2">
                     {bill.topics.map((topic) => (
@@ -77,6 +70,13 @@ function BillsPage() {
                         {topic}
                       </span>
                     ))}
+                  </p>
+                ) : null}
+                {bill.subjectName || bill.committee ? (
+                  <p className="mt-2 text-sm text-muted">
+                    {bill.subjectName ? <span className="block sm:inline">{bill.subjectName}</span> : null}
+                    {bill.subjectName && bill.committee ? <span className="hidden sm:inline"> · </span> : null}
+                    {bill.committee ? <span className="mt-0.5 block sm:mt-0 sm:inline">{bill.committee}</span> : null}
                   </p>
                 ) : null}
               </Link>
