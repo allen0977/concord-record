@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — The party mark stays on the bill, not the name under it
+
+A bill row already shows R, D, or Both beside the number. Repeating it beside Jay D. Markell was the same fact twice. The names under the title are names only. On the bill's own sponsor list, each person still has the mark, because that row has no bill number.
+
 ## 2026-12-02 — A sponsor's party sits next to the name
 
 The colored mark is the same one used on a bill and on a legislator. On the list it sits beside the one or two names that fit, and "and 5 more" stays words. On the bill, Prime or Co-sponsor stays on the right, and the letter is no longer repeated there. The default bills address is /bills. Year, still moving, and latest action are left off unless they were changed.

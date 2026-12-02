@@ -28,14 +28,9 @@ export function BillRow({ bill, role }: { bill: BillRowBill; role?: string }) {
       <p className="mt-1 text-lg leading-snug">{bill.title}</p>
       {role ? <p className="mt-2 text-sm font-medium text-ink">{role}</p> : null}
       {bill.leads.length ? (
-        <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-ink">
-          {bill.leads.map((sponsor) => (
-            <span key={sponsor.name} className="inline-flex items-center gap-1.5">
-              {sponsor.name}
-              <SideMark side={sponsor.party} />
-            </span>
-          ))}
-          {bill.extra > 0 ? <span>and {bill.extra} more</span> : null}
+        <p className="mt-2 text-sm font-medium text-ink">
+          {bill.leads.map((sponsor) => sponsor.name).join(", ")}
+          {bill.extra > 0 ? ` and ${bill.extra} more` : ""}
         </p>
       ) : null}
       <p className="mt-2 text-sm text-ink">
