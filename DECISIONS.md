@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — A sponsor's party sits next to the name
+
+The colored mark is the same one used on a bill and on a legislator. On the list it sits beside the one or two names that fit, and "and 5 more" stays words. On the bill, Prime or Co-sponsor stays on the right, and the letter is no longer repeated there. The default bills address is /bills. Year, still moving, and latest action are left off unless they were changed.
+
 ## 2026-12-02 — A hover stays inside the rounded card
 
 The row highlight was a square, so it covered the round corners of the first and last bill. The list clips that highlight. The same clip is on legislators, past hearings, and the speak list.

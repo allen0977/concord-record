@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Offsite, Field, PageIntro, PageWord, Pager, SearchMark, SideMark, controlClass } from "@/components/shell";
 import { loadMembers } from "@/lib/legislature/api";
 import { CITIZENS_TOWN } from "@/lib/legislature/civic";
-import { asQuery } from "@/lib/legislature/query";
+import { asQuery, searchAction } from "@/lib/legislature/query";
 
 const pageLink = "inline-flex h-11 items-center rounded-lg border border-line bg-raised px-3 font-medium";
 const pageNext = "inline-flex h-11 items-center rounded-lg bg-accent px-3 font-medium text-accent-fg";
@@ -44,9 +44,8 @@ function MembersPage() {
         method="get"
         className="grid grid-cols-1 gap-3 rounded-3xl border border-line bg-raised p-4 sm:grid-cols-2 lg:grid-cols-3"
         onSubmit={(event) => {
-          for (const field of event.currentTarget.elements) {
-            if ((field instanceof HTMLInputElement || field instanceof HTMLSelectElement) && field.name && field.value === "") field.disabled = true;
-          }
+          event.preventDefault();
+          window.location.assign(searchAction(event.currentTarget));
         }}
       >
         <div className="sm:col-span-2 lg:col-span-3">

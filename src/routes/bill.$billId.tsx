@@ -108,17 +108,18 @@ function BillPage() {
           <ul className="mt-3 divide-y divide-line rounded-3xl border border-line bg-raised">
             {bill.sponsors.map((sponsor) => (
               <li key={`${sponsor.id}-${sponsor.name}`} className="px-4 py-3">
-                <div className="flex items-baseline justify-between gap-3">
-                  {sponsor.linked ? (
-                    <Link to="/member/$personId" params={{ personId: sponsor.id }} className="font-medium text-accent">
-                      {sponsor.name}
-                    </Link>
-                  ) : (
-                    <span>{sponsor.name}</span>
-                  )}
-                  <span className="text-sm text-muted">
-                    {[sponsor.prime ? "Prime" : "Co-sponsor", sponsor.party].filter(Boolean).join(" · ")}
+                <div className="flex items-center justify-between gap-3">
+                  <span className="flex min-w-0 flex-wrap items-center gap-2">
+                    {sponsor.linked ? (
+                      <Link to="/member/$personId" params={{ personId: sponsor.id }} className="font-medium text-accent">
+                        {sponsor.name}
+                      </Link>
+                    ) : (
+                      <span>{sponsor.name}</span>
+                    )}
+                    <SideMark side={sponsor.party} />
                   </span>
+                  <span className="shrink-0 text-sm text-muted">{sponsor.prime ? "Prime" : "Co-sponsor"}</span>
                 </div>
                 {sponsor.email ? <MailLink email={sponsor.email} className="text-sm font-medium text-accent" /> : null}
               </li>

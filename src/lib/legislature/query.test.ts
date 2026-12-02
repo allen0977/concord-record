@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { asQuery, parseSearch, stringifySearch } from "./query.ts";
+import { asQuery, omitSearchValue, parseSearch, stringifySearch } from "./query.ts";
 
 describe("asQuery", () => {
   it("keeps a number typed into the search box", () => {
@@ -14,5 +14,8 @@ describe("asQuery", () => {
     assert.equal(stringifySearch({ q: "6", page: 2 }), "?q=6&page=2");
     assert.equal(parseSearch("?q=%226%22").q, "6");
     assert.equal(parseSearch("?q=Lino+M.+Avellani").q, "Lino M. Avellani");
+    assert.equal(stringifySearch({ q: "", year: "2026", moving: "moving", sort: "recent", page: 1 }), "");
+    assert.equal(stringifySearch({ year: "2025", moving: "all", sort: "number" }), "?year=2025&moving=all&sort=number");
+    assert.equal(omitSearchValue("sort", "recent"), true);
   });
 });

@@ -3,6 +3,18 @@ export function asQuery(value: unknown, max: number): string {
   return text.slice(0, max);
 }
 
+const SEARCH_DEFAULTS: Record<string, string> = {
+  year: "2026",
+  moving: "moving",
+  sort: "recent",
+  page: "1",
+};
+
+export function omitSearchValue(key: string, value: unknown): boolean {
+  if (value == null || value === "") return true;
+  return SEARCH_DEFAULTS[key] === String(value);
+}
+
 export function parseSearch(searchStr: string): Record<string, unknown> {
   const params = new URLSearchParams(searchStr.startsWith("?") ? searchStr.slice(1) : searchStr);
   const search: Record<string, unknown> = {};
@@ -13,12 +25,21 @@ export function parseSearch(searchStr: string): Record<string, unknown> {
 export function stringifySearch(search: Record<string, unknown>): string {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(search)) {
-    if (value == null || value === "") continue;
-    if (key === "page" && (value === 1 || value === "1")) continue;
+    if (omitSearchValue(key, value)) continue;
     params.set(key, String(value));
   }
   const rendered = params.toString();
   return rendered ? `?${rendered}` : "";
+}
+
+export function searchAction(form: HTMLFormElement): string {
+  const params = new URLSearchParams();
+  for (const [key, value] of new FormData(form)) {
+    if (typeof value === "string" && !omitSearchValue(key, value)) params.set(key, value);
+  }
+  const action = form.getAttribute("action") || "";
+  const rendered = params.toString();
+  return rendered ? `${action}?${rendered}` : action;
 }
 
 function unquote(value: string): string {

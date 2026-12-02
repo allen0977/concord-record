@@ -4,7 +4,7 @@ import { BillList } from "@/components/bill-row";
 import { Field, PageIntro, PageWord, Pager, SearchMark, controlClass } from "@/components/shell";
 import { loadBills } from "@/lib/legislature/api";
 import type { BillSearch } from "@/lib/legislature/types";
-import { asQuery } from "@/lib/legislature/query";
+import { asQuery, searchAction } from "@/lib/legislature/query";
 
 const pageLink = "inline-flex h-11 items-center rounded-lg border border-line bg-raised px-3 font-medium";
 const pageNext = "inline-flex h-11 items-center rounded-lg bg-accent px-3 font-medium text-accent-fg";
@@ -84,7 +84,7 @@ function BillFilters({
   }
 
   return (
-    <form action="/bills" method="get" className="grid grid-cols-1 gap-3 rounded-3xl border border-line bg-raised p-4 sm:grid-cols-2 lg:grid-cols-3">
+    <form action="/bills" method="get" className="grid grid-cols-1 gap-3 rounded-3xl border border-line bg-raised p-4 sm:grid-cols-2 lg:grid-cols-3" onSubmit={(event) => { event.preventDefault(); window.location.assign(searchAction(event.currentTarget)); }}>
       <input type="hidden" name="sort" value={search.sort} />
       <div className="sm:col-span-2 lg:col-span-3">
         <Field label="Search">

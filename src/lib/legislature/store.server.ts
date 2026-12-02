@@ -85,14 +85,14 @@ function numberQuery(q: string): boolean {
   return /^(?:hb|sb|hr|sr|hjr|sjr|hcr|scr|cacr|cac|lsr)\d{1,5}$/.test(compact) || /^\d{2,5}$/.test(compact);
 }
 
-function sponsorLine(bill: Bill): string {
+function sponsorLead(bill: Bill): { leads: { name: string; party: string }[]; extra: number } {
   const named = bill.sponsors.filter((sponsor) => sponsor.name);
   const primes = named.filter((sponsor) => sponsor.prime);
   const lead = (primes.length ? primes : named.slice(0, 1)).slice(0, 2);
-  if (!lead.length) return "";
-  const extra = named.length - lead.length;
-  const base = lead.map((sponsor) => formatPerson(sponsor.name)).join(", ");
-  return extra > 0 ? `${base} and ${extra} more` : base;
+  return {
+    leads: lead.map((sponsor) => ({ name: formatPerson(sponsor.name), party: partyMark(sponsor.party) })),
+    extra: named.length - lead.length,
+  };
 }
 
 function billHit(bill: Bill) {
@@ -111,7 +111,7 @@ function billHit(bill: Bill) {
     chamber: chamberName(bill.origin),
     topics: bill.topics,
     committee: committee(bill.currentCommittee) || committee(bill.houseCommittee) || committee(bill.senateCommittee),
-    sponsors: sponsorLine(bill),
+    ...sponsorLead(bill),
     side: sponsorSide(bill.sponsors.map((sponsor) => sponsor.party)),
     lastAction: formatWhen(bill.lastAction),
   };
@@ -267,7 +267,7 @@ export function getBill(id: string) {
     sponsors: bill.sponsors.map((sponsor) => ({
       id: sponsor.id,
       name: sponsor.name ? formatPerson(sponsor.name) : "Not on the current roster",
-      party: sponsor.party,
+      party: partyMark(sponsor.party),
       email: membersById.get(sponsor.id)?.email ?? "",
       prime: sponsor.prime,
       linked: Boolean(sponsor.name),
