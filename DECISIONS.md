@@ -6,7 +6,7 @@ The date is when the choice was made in this project, not the legislative date o
 
 ## 2026-12-02 — A bill row reads title, people, status, topic
 
-The number stays on top, because that is how the bills are told apart. On the bill list the party mark sits beside the number, and House, Senate, Resolution, or Amendment sits on the right. Under that line: the title, the sponsor names, then where it stands, then the topic chips. The official subject and the committee come last, and they stay quiet.
+The number stays on top, because that is how the bills are told apart. On the bill list the party mark sits beside the number, and House, Senate, Resolution, or Amendment sits on the right. Under that line: the title, the sponsor names, then where it stands, then the official subject and the committee. The topic chips are last.
 
 ## 2026-12-02 — Sort does not say Sort on a narrow screen
 

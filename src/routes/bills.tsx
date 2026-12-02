@@ -66,6 +66,13 @@ function BillsPage() {
                   <span className={`font-medium ${lifeClass(bill.life)}`}>{bill.life}</span>
                   {bill.plain ? ` · ${bill.plain}` : ""}
                 </p>
+                {bill.subjectName || bill.committee ? (
+                  <p className="mt-2 text-sm text-muted">
+                    {bill.subjectName ? <span className="block sm:inline">{bill.subjectName}</span> : null}
+                    {bill.subjectName && bill.committee ? <span className="hidden sm:inline"> · </span> : null}
+                    {bill.committee ? <span className="mt-0.5 block sm:mt-0 sm:inline">{bill.committee}</span> : null}
+                  </p>
+                ) : null}
                 {bill.topics.length ? (
                   <p className="mt-2 flex flex-wrap gap-2">
                     {bill.topics.map((topic) => (
@@ -73,13 +80,6 @@ function BillsPage() {
                         {topic}
                       </span>
                     ))}
-                  </p>
-                ) : null}
-                {bill.subjectName || bill.committee ? (
-                  <p className="mt-2 text-sm text-muted">
-                    {bill.subjectName ? <span className="block sm:inline">{bill.subjectName}</span> : null}
-                    {bill.subjectName && bill.committee ? <span className="hidden sm:inline"> · </span> : null}
-                    {bill.committee ? <span className="mt-0.5 block sm:mt-0 sm:inline">{bill.committee}</span> : null}
                   </p>
                 ) : null}
               </Link>
