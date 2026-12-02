@@ -38,14 +38,14 @@ function BillPage() {
         {" · "}
         {bill.year} session · LSR {bill.lsrNo || bill.lsr}
       </p>
-      <h1 className="mt-3 font-serif text-4xl font-medium tracking-tight">{bill.number}</h1>
+      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h1 className="font-serif text-4xl font-medium tracking-tight">{bill.number}</h1>
+        <CopyLink />
+      </div>
       <p className="mt-3 max-w-3xl text-xl leading-snug text-ink">{bill.title}</p>
       <p className="mt-4 max-w-3xl text-lg font-medium leading-snug">{bill.plain}</p>
       <p className="mt-1 text-sm font-medium text-muted">
         {bill.life} · {bill.status}
-      </p>
-      <p className="mt-3">
-        <CopyLink />
       </p>
 
       {bill.topics.length ? (

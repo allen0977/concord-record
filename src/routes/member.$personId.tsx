@@ -33,12 +33,12 @@ function MemberPage() {
           Legislators
         </Link>
       </p>
-      <h1 className="mt-3 font-serif text-4xl font-medium tracking-tight">{member.name}</h1>
+      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h1 className="font-serif text-4xl font-medium tracking-tight">{member.name}</h1>
+        <CopyLink />
+      </div>
       <p className="mt-2 text-muted">
         {[member.chamber, member.party, member.district ? `District ${member.district}` : "", place].filter(Boolean).join(" · ")}
-      </p>
-      <p className="mt-3">
-        <CopyLink />
       </p>
       {member.email ? (
         <p className="mt-2">
