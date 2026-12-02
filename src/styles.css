@@ -15,12 +15,9 @@
   --color-accent-fg: #f6f3ec;
   --color-law: #1d5c3a;
   --color-ended: #7a332c;
-  --color-gop: #9f1239;
-  --color-gop-bg: #f8e8ec;
-  --color-dem: #1a4f8b;
-  --color-dem-bg: #e7eef6;
-  --color-mix: #5c3d7a;
-  --color-mix-bg: #f0eaf5;
+  --color-gop: #7a3038;
+  --color-dem: #1e4468;
+  --color-mix: #5c4a62;
 }
 
 @layer base {

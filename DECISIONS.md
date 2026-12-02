@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — A party mark is a border, not a pastel
+
+The pink and blue fills were the only bright patches on the paper. Republican, Democrat, and both parties are now a darker red, blue, or plum border with the same color for the letter. Independent stays a plain line.
+
 ## 2026-12-02 — A roll call shows the count, and the journal has the names
 
 The docket records a floor tally, such as 192–164, and not how each member voted. Committee lines marked RC are the regular calendar, not a roll call, and they are left out. The count is on the bill. The link opens the House or Senate journal, which lists the names. Following a bill by email stays on the official page. The home page and the bill say to use Subscribe there.
