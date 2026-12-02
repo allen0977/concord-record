@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { BillNumber, CopyLink, MailLink, Offsite, SideMark, chipClass, lifeClass, sectionClass } from "@/components/shell";
+import { BillNumber, ChamberWord, CopyLink, MailLink, Offsite, SideMark, chipClass, lifeClass, sectionClass } from "@/components/shell";
 import { loadBill } from "@/lib/legislature/api";
 import { CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN } from "@/lib/legislature/civic";
 import { keyFor, splitOfficial, type Code } from "@/lib/legislature/shorthand";
@@ -38,12 +38,17 @@ function BillPage() {
         {" · "}
         {bill.year} session · LSR {bill.lsrNo || bill.lsr}
       </p>
-      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <div className="mt-3 flex items-start justify-between gap-4">
         <h1 className="flex flex-wrap items-baseline gap-x-3 gap-y-2 font-serif text-4xl font-medium tracking-tight">
-          <BillNumber number={bill.number} labelClassName="text-2xl" />
+          <BillNumber number={bill.number} label={false} />
           <SideMark side={bill.side} large />
         </h1>
-        <CopyLink />
+        <div className="shrink-0 text-right">
+          <ChamberWord number={bill.number} className="text-2xl text-muted" />
+          <div className="mt-1">
+            <CopyLink />
+          </div>
+        </div>
       </div>
       <p className="mt-3 max-w-3xl text-xl leading-snug text-ink">{bill.title}</p>
       <p className="mt-4 max-w-3xl text-lg font-medium leading-snug">{bill.plain}</p>

@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — House stays on the right of a bill, including the title
+
+The list puts the chamber on the right and the party mark by the number. The bill page had put House back beside the number. It is on the right again, at title size, with Copy link under it.
+
 ## 2026-12-02 — A title-sized bill number needs a title-sized chamber
 
 On the bill page the number is the page title. House and the party mark were still the list size, so they looked pasted on. They sit on the same baseline, at a size that belongs with the title. A legislator's party mark does the same next to the name. Lists stay small.

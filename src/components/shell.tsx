@@ -226,11 +226,11 @@ export function BillNumber({ number, className, label = true, labelClassName = "
   );
 }
 
-export function ChamberWord({ number }: { number: string }) {
+export function ChamberWord({ number, className = "shrink-0 text-sm text-muted" }: { number: string; className?: string }) {
   const match = /^([A-Za-z]+)/.exec(number.trim());
   const label = match ? BILL_KINDS[match[1].toUpperCase()]?.label : "";
   if (!label) return null;
-  return <span aria-hidden="true" className="shrink-0 text-sm text-muted">{label}</span>;
+  return <span aria-hidden="true" className={className}>{label}</span>;
 }
 
 const BILL_KINDS: Record<string, { spoken: string; label: string }> = {
