@@ -15,6 +15,7 @@ function billSearch(input: unknown): BillSearch {
     year,
     committee: typeof search.committee === "string" ? search.committee.slice(0, 12) : "",
     moving,
+    sort: search.sort === "number" ? "number" : "recent",
     page: Number.isFinite(page) && page > 0 ? Math.floor(page) : 1,
   };
 }

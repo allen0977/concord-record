@@ -10,6 +10,7 @@ import { readBills, readDockets, readHearings, readLookups, readMeetings, readMe
 import { addDays, chamberName, formatDay, formatSpan, formatWhen, generalLabel, kindLabel, roomOnly, todayInConcord, weekdayLabel } from "./format";
 import { describeBill, hearingFactLabel, lifeLabel, readDocketLine } from "./plain";
 import { sponsorSide } from "./side";
+import { compareBills } from "./sort";
 import type { Outcome } from "./plain";
 import type {
   Bill,
@@ -195,12 +196,7 @@ export function searchBills(query: BillSearch) {
     .filter(Boolean);
   const compact = query.q.toLowerCase().replace(/[^a-z0-9]/g, "");
   const matched = bills.filter((bill) => matchesBill(bill, query, terms, compact));
-  matched.sort((a, b) => {
-    const aExact = compact && a.numberKey.toLowerCase() === compact ? 1 : 0;
-    const bExact = compact && b.numberKey.toLowerCase() === compact ? 1 : 0;
-    if (aExact !== bExact) return bExact - aExact;
-    return (b.lastAction || "").localeCompare(a.lastAction || "") || a.number.localeCompare(b.number);
-  });
+  matched.sort((a, b) => compareBills(a, b, query.sort === "number" ? "number" : "recent", compact));
   const pages = Math.max(1, Math.ceil(matched.length / PAGE));
   const page = Math.min(query.page, pages);
   const start = (page - 1) * PAGE;

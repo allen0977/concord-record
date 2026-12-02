@@ -110,6 +110,7 @@ export type BillSearch = {
   year: string;
   committee: string;
   moving: string;
+  sort: "recent" | "number";
   page: number;
 };
 

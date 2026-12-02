@@ -16,6 +16,7 @@ export const Route = createFileRoute("/bills")({
     year: search.year === "2025" || search.year === 2025 ? "2025" : search.year === "all" ? "all" : "2026",
     committee: typeof search.committee === "string" ? search.committee : "",
     moving: search.moving === "all" ? "all" : "moving",
+    sort: search.sort === "number" ? "number" : "recent",
     page: Math.max(1, Math.floor(Number(search.page)) || 1),
   }),
   loaderDeps: ({ search }) => search,
@@ -171,6 +172,12 @@ function BillFilters({
           })}
         </select>
       </Field>
+      <Field label="Order">
+        <select name="sort" defaultValue={search.sort} className={controlClass}>
+          <option value="recent">Latest action</option>
+          <option value="number">Bill number</option>
+        </select>
+      </Field>
       <div className="flex items-end">
         <button type="submit" className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-accent px-4 font-medium text-accent-fg">
           Apply
@@ -193,6 +200,7 @@ function BillsPager({ search, page, pages, total }: { search: BillSearch; page: 
       page={page}
       pages={pages}
       total={total}
+      detail={search.sort === "number" ? "bill number" : "latest action"}
       previous={
         page > 1 ? (
           <Link to="/bills" search={{ ...search, page: page - 1 }} className={pageLink}>

@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — Bills can be ordered two ways
+
+The bill list defaults to the latest docket line. The count says so. The other order is bill number, so a committee list reads HB 2 before HB 10. An exact bill number still comes first either way. Past hearings, Speak, and This week stay in time order and have no sort control.
+
 ## 2026-12-02 — A sponsor mark is a small chip, not a painted row
 
 A bill list shows R, D, or Both from the parties already stored on the sponsors. Lower case is treated as the same party. A blank party is ignored. An independent alone gets no chip. An independent alongside Republicans or Democrats counts as Both.

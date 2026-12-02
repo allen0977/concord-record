@@ -150,19 +150,22 @@ export function Pager({
   page,
   pages,
   total,
+  detail,
   previous,
   next,
 }: {
   page: number;
   pages: number;
   total: number;
+  detail?: string;
   previous?: React.ReactNode;
   next?: React.ReactNode;
 }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
       <p className="text-muted">
-        {total.toLocaleString()} records{pages > 1 ? ` · page ${page} of ${pages}` : ""}
+        {total.toLocaleString()} records{detail ? ` · ${detail}` : ""}
+        {pages > 1 ? ` · page ${page} of ${pages}` : ""}
       </p>
       {pages > 1 ? (
         <div className="flex gap-2">
