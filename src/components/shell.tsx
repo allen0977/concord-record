@@ -1,0 +1,127 @@
+import { Link, useRouterState } from "@tanstack/react-router";
+import { formatWhen } from "@/lib/legislature/format";
+
+const LINKS = [
+  { to: "/week", label: "This week" },
+  { to: "/upcoming", label: "Upcoming" },
+  { to: "/bills", label: "Bills" },
+  { to: "/hearings", label: "Hearings" },
+  { to: "/schedule", label: "Schedule" },
+  { to: "/members", label: "Members" },
+] as const;
+
+export function Shell({
+  generatedAt,
+  children,
+}: {
+  generatedAt: string;
+  children: React.ReactNode;
+}) {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-20 focus:rounded-lg focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-fg"
+      >
+        Skip to content
+      </a>
+      <header className="border-b border-line bg-paper">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-end sm:justify-between">
+          <Link to="/" className="group block">
+            <p className="text-sm font-medium tracking-wide text-muted">New Hampshire General Court</p>
+            <p className="font-serif text-2xl font-medium tracking-tight text-ink group-hover:text-accent">
+              Concord Record
+            </p>
+          </Link>
+          <nav className="flex flex-wrap gap-2" aria-label="Primary">
+            {LINKS.map((link) => {
+              const active = pathname === link.to || pathname.startsWith(`${link.to}/`);
+              return (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  className={
+                    active
+                      ? "inline-flex h-11 items-center rounded-lg bg-accent px-3 text-sm font-medium text-accent-fg"
+                      : "inline-flex h-11 items-center rounded-lg px-3 text-sm font-medium text-ink hover:bg-chip"
+                  }
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      </header>
+      <main id="content" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+        {children}
+      </main>
+      <footer className="border-t border-line">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>Public legislative data, rearranged. Not an official General Court site.</p>
+          <p>Record read {formatWhen(generatedAt) || generatedAt}.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export function PageIntro({
+  kicker,
+  title,
+  lede,
+}: {
+  kicker?: string;
+  title: string;
+  lede: string;
+}) {
+  return (
+    <header className="mb-8 max-w-3xl">
+      {kicker ? <p className="mb-2 text-sm font-medium text-muted">{kicker}</p> : null}
+      <h1 className="font-serif text-4xl font-medium tracking-tight text-ink">{title}</h1>
+      <p className="mt-3 text-lg text-muted">{lede}</p>
+    </header>
+  );
+}
+
+export function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <label className="block text-sm font-medium text-ink">
+      {label}
+      <div className="mt-1">{children}</div>
+    </label>
+  );
+}
+
+export const controlClass =
+  "h-11 w-full rounded-lg border border-line bg-raised px-3 text-base text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+export function Pager({
+  page,
+  pages,
+  total,
+  previous,
+  next,
+}: {
+  page: number;
+  pages: number;
+  total: number;
+  previous?: React.ReactNode;
+  next?: React.ReactNode;
+}) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+      <p className="text-muted">
+        {total.toLocaleString()} records{pages > 1 ? ` · page ${page} of ${pages}` : ""}
+      </p>
+      {pages > 1 ? (
+        <div className="flex gap-2">
+          {previous ?? <span className="inline-flex h-11 items-center rounded-lg px-3 text-faint">Previous</span>}
+          {next ?? <span className="inline-flex h-11 items-center rounded-lg px-3 text-faint">Next</span>}
+        </div>
+      ) : null}
+    </div>
+  );
+}

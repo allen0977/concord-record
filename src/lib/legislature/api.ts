@@ -1,0 +1,92 @@
+import { createServerFn } from "@tanstack/react-start";
+import type { BillSearch, HearingSearch } from "./types";
+
+function billSearch(input: unknown): BillSearch {
+  const search = (input ?? {}) as Partial<BillSearch>;
+  const chamber = search.chamber === "H" || search.chamber === "S" ? search.chamber : "";
+  const page = Number(search.page);
+  const year = search.year === "2025" || search.year === "all" ? search.year : "2026";
+  const moving = search.moving === "all" ? "all" : "moving";
+  return {
+    q: typeof search.q === "string" ? search.q.slice(0, 200) : "",
+    topic: typeof search.topic === "string" ? search.topic.slice(0, 80) : "",
+    chamber,
+    status: typeof search.status === "string" ? search.status.slice(0, 8) : "",
+    year,
+    committee: typeof search.committee === "string" ? search.committee.slice(0, 12) : "",
+    moving,
+    page: Number.isFinite(page) && page > 0 ? Math.floor(page) : 1,
+  };
+}
+
+function hearingSearch(input: unknown): HearingSearch {
+  const search = (input ?? {}) as Partial<HearingSearch>;
+  const page = Number(search.page);
+  const kind = search.kind === "hearing" || search.kind === "executive" || search.kind === "work" ? search.kind : "";
+  return {
+    q: typeof search.q === "string" ? search.q.slice(0, 200) : "",
+    topic: typeof search.topic === "string" ? search.topic.slice(0, 80) : "",
+    kind,
+    page: Number.isFinite(page) && page > 0 ? Math.floor(page) : 1,
+  };
+}
+
+export const loadMeta = createServerFn({ method: "GET" }).handler(async () => {
+  const { getMeta } = await import("./store.server");
+  return getMeta();
+});
+
+export const loadHome = createServerFn({ method: "GET" }).handler(async () => {
+  const { getHome } = await import("./store.server");
+  return getHome();
+});
+
+export const loadBills = createServerFn({ method: "GET" })
+  .validator(billSearch)
+  .handler(async ({ data }) => {
+    const { searchBills } = await import("./store.server");
+    return searchBills(data);
+  });
+
+export const loadBill = createServerFn({ method: "GET" })
+  .validator((id: string) => id)
+  .handler(async ({ data }) => {
+    const { getBill } = await import("./store.server");
+    return getBill(data);
+  });
+
+export const loadSchedule = createServerFn({ method: "GET" }).handler(async () => {
+  const { getSchedule } = await import("./store.server");
+  return getSchedule();
+});
+
+export const loadHearings = createServerFn({ method: "GET" })
+  .validator(hearingSearch)
+  .handler(async ({ data }) => {
+    const { searchHearings } = await import("./store.server");
+    return searchHearings(data);
+  });
+
+export const loadUpcoming = createServerFn({ method: "GET" }).handler(async () => {
+  const { getUpcoming } = await import("./store.server");
+  return getUpcoming();
+});
+
+export const loadWeek = createServerFn({ method: "GET" }).handler(async () => {
+  const { getWeek } = await import("./store.server");
+  return getWeek();
+});
+
+export const loadMembers = createServerFn({ method: "GET" })
+  .validator((q: string) => (typeof q === "string" ? q.slice(0, 120) : ""))
+  .handler(async ({ data }) => {
+    const { searchMembers } = await import("./store.server");
+    return searchMembers(data);
+  });
+
+export const loadMember = createServerFn({ method: "GET" })
+  .validator((id: string) => id)
+  .handler(async ({ data }) => {
+    const { getMember } = await import("./store.server");
+    return getMember(data);
+  });

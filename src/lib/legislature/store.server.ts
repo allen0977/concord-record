@@ -1,0 +1,513 @@
+import billsRaw from "../../data/legislature/bills.json?raw";
+import docketsRaw from "../../data/legislature/dockets.json?raw";
+import hearingsRaw from "../../data/legislature/hearings.json?raw";
+import lookupsRaw from "../../data/legislature/lookups.json?raw";
+import meetingsRaw from "../../data/legislature/meetings.json?raw";
+import membersRaw from "../../data/legislature/members.json?raw";
+import metaRaw from "../../data/legislature/meta.json?raw";
+import { addDays, chamberName, formatDay, formatSpan, formatWhen, generalLabel, kindLabel, roomOnly, todayInConcord, weekdayLabel } from "./format";
+import { describeBill, hearingFactLabel, lifeLabel, readDocketLine } from "./plain";
+import type { Outcome } from "./plain";
+import type {
+  Bill,
+  BillSearch,
+  DocketEntry,
+  Hearing,
+  HearingSearch,
+  Lookups,
+  Meeting,
+  Member,
+  Meta,
+} from "./types";
+
+const bills = JSON.parse(billsRaw) as Bill[];
+const dockets = JSON.parse(docketsRaw) as Record<string, DocketEntry[]>;
+const hearings = JSON.parse(hearingsRaw) as Hearing[];
+const meetings = JSON.parse(meetingsRaw) as Meeting[];
+const members = JSON.parse(membersRaw) as Member[];
+const lookups = JSON.parse(lookupsRaw) as Lookups;
+lookups.topics.sort((a, b) => a.localeCompare(b));
+const meta = JSON.parse(metaRaw) as Meta;
+
+const billsById = new Map(bills.map((bill) => [bill.id, bill]));
+const membersById = new Map(members.map((member) => [member.id, member]));
+const committeeName = new Map(lookups.committees.map((item) => [item.code, item.name]));
+const haystacks = new Map<string, string>();
+const outcomes = new Map<string, Outcome>();
+
+const PAGE = 20;
+
+function committee(code: string): string {
+  return committeeName.get(code) ?? "";
+}
+
+function committeeChamber(code: string): "House" | "Senate" | "" {
+  const lead = code[0]?.toUpperCase();
+  if (lead === "H") return "House";
+  if (lead === "S") return "Senate";
+  return "";
+}
+
+function haystack(bill: Bill): string {
+  const cached = haystacks.get(bill.id);
+  if (cached) return cached;
+  const text = [
+    bill.number,
+    bill.numberKey,
+    bill.title,
+    bill.subjectName,
+    bill.lsrNo,
+    bill.lsr,
+    ...bill.topics,
+    ...bill.sponsors.map((sponsor) => `${sponsor.name} ${sponsor.party}`),
+    committee(bill.houseCommittee),
+    committee(bill.senateCommittee),
+    committee(bill.currentCommittee),
+    ...(dockets[bill.id] ?? []).map((entry) => entry.text),
+  ]
+    .join(" ")
+    .toLowerCase();
+  haystacks.set(bill.id, text);
+  return text;
+}
+
+function outcomeFor(bill: Bill): Outcome {
+  const cached = outcomes.get(bill.id);
+  if (cached) return cached;
+  const outcome = describeBill(bill, dockets[bill.id] ?? []);
+  outcomes.set(bill.id, outcome);
+  return outcome;
+}
+
+function numberQuery(q: string): boolean {
+  const compact = q.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return /^(?:hb|sb|hr|sr|hjr|sjr|hcr|scr|cacr|cac|lsr)\d{1,5}$/.test(compact) || /^\d{2,5}$/.test(compact);
+}
+
+function sponsorLine(bill: Bill): string {
+  const named = bill.sponsors.filter((sponsor) => sponsor.name);
+  const primes = named.filter((sponsor) => sponsor.prime);
+  const lead = (primes.length ? primes : named.slice(0, 1)).slice(0, 2);
+  if (!lead.length) return "";
+  const extra = named.length - lead.length;
+  const base = lead.map((sponsor) => sponsor.name).join(", ");
+  return extra > 0 ? `${base} and ${extra} more` : base;
+}
+
+function billHit(bill: Bill) {
+  const outcome = outcomeFor(bill);
+  return {
+    id: bill.id,
+    number: bill.number,
+    title: bill.title || "Title is not in the current bill table",
+    titled: bill.titled,
+    year: bill.year,
+    subjectName: bill.subjectName,
+    status: generalLabel(bill.generalCode, bill.generalStatus),
+    plain: outcome.sentence,
+    life: lifeLabel(outcome.kind),
+    origin: bill.origin,
+    chamber: chamberName(bill.origin),
+    topics: bill.topics,
+    committee: committee(bill.currentCommittee) || committee(bill.houseCommittee) || committee(bill.senateCommittee),
+    sponsors: sponsorLine(bill),
+    lastAction: formatWhen(bill.lastAction),
+  };
+}
+
+function matchesBill(bill: Bill, query: BillSearch, terms: string[], compact: string): boolean {
+  if (query.year === "2026" && bill.year !== 2026) return false;
+  if (query.year === "2025" && bill.year !== 2025) return false;
+  if (query.topic && !bill.topics.includes(query.topic)) return false;
+  if (query.chamber && bill.origin !== query.chamber) return false;
+  if (query.status && bill.generalCode !== query.status) return false;
+  if (query.committee) {
+    const codes = [bill.houseCommittee, bill.senateCommittee, bill.currentCommittee];
+    if (!codes.includes(query.committee)) return false;
+  }
+  if (query.moving !== "all" && !numberQuery(query.q) && !outcomeFor(bill).moving) return false;
+  if (!terms.length && !compact) return true;
+  const hay = haystack(bill);
+  const termsHit = terms.every((term) => hay.includes(term));
+  const numberHit = compact.length > 1 && bill.numberKey.toLowerCase().includes(compact);
+  return termsHit || numberHit;
+}
+
+export function getMeta() {
+  return meta;
+}
+
+export function getHome() {
+  const today = todayInConcord();
+  const upcoming = meetings.filter((meeting) => !meeting.cancelled && meeting.start.slice(0, 10) >= today);
+  const topicCounts = lookups.topics.map((topic) => ({
+    name: topic,
+    count: bills.filter((bill) => bill.year === 2026 && bill.titled && bill.topics.includes(topic) && outcomeFor(bill).moving).length,
+  }));
+  const recent = bills
+    .filter((bill) => bill.titled)
+    .slice()
+    .sort((a, b) => (b.lastAction || "").localeCompare(a.lastAction || ""))
+    .slice(0, 5)
+    .map(billHit);
+  return {
+    meta,
+    today,
+    topicCounts,
+    upcoming: upcoming.slice(0, 6).map(meetingCard),
+    upcomingCount: upcoming.length,
+    recent,
+  };
+}
+
+function meetingCard(meeting: Meeting) {
+  const cleaned = meeting.title
+    .replace(/={2,}[^=]+={2,}/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const [name, ...rest] = cleaned.split(" : ");
+  const room =
+    meeting.room && (meeting.room.length > 24 || /room/i.test(meeting.room))
+      ? meeting.room
+      : meeting.room
+        ? `Room ${meeting.room}`
+        : "";
+  const place = [meeting.building, room].filter(Boolean).join(", ") || rest.join(", ").trim();
+  return {
+    id: meeting.id,
+    title: name.trim() || cleaned,
+    kind: kindLabel(meeting.kind),
+    cancelled: meeting.cancelled,
+    when: meeting.startLabel
+      ? `${meeting.dateLabel || formatWhen(meeting.start).split(" · ")[0]} · ${meeting.startLabel}${meeting.endLabel ? `–${meeting.endLabel}` : ""}`
+      : formatWhen(meeting.start),
+    day: meeting.start.slice(0, 10),
+    place,
+    officialUrl: meeting.officialUrl,
+    agenda: meeting.agenda,
+  };
+}
+
+export function searchBills(query: BillSearch) {
+  const terms = query.q
+    .toLowerCase()
+    .split(/\s+/)
+    .map((term) => term.trim())
+    .filter(Boolean);
+  const compact = query.q.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const matched = bills.filter((bill) => matchesBill(bill, query, terms, compact));
+  matched.sort((a, b) => {
+    const aExact = compact && a.numberKey.toLowerCase() === compact ? 1 : 0;
+    const bExact = compact && b.numberKey.toLowerCase() === compact ? 1 : 0;
+    if (aExact !== bExact) return bExact - aExact;
+    return (b.lastAction || "").localeCompare(a.lastAction || "") || a.number.localeCompare(b.number);
+  });
+  const pages = Math.max(1, Math.ceil(matched.length / PAGE));
+  const page = Math.min(query.page, pages);
+  const start = (page - 1) * PAGE;
+  return {
+    total: matched.length,
+    page,
+    pages,
+    items: matched.slice(start, start + PAGE).map(billHit),
+    facets: facets(),
+  };
+}
+
+function facets() {
+  const statuses = new Map<string, string>();
+  const committees = new Map<string, string>();
+  for (const bill of bills) {
+    if (bill.generalCode) statuses.set(bill.generalCode, generalLabel(bill.generalCode, bill.generalStatus));
+    for (const code of [bill.houseCommittee, bill.senateCommittee, bill.currentCommittee]) {
+      const name = committee(code);
+      if (code && name) committees.set(code, name);
+    }
+  }
+  return {
+    topics: lookups.topics.slice().sort((a, b) => a.localeCompare(b)),
+    statuses: [...statuses.entries()]
+      .map(([code, name]) => ({ code, name }))
+      .sort((a, b) => a.name.localeCompare(b.name)),
+    committees: [...committees.entries()]
+      .map(([code, name]) => ({ code, name, chamber: committeeChamber(code) }))
+      .sort((a, b) => a.chamber.localeCompare(b.chamber) || a.name.localeCompare(b.name)),
+  };
+}
+
+export function getBill(id: string) {
+  const bill = billsById.get(id);
+  if (!bill) return null;
+  const chronological = dockets[id] ?? [];
+  const history = chronological.slice().reverse();
+  const outcome = outcomeFor(bill);
+  const today = todayInConcord();
+  const related = hearings
+    .filter((hearing) => hearing.billId === id)
+    .slice()
+    .sort((a, b) => (b.at || "").localeCompare(a.at || ""));
+  return {
+    id: bill.id,
+    number: bill.number,
+    title: bill.title || "Title is not in the current bill table",
+    titled: bill.titled,
+    year: bill.year,
+    lsr: bill.lsr,
+    lsrNo: bill.lsrNo,
+    chamber: chamberName(bill.origin),
+    subjectName: bill.subjectName,
+    chapter: bill.chapter,
+    status: generalLabel(bill.generalCode, bill.generalStatus),
+    plain: outcome.sentence,
+    life: lifeLabel(outcome.kind),
+    houseStatus: bill.houseStatus,
+    senateStatus: bill.senateStatus,
+    houseCommittee: committee(bill.houseCommittee),
+    senateCommittee: committee(bill.senateCommittee),
+    currentCommittee: committee(bill.currentCommittee),
+    topics: bill.topics,
+    sponsors: bill.sponsors.map((sponsor) => ({
+      id: sponsor.id,
+      name: sponsor.name || "Not on the current roster",
+      party: sponsor.party,
+      prime: sponsor.prime,
+      linked: Boolean(sponsor.name),
+    })),
+    officialUrl: bill.officialUrl,
+    hearingLabel: bill.nextHearing ? hearingFactLabel(bill.nextHearing, today) : "",
+    nextHearing: bill.nextHearing ? formatWhen(bill.nextHearing) : "",
+    nextPlace: bill.nextPlace,
+    docket: history.map((entry) => ({
+      when: formatWhen(entry.at),
+      body: chamberName(entry.body),
+      text: entry.text,
+      reading: readDocketLine(entry.text, entry.body),
+    })),
+    hearings: related.map((hearing) => ({
+      when: hearing.at ? formatWhen(hearing.at) : "Date not parsed",
+      kind: kindLabel(hearing.kind),
+      place: hearing.place,
+      detail: hearing.detail,
+      source: hearing.source,
+    })),
+  };
+}
+
+export function getSchedule() {
+  const today = todayInConcord();
+  const cards = meetings.map(meetingCard);
+  return {
+    meta,
+    today,
+    upcoming: cards.filter((meeting) => !meeting.cancelled && meeting.day >= today),
+    earlier: cards.filter((meeting) => meeting.cancelled || meeting.day < today),
+  };
+}
+
+export function searchHearings(query: HearingSearch) {
+  const terms = query.q
+    .toLowerCase()
+    .split(/\s+/)
+    .map((term) => term.trim())
+    .filter(Boolean);
+  const matched = hearings.filter((hearing) => {
+    const bill = billsById.get(hearing.billId);
+    if (!bill) return false;
+    if (query.topic && !bill.topics.includes(query.topic)) return false;
+    if (query.kind && hearing.kind !== query.kind) return false;
+    if (!terms.length) return true;
+    const hay = `${bill.number} ${bill.title} ${hearing.detail} ${hearing.place} ${hearing.kind}`.toLowerCase();
+    return terms.every((term) => hay.includes(term));
+  });
+  matched.sort((a, b) => (b.at || "").localeCompare(a.at || ""));
+  const pages = Math.max(1, Math.ceil(matched.length / PAGE));
+  const page = Math.min(query.page, pages);
+  const start = (page - 1) * PAGE;
+  return {
+    total: matched.length,
+    page,
+    pages,
+    topics: lookups.topics.slice().sort((a, b) => a.localeCompare(b)),
+    items: matched.slice(start, start + PAGE).map((hearing) => {
+      const bill = billsById.get(hearing.billId)!;
+      return {
+        billId: bill.id,
+        number: bill.number,
+        title: bill.title || "Title is not in the current bill table",
+        when: hearing.at ? formatWhen(hearing.at) : "Date not parsed",
+        kind: kindLabel(hearing.kind),
+        place: roomOnly(hearing.place),
+        topics: bill.topics.slice().sort((a, b) => a.localeCompare(b)),
+      };
+    }),
+  };
+}
+
+export function searchMembers(q: string) {
+  const terms = q
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean);
+  const matched = members.filter((member) => {
+    if (!terms.length) return true;
+    const hay = `${member.name} ${member.county} ${member.city} ${member.party} ${member.district}`.toLowerCase();
+    return terms.every((term) => hay.includes(term));
+  });
+  return {
+    total: matched.length,
+    items: matched.slice(0, 80).map((member) => ({
+      id: member.id,
+      name: member.name,
+      chamber: chamberName(member.chamber),
+      party: member.party,
+      county: member.county,
+      district: member.district,
+      city: member.city,
+      billCount: member.billCount,
+    })),
+  };
+}
+
+export function getMember(id: string) {
+  const member = membersById.get(id);
+  if (!member) return null;
+  const linked = member.bills
+    .map((item) => {
+      const bill = billsById.get(item.billId);
+      if (!bill) return null;
+      return {
+        id: bill.id,
+        number: bill.number,
+        title: bill.title || "Title is not in the current bill table",
+        prime: item.prime,
+        status: outcomeFor(bill).sentence,
+        life: lifeLabel(outcomeFor(bill).kind),
+      };
+    })
+    .filter((item): item is NonNullable<typeof item> => item !== null);
+  return {
+    id: member.id,
+    name: member.name,
+    chamber: chamberName(member.chamber),
+    party: member.party === "R" ? "Republican" : member.party === "D" ? "Democrat" : member.party,
+    county: member.county,
+    district: member.district,
+    city: member.city,
+    email: member.email,
+    bills: linked,
+  };
+}
+
+function clock(iso: string): string {
+  const parts = formatWhen(iso).split(" · ");
+  return parts.length > 1 ? parts[1] : "";
+}
+
+function attendNote(kind: string): string {
+  if (kind === "hearing") return "Public hearing. You can sign up to speak.";
+  if (kind === "executive") return "Executive session. The committee votes. You can watch.";
+  if (kind === "work") return "Work session. The committee talks through the bill. This is not the public hearing.";
+  if (kind === "conference") return "Conference committee. The two chambers try to agree on one text.";
+  return "Listed meeting. Check the notice for whether the public may speak.";
+}
+
+function groupByDay<T extends { day: string }>(items: T[], direction: "asc" | "desc") {
+  const groups = new Map<string, T[]>();
+  for (const item of items) {
+    const list = groups.get(item.day) ?? [];
+    list.push(item);
+    groups.set(item.day, list);
+  }
+  return [...groups.entries()]
+    .sort((a, b) => (direction === "asc" ? a[0].localeCompare(b[0]) : b[0].localeCompare(a[0])))
+    .map(([day, grouped]) => ({ day, label: weekdayLabel(day), items: grouped }));
+}
+
+export function getUpcoming() {
+  const today = todayInConcord();
+  let newest = "";
+  const upcoming = hearings.flatMap((hearing) => {
+    const day = (hearing.at || "").slice(0, 10);
+    if (day > newest) newest = day;
+    if (!day || day < today) return [];
+    const bill = billsById.get(hearing.billId);
+    if (!bill) return [];
+    const outcome = outcomeFor(bill);
+    return [
+      {
+        billId: bill.id,
+        number: bill.number,
+        title: bill.title || "Title is not in the current bill table",
+        plain: outcome.sentence,
+        topics: bill.topics.slice().sort((a, b) => a.localeCompare(b)),
+        day,
+        time: clock(hearing.at),
+        place: roomOnly(hearing.place),
+        note: attendNote(hearing.kind),
+        speak: hearing.kind === "hearing",
+        sort: `${hearing.kind === "hearing" ? "0" : hearing.kind === "work" ? "1" : "2"}-${hearing.at}`,
+      },
+    ];
+  });
+  upcoming.sort((a, b) => a.sort.localeCompare(b.sort));
+  const calendar = meetings
+    .filter((meeting) => !meeting.cancelled && meeting.start.slice(0, 10) >= today)
+    .sort((a, b) => a.start.localeCompare(b.start))
+    .map((meeting) => ({
+      ...meetingCard(meeting),
+      day: meeting.start.slice(0, 10),
+      time: meeting.startLabel
+        ? `${meeting.startLabel}${meeting.endLabel ? `–${meeting.endLabel}` : ""}`
+        : clock(meeting.start),
+    }));
+  return {
+    today,
+    newestHearing: newest ? formatDay(newest) : "",
+    days: groupByDay(
+      upcoming.map(({ sort: _sort, ...item }) => item),
+      "asc",
+    ),
+    calendar: groupByDay(calendar, "asc"),
+  };
+}
+
+export function getWeek() {
+  const today = todayInConcord();
+  let newest = "";
+  for (const bill of bills) {
+    const day = (bill.lastAction || "").slice(0, 10);
+    if (day > newest) newest = day;
+  }
+  const calendarStart = addDays(today, -6);
+  const usingLatest = !newest || newest < calendarStart;
+  const end = usingLatest && newest ? newest : today;
+  const start = addDays(end, -6);
+  const ended: ReturnType<typeof weekHit>[] = [];
+  const moved: ReturnType<typeof weekHit>[] = [];
+  for (const bill of bills) {
+    const day = (bill.lastAction || "").slice(0, 10);
+    if (!day || day < start || day > end) continue;
+    const outcome = outcomeFor(bill);
+    const hit = weekHit(bill, day);
+    if (outcome.kind === "law" || outcome.kind === "dead") ended.push(hit);
+    else moved.push(hit);
+  }
+  ended.sort((a, b) => b.day.localeCompare(a.day) || a.number.localeCompare(b.number));
+  moved.sort((a, b) => b.day.localeCompare(a.day) || a.number.localeCompare(b.number));
+  return {
+    today,
+    start,
+    end,
+    span: formatSpan(start, end),
+    usingLatest,
+    newestAction: newest ? formatDay(newest) : "",
+    ended: groupByDay(ended, "desc"),
+    moved: groupByDay(moved, "desc"),
+    endedCount: ended.length,
+    movedCount: moved.length,
+  };
+}
+
+function weekHit(bill: Bill, day: string) {
+  return { ...billHit(bill), day };
+}
