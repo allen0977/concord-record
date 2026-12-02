@@ -190,6 +190,33 @@ export function Pager({
   );
 }
 
+export function BillNumber({ number, className }: { number: string; className?: string }) {
+  const match = /^([A-Za-z]+)\s*(.*)$/.exec(number.trim());
+  const kind = match ? BILL_KINDS[match[1].toUpperCase()] : undefined;
+  if (!kind) return <span className={className}>{number}</span>;
+  return (
+    <span className={["inline-flex items-baseline gap-2", className].filter(Boolean).join(" ")}>
+      <span>
+        <span aria-hidden="true">{number}</span>
+        <span className="sr-only">
+          {kind.spoken} {match?.[2]}
+        </span>
+      </span>
+      <span aria-hidden="true" className="text-sm font-sans font-normal text-muted">
+        {kind.label}
+      </span>
+    </span>
+  );
+}
+
+const BILL_KINDS: Record<string, { spoken: string; label: string }> = {
+  HB: { spoken: "House bill", label: "House" },
+  SB: { spoken: "Senate bill", label: "Senate" },
+  HR: { spoken: "House resolution", label: "Resolution" },
+  HCR: { spoken: "House concurrent resolution", label: "Resolution" },
+  CACR: { spoken: "Constitutional amendment", label: "Amendment" },
+};
+
 function Mark({ children, className = "h-4 w-4" }: { children: React.ReactNode; className?: string }) {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true" className={`inline-block shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

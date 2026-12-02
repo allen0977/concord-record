@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { CopyLink, lifeClass, MailLink, Offsite, SideMark } from "@/components/shell";
+import { BillNumber, CopyLink, lifeClass, MailLink, Offsite, SideMark } from "@/components/shell";
 import { loadBill } from "@/lib/legislature/api";
 import { CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN } from "@/lib/legislature/civic";
 import { keyFor, splitOfficial, type Code } from "@/lib/legislature/shorthand";
@@ -40,7 +40,9 @@ function BillPage() {
       </p>
       <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="font-serif text-4xl font-medium tracking-tight">{bill.number}</h1>
+          <h1 className="font-serif text-4xl font-medium tracking-tight">
+            <BillNumber number={bill.number} />
+          </h1>
           <SideMark side={bill.side} />
         </div>
         <CopyLink />

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Field, lifeClass, PageIntro, PageWord, Pager, SearchMark, SideMark, controlClass } from "@/components/shell";
+import { BillNumber, Field, lifeClass, PageIntro, PageWord, Pager, SearchMark, SideMark, controlClass } from "@/components/shell";
 import { loadBills } from "@/lib/legislature/api";
 import type { BillSearch } from "@/lib/legislature/types";
 
@@ -54,8 +54,8 @@ function BillsPage() {
             <li key={bill.id}>
               <Link to="/bill/$billId" params={{ billId: bill.id }} className="block px-4 py-4 hover:bg-paper sm:px-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="flex items-center gap-2 font-medium tracking-wide">
-                    {bill.number}
+                  <p className="flex flex-wrap items-center gap-2">
+                    <BillNumber number={bill.number} className="font-medium tracking-wide" />
                     <SideMark side={bill.side} />
                   </p>
                   <p className={`text-sm ${lifeClass(bill.life) || "text-muted"}`}>{bill.life}</p>
@@ -211,14 +211,14 @@ function BillsPager({
       aside={showSort ? <SortControl search={search} /> : undefined}
       previous={
         page > 1 ? (
-          <Link to="/bills" search={{ ...search, page: page - 1 }} className={pageLink}>
+          <Link to="/bills" search={{ ...search, page: page - 1 }} aria-label="Previous page" className={pageLink}>
             <PageWord direction="back">Previous</PageWord>
           </Link>
         ) : undefined
       }
       next={
         page < pages ? (
-          <Link to="/bills" search={{ ...search, page: page + 1 }} className={pageNext}>
+          <Link to="/bills" search={{ ...search, page: page + 1 }} aria-label="Next page" className={pageNext}>
             <PageWord direction="forward">Next</PageWord>
           </Link>
         ) : undefined

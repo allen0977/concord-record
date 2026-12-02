@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — The chamber is a word, not a louder abbreviation
+
+HB, SB, and the rest are not bolded. A louder prefix still has to be decoded. The number stays as Concord writes it, and a small word sits beside it: House, Senate, Resolution, or Amendment. A screen reader hears "House bill 112" and does not also hear the letters. The word is not colored. Previous and Next still say that, and are announced as the previous or next page.
+
 ## 2026-12-02 — Three marks, and the page buttons keep their words
 
 A magnifying glass sits on Search. A small arrow marks a link that leaves the site. An envelope marks an email. Nothing else gets an icon. Previous and Next keep the words and gain a chevron. The brackets alone look like code, and the words are how this site talks.

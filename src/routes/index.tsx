@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ExternalMark, lifeClass, PageIntro, SearchMark, SideMark, controlClass } from "@/components/shell";
+import { BillNumber, ExternalMark, lifeClass, PageIntro, SearchMark, SideMark, controlClass } from "@/components/shell";
 import { loadHome } from "@/lib/legislature/api";
 import { CITIZENS_TOWN } from "@/lib/legislature/civic";
 
@@ -110,7 +110,7 @@ function Home() {
               <li key={bill.id}>
                 <Link to="/bill/$billId" params={{ billId: bill.id }} className="block px-4 py-4 hover:bg-paper">
                   <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
-                    {bill.number}
+                    <BillNumber number={bill.number} />
                     <SideMark side={bill.side} />
                     <span>
                       · <span className={lifeClass(bill.life)}>{bill.life}</span>

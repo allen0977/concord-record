@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Offsite, PageIntro, SideMark } from "@/components/shell";
+import { BillNumber, Offsite, PageIntro, SideMark } from "@/components/shell";
 import { loadUpcoming } from "@/lib/legislature/api";
 import { CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN } from "@/lib/legislature/civic";
 
@@ -45,7 +45,7 @@ function UpcomingPage() {
                         <p className="ml-auto text-right text-sm text-muted">{[item.time, item.place].filter(Boolean).join(" · ")}</p>
                       </span>
                       <p className="mt-1 flex flex-wrap items-baseline gap-2 font-medium">
-                        {item.number}
+                        <BillNumber number={item.number} />
                         <SideMark side={item.side} />
                         <span>· {item.title}</span>
                       </p>

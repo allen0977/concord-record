@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Field, PageIntro, PageWord, Pager, SearchMark, SideMark, controlClass } from "@/components/shell";
+import { BillNumber, Field, PageIntro, PageWord, Pager, SearchMark, SideMark, controlClass } from "@/components/shell";
 import { loadHearings } from "@/lib/legislature/api";
 import type { HearingSearch } from "@/lib/legislature/types";
 
@@ -71,14 +71,14 @@ function HearingsPage() {
           total={data.total}
           previous={
             data.page > 1 ? (
-              <Link to="/hearings" search={{ ...search, page: data.page - 1 }} className="inline-flex h-11 items-center rounded-lg border border-line bg-raised px-3 font-medium">
+              <Link to="/hearings" search={{ ...search, page: data.page - 1 }} aria-label="Previous page" className="inline-flex h-11 items-center rounded-lg border border-line bg-raised px-3 font-medium">
                 <PageWord direction="back">Previous</PageWord>
               </Link>
             ) : undefined
           }
           next={
             data.page < data.pages ? (
-              <Link to="/hearings" search={{ ...search, page: data.page + 1 }} className="inline-flex h-11 items-center rounded-lg bg-accent px-3 font-medium text-accent-fg">
+              <Link to="/hearings" search={{ ...search, page: data.page + 1 }} aria-label="Next page" className="inline-flex h-11 items-center rounded-lg bg-accent px-3 font-medium text-accent-fg">
                 <PageWord direction="forward">Next</PageWord>
               </Link>
             ) : undefined
@@ -101,7 +101,7 @@ function HearingsPage() {
                   </p>
                 </span>
                 <p className="mt-1 flex flex-wrap items-baseline gap-2 font-medium">
-                  {item.number}
+                  <BillNumber number={item.number} />
                   <SideMark side={item.side} />
                   <span>· {item.title}</span>
                 </p>
