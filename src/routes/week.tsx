@@ -61,7 +61,7 @@ function ActionList({
     <section>
       <h2 className={sectionClass}>
         {title}
-        <span className="ml-2 text-base font-normal text-muted">{count}</span>
+        {count > 1 ? <span className="ml-2 text-base font-normal text-muted">{count}</span> : null}
       </h2>
       {count === 0 ? (
         <p className="mt-3 text-muted">{empty}</p>
