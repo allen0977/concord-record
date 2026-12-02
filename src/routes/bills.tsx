@@ -63,7 +63,7 @@ function BillsPage() {
                 <p className="mt-1 text-lg leading-snug">{bill.title}</p>
                 <p className="mt-2 text-sm text-ink">{bill.plain}</p>
                 <p className="mt-2 text-sm text-muted">
-                  {[bill.chamber, bill.subjectName, bill.committee, bill.sponsors].filter(Boolean).join(" · ")}
+                  {[bill.subjectName, bill.committee, bill.sponsors].filter(Boolean).join(" · ")}
                 </p>
                 {bill.topics.length ? (
                   <p className="mt-2 flex flex-wrap gap-2">

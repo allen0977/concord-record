@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — The list does not say House twice
+
+The word beside the number is the chamber. The gray line under a bill no longer repeats it. That line keeps the official subject, the committee, and the sponsors. The topic chip is a separate browse label, so it can still say Health when the official subject is narrower.
+
 ## 2026-12-02 — The chamber is a word, not a louder abbreviation
 
 HB, SB, and the rest are not bolded. A louder prefix still has to be decoded. The number stays as Concord writes it, and a small word sits beside it: House, Senate, Resolution, or Amendment. A screen reader hears "House bill 112" and does not also hear the letters. The word is not colored. Previous and Next still say that, and are announced as the previous or next page.
