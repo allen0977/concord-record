@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — A busy week says motion is not a result
+
+Each front door already had one dry line. This week was the exception when the week had actions. The finishes stay listed first. The new clause only says the other bills have not finished. No new line on a bill, a person, a search that missed, or a sign-in.
+
 ## 2026-12-02 — Past hearings says the calendar forgets
 
 The page still says these hearings already happened, and that a hearing you can attend is on Speak. The new clause is only that the official calendar moves on and this page does not.

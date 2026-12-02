@@ -20,7 +20,7 @@ function WeekPage() {
         lede={
           data.usingLatest
             ? `Nothing is dated in the last seven days. The paper trail stops at ${data.newestAction}, so this page shows ${data.span} instead.`
-            : `Bills touched ${data.span}. What was signed, vetoed, or ended is listed first.`
+            : `Bills touched ${data.span}. What was signed, vetoed, or ended is listed first. Motion is not the same as a result.`
         }
       />
 
