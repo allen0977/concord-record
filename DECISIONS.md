@@ -4,6 +4,14 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — A bad import fails at startup, and the sentence has tests
+
+The JSON used to be parsed and asserted into a type. A missing field or a broken file would surface as a crash on whichever page touched it first. `corpus.ts` now checks the fields a page will read, and throws `CorpusError` with the file name and the record. The server does not start on a half-loaded corpus.
+
+`npm test` includes `src/lib/legislature/*.test.ts`. Those tests lock the status sentence, the glossary, the Eastern clock, the Citizens Count year, and the current snapshot, including HB 112. The app-template tests are still there and are not about this product.
+
+The product was already DRY where it counts: one `describeBill`, one glossary, one place that builds the outside links. Repeated link markup in the pages is a few lines and was left alone. Pulling it into a component would not remove a rule, only a line of JSX.
+
 ## 2026-12-02 — Speak keeps one dry sentence, even when the list is full
 
 The empty calendar already says Concord is quiet, which is not the same as finished. That line disappears once hearings are scheduled. The page then needs its own sentence, because that is when someone is about to stand up.

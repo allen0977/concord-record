@@ -19,7 +19,7 @@ npm install
 npm run dev
 ```
 
-The dev server listens on port 8080. `npm run typecheck` and `npm run build` should pass before a change is called done.
+The dev server listens on port 8080. `npm run typecheck` and `npm test` should pass before a change is called done. The legislature tests cover the status sentence, the glossary, the Eastern clock, and the shape of the JSON. A broken file fails at startup with the file name and the record, instead of crashing later on a random page.
 
 `npm run build` also runs a database migration helper from the app template. This product does not use that database. Do not start storing bills there.
 

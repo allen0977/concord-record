@@ -6,29 +6,25 @@ import meetingsRaw from "../../data/legislature/meetings.json?raw";
 import membersRaw from "../../data/legislature/members.json?raw";
 import metaRaw from "../../data/legislature/meta.json?raw";
 import { citizensCountUrl } from "./civic";
+import { readBills, readDockets, readHearings, readLookups, readMeetings, readMembers, readMeta } from "./corpus";
 import { addDays, chamberName, formatDay, formatSpan, formatWhen, generalLabel, kindLabel, roomOnly, todayInConcord, weekdayLabel } from "./format";
 import { describeBill, hearingFactLabel, lifeLabel, readDocketLine } from "./plain";
 import type { Outcome } from "./plain";
 import type {
   Bill,
   BillSearch,
-  DocketEntry,
-  Hearing,
   HearingSearch,
-  Lookups,
   Meeting,
-  Member,
-  Meta,
 } from "./types";
 
-const bills = JSON.parse(billsRaw) as Bill[];
-const dockets = JSON.parse(docketsRaw) as Record<string, DocketEntry[]>;
-const hearings = JSON.parse(hearingsRaw) as Hearing[];
-const meetings = JSON.parse(meetingsRaw) as Meeting[];
-const members = JSON.parse(membersRaw) as Member[];
-const lookups = JSON.parse(lookupsRaw) as Lookups;
+const bills = readBills(billsRaw);
+const dockets = readDockets(docketsRaw);
+const hearings = readHearings(hearingsRaw);
+const meetings = readMeetings(meetingsRaw);
+const members = readMembers(membersRaw);
+const lookups = readLookups(lookupsRaw);
 lookups.topics.sort((a, b) => a.localeCompare(b));
-const meta = JSON.parse(metaRaw) as Meta;
+const meta = readMeta(metaRaw);
 
 const billsById = new Map(bills.map((bill) => [bill.id, bill]));
 const membersById = new Map(members.map((member) => [member.id, member]));
