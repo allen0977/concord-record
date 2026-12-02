@@ -6,7 +6,7 @@ It is not an official General Court site. The public copy is [concord-record.gro
 
 ## Read this first if you are changing the app
 
-Humans and agents should read [DECISIONS.md](DECISIONS.md) before changing behavior. That file is why the data is JSON, why a bill has one status sentence, why a town search does not mean "who represents this town," and why the sign-in forms are links rather than prefilled forms.
+Humans and agents should read [DECISIONS.md](DECISIONS.md) before changing behavior, and [USE-CASES.md](USE-CASES.md) before changing a page or the menu. The decision log is why the data is JSON, why a bill has one status sentence, and why a town search does not mean "who represents this town." The use cases are who the site is for and which door they actually use.
 
 `AGENTS.md` is the app-builder sandbox contract (ports, preview, what not to delete). It is not the product spec. When the two disagree about the product, `DECISIONS.md` wins. When they disagree about how the sandbox runs, `AGENTS.md` wins.
 
