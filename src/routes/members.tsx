@@ -40,7 +40,7 @@ function MembersPage() {
       <form key={`${search.q}|${search.chamber}|${search.county}`} action="/members" method="get" className="grid grid-cols-1 gap-3 rounded-3xl border border-line bg-raised p-4 sm:grid-cols-2 lg:grid-cols-3">
         <div className="sm:col-span-2 lg:col-span-3">
           <Field label="Search">
-            <input name="q" defaultValue={search.q} placeholder="A name, or district 6" className={controlClass} />
+            <input name="q" defaultValue={search.q} placeholder="A name or a district" className={controlClass} />
           </Field>
         </div>
         <Field label="Chamber">
