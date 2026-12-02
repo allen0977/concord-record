@@ -39,7 +39,7 @@ function BillsPage() {
       <BillFilters key={JSON.stringify({ ...search, page: 1 })} search={search} facets={data.facets} />
 
       <div className="mt-6">
-        <BillsPager search={search} page={data.page} pages={data.pages} total={data.total} showOrder />
+        <BillsPager search={search} page={data.page} pages={data.pages} total={data.total} showSort />
       </div>
 
       {data.items.length === 0 ? (
@@ -175,7 +175,7 @@ function BillFilters({
       </Field>
       <div className="flex items-end">
         <button type="submit" className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-accent px-4 font-medium text-accent-fg">
-          Apply
+          Search
         </button>
       </div>
     </form>
@@ -194,20 +194,20 @@ function BillsPager({
   page,
   pages,
   total,
-  showOrder,
+  showSort,
 }: {
   search: BillSearch;
   page: number;
   pages: number;
   total: number;
-  showOrder?: boolean;
+  showSort?: boolean;
 }) {
   return (
     <Pager
       page={page}
       pages={pages}
       total={total}
-      aside={showOrder ? <OrderControl search={search} /> : undefined}
+      aside={showSort ? <SortControl search={search} /> : undefined}
       previous={
         page > 1 ? (
           <Link to="/bills" search={{ ...search, page: page - 1 }} className={pageLink}>
@@ -226,11 +226,11 @@ function BillsPager({
   );
 }
 
-function OrderControl({ search }: { search: BillSearch }) {
+function SortControl({ search }: { search: BillSearch }) {
   const navigate = useNavigate();
   return (
     <label className="flex items-center gap-2 text-sm text-muted">
-      Order
+      Sort
       <select
         className={`${controlClass} w-auto`}
         value={search.sort}

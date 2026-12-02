@@ -4,9 +4,13 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — The words are Sort and Search
+
+Sort is the word people already know from other lists. Order sounds like a court order. The filter button says Search, not Apply or Submit. Apply sounds like an application, and Submit sounds like sending one. The same button on Past hearings says Search. Home and Legislators already did.
+
 ## 2026-12-02 — Order sits with the page buttons, not in the filter
 
-Changing the order is not a search. The control is on the same row as Previous and Next, and it takes effect as soon as it changes. Apply keeps whatever order is already chosen. The bottom of a long list has the page buttons only.
+Changing the sort is not a search. The control is on the same row as Previous and Next, and it takes effect as soon as it changes. Search keeps whatever sort is already chosen. The bottom of a long list has the page buttons only.
 
 ## 2026-12-02 — Bills can be ordered two ways
 

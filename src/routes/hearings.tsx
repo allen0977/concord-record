@@ -58,7 +58,7 @@ function HearingsPage() {
         </Field>
         <div className="flex items-end">
           <button type="submit" className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-accent px-4 font-medium text-accent-fg">
-            Apply
+            Search
           </button>
         </div>
       </form>
