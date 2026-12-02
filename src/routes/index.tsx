@@ -17,7 +17,7 @@ function Home() {
     <div>
       <PageIntro
         title="What they are meeting about, without the scavenger hunt."
-        lede="Bills, hearings, and what changed, in one place. The official site keeps about a week of the calendar and puts the rest behind another click."
+        lede="Bills, hearings, and what changed, in one place. The official site keeps about a week of the calendar and puts the rest behind another click. To be emailed when a bill moves, open it here, then use Subscribe on the official page."
       />
 
       <form

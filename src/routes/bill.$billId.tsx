@@ -94,6 +94,7 @@ function BillPage() {
           </Offsite>
         ) : null}
       </p>
+      <p className="mt-2 max-w-3xl text-sm text-muted">Subscribe on that page if you want an email when this bill moves.</p>
 
       {bill.life === "Became law" || bill.life === "Ended" ? null : (
       <section className="mt-8 max-w-3xl">
@@ -155,6 +156,34 @@ function BillPage() {
           </ul>
         )}
       </section>
+
+      {bill.rollCalls.length ? (
+        <section className="mt-10">
+          <h2 className={sectionClass}>Recorded votes</h2>
+          <p className="mt-2 max-w-3xl text-sm text-muted">
+            The docket records the count, not each name. The journal lists who voted yea and nay.
+          </p>
+          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
+            {bill.rollCalls.map((call) => (
+              <li key={`${call.url}-${call.motion}`} className="px-4 py-4 sm:px-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <p className="text-sm text-muted">
+                    {call.chamber} · {call.when}
+                    {call.result ? ` · ${call.result}` : ""}
+                  </p>
+                  <p className="font-medium tabular-nums">
+                    {call.yeas}–{call.nays}
+                  </p>
+                </div>
+                <p className="mt-1">{call.motion}</p>
+                <Offsite href={call.url} className="mt-2 text-sm font-medium text-accent">
+                  {call.journal}
+                </Offsite>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <section className="mt-10">
         {bill.docket.length === 0 ? (

@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — A roll call shows the count, and the journal has the names
+
+The docket records a floor tally, such as 192–164, and not how each member voted. Committee lines marked RC are the regular calendar, not a roll call, and they are left out. The count is on the bill. The link opens the House or Senate journal, which lists the names. Following a bill by email stays on the official page. The home page and the bill say to use Subscribe there.
+
 ## 2026-12-02 — A busy week says motion is not a result
 
 Each front door already had one dry line. This week was the exception when the week had actions. The finishes stay listed first. The new clause only says the other bills have not finished. No new line on a bill, a person, a search that missed, or a sign-in.

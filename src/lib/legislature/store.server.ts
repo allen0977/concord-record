@@ -8,6 +8,7 @@ import metaRaw from "../../data/legislature/meta.json?raw";
 import { citizensCountUrl } from "./civic";
 import { readBills, readDockets, readHearings, readLookups, readMeetings, readMembers, readMeta } from "./corpus";
 import { addDays, chamberName, formatDay, formatSpan, formatWhen, generalLabel, kindLabel, roomOnly, todayInConcord, weekdayLabel } from "./format";
+import { rollCalls } from "./rollcall";
 import { describeBill, hearingFactLabel, lifeLabel, readDocketLine } from "./plain";
 import { partyMark, sponsorSide } from "./side";
 import { formatPerson } from "./name";
@@ -283,6 +284,7 @@ export function getBill(id: string) {
       text: entry.text,
       reading: readDocketLine(entry.text, entry.body),
     })),
+    rollCalls: rollCalls(history),
     hearings: related.map((hearing) => ({
       when: hearing.at ? formatWhen(hearing.at) : "Date not parsed",
       kind: kindLabel(hearing.kind),
