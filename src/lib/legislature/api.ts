@@ -79,7 +79,14 @@ export const loadWeek = createServerFn({ method: "GET" }).handler(async () => {
 });
 
 export const loadMembers = createServerFn({ method: "GET" })
-  .validator((q: string) => (typeof q === "string" ? q.slice(0, 120) : ""))
+  .validator((input: unknown) => {
+    const search = (input ?? {}) as { q?: unknown; page?: unknown };
+    const page = Number(search.page);
+    return {
+      q: typeof search.q === "string" ? search.q.slice(0, 120) : "",
+      page: Number.isFinite(page) && page > 0 ? Math.floor(page) : 1,
+    };
+  })
   .handler(async ({ data }) => {
     const { searchMembers } = await import("./store.server");
     return searchMembers(data);

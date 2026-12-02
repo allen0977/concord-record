@@ -9,7 +9,7 @@ import { citizensCountUrl } from "./civic";
 import { readBills, readDockets, readHearings, readLookups, readMeetings, readMembers, readMeta } from "./corpus";
 import { addDays, chamberName, formatDay, formatSpan, formatWhen, generalLabel, kindLabel, roomOnly, todayInConcord, weekdayLabel } from "./format";
 import { describeBill, hearingFactLabel, lifeLabel, readDocketLine } from "./plain";
-import { sponsorSide } from "./side";
+import { partyMark, sponsorSide } from "./side";
 import { compareBills } from "./sort";
 import type { Outcome } from "./plain";
 import type {
@@ -342,8 +342,8 @@ export function searchHearings(query: HearingSearch) {
   };
 }
 
-export function searchMembers(q: string) {
-  const terms = q
+export function searchMembers(query: { q: string; page: number }) {
+  const terms = query.q
     .toLowerCase()
     .split(/\s+/)
     .filter(Boolean);
@@ -352,13 +352,21 @@ export function searchMembers(q: string) {
     const hay = `${member.name} ${member.county} ${member.city} ${member.party} ${member.district}`.toLowerCase();
     return terms.every((term) => hay.includes(term));
   });
+  matched.sort(
+    (a, b) => a.last.localeCompare(b.last, "en", { sensitivity: "base" }) || a.name.localeCompare(b.name, "en", { sensitivity: "base" }),
+  );
+  const pages = Math.max(1, Math.ceil(matched.length / PAGE));
+  const page = Math.min(query.page, pages);
+  const start = (page - 1) * PAGE;
   return {
     total: matched.length,
-    items: matched.slice(0, 80).map((member) => ({
+    page,
+    pages,
+    items: matched.slice(start, start + PAGE).map((member) => ({
       id: member.id,
       name: member.name,
       chamber: chamberName(member.chamber),
-      party: member.party,
+      party: partyMark(member.party),
       county: member.county,
       district: member.district,
       city: member.city,
@@ -385,11 +393,13 @@ export function getMember(id: string) {
       };
     })
     .filter((item): item is NonNullable<typeof item> => item !== null);
+  const code = partyMark(member.party);
   return {
     id: member.id,
     name: member.name,
     chamber: chamberName(member.chamber),
-    party: member.party === "R" ? "Republican" : member.party === "D" ? "Democrat" : member.party,
+    party: code === "R" ? "Republican" : code === "D" ? "Democrat" : code === "I" ? "Independent" : member.party,
+    partyCode: code,
     county: member.county,
     district: member.district,
     city: member.city,

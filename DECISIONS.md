@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — Legislators are a directory, not a second bill list
+
+The list is last name, and it says so. There is no Sort control. A directory has one order people look for, and a menu would only crowd the page buttons. The party chip sits beside the name, in the same colors as a bill. An independent gets the chip and no new color. County and district stay on the left. The bill count stays on the right, with House or Senate under it. The list pages like the others, twenty at a time.
+
 ## 2026-12-02 — A bill row reads title, people, status, topic
 
 The number stays on top, because that is how the bills are told apart. On the bill list the party mark sits beside the number, and House, Senate, Resolution, or Amendment sits on the right. Under that line: the title, the sponsor names, then where it stands, then the official subject and the committee. The topic chips are last.

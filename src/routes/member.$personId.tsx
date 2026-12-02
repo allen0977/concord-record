@@ -14,7 +14,7 @@ export const Route = createFileRoute("/member/$personId")({
   notFoundComponent: () => (
     <div>
       <h1 className="font-serif text-3xl font-medium">That member is not on the current roster.</h1>
-      <Link to="/members" search={{ q: "" }} className="mt-4 inline-block text-accent">
+      <Link to="/members" search={{ q: "", page: 1 }} className="mt-4 inline-block text-accent">
         Back to legislators
       </Link>
     </div>
@@ -29,12 +29,15 @@ function MemberPage() {
   return (
     <article>
       <p className="text-sm">
-        <Link to="/members" search={{ q: "" }} className="font-medium text-accent">
+        <Link to="/members" search={{ q: "", page: 1 }} className="font-medium text-accent">
           Legislators
         </Link>
       </p>
       <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h1 className="font-serif text-4xl font-medium tracking-tight">{member.name}</h1>
+        <h1 className="flex flex-wrap items-center gap-3 font-serif text-4xl font-medium tracking-tight">
+          {member.name}
+          <SideMark side={member.partyCode} />
+        </h1>
         <CopyLink />
       </div>
       <p className="mt-2 text-muted">

@@ -11,10 +11,11 @@ const LINKS = [
 ] as const;
 
 export function SideMark({ side }: { side: string }) {
-  if (side !== "R" && side !== "D" && side !== "both") return null;
+  if (side !== "R" && side !== "D" && side !== "both" && side !== "I") return null;
   const label = side === "both" ? "Both" : side;
-  const tone = side === "R" ? "bg-gop-bg text-gop" : side === "D" ? "bg-dem-bg text-dem" : "bg-mix-bg text-mix";
-  const name = side === "R" ? "Republican sponsors" : side === "D" ? "Democratic sponsors" : "Sponsors from both parties";
+  const tone =
+    side === "R" ? "bg-gop-bg text-gop" : side === "D" ? "bg-dem-bg text-dem" : side === "both" ? "bg-mix-bg text-mix" : "bg-chip text-ink";
+  const name = side === "R" ? "Republican" : side === "D" ? "Democrat" : side === "both" ? "Sponsors from both parties" : "Independent";
   return (
     <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-sm font-medium ${tone}`}>
       {label}
@@ -150,6 +151,8 @@ export function Pager({
   page,
   pages,
   total,
+  unit = "records",
+  note,
   aside,
   previous,
   next,
@@ -157,6 +160,8 @@ export function Pager({
   page: number;
   pages: number;
   total: number;
+  unit?: string;
+  note?: string;
   aside?: React.ReactNode;
   previous?: React.ReactNode;
   next?: React.ReactNode;
@@ -164,7 +169,8 @@ export function Pager({
   return (
     <div className="flex flex-col gap-3 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
       <p className="text-muted">
-        {total.toLocaleString()} records
+        {total.toLocaleString()} {unit}
+        {note ? ` · ${note}` : ""}
         {pages > 1 ? ` · page ${page} of ${pages}` : ""}
       </p>
       {aside || pages > 1 ? (

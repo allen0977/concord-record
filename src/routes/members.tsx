@@ -1,14 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Offsite, PageIntro, SearchMark, controlClass } from "@/components/shell";
+import { Offsite, PageIntro, PageWord, Pager, SearchMark, SideMark, controlClass } from "@/components/shell";
 import { loadMembers } from "@/lib/legislature/api";
 import { CITIZENS_TOWN } from "@/lib/legislature/civic";
+
+const pageLink = "inline-flex h-11 items-center rounded-lg border border-line bg-raised px-3 font-medium";
+const pageNext = "inline-flex h-11 items-center rounded-lg bg-accent px-3 font-medium text-accent-fg";
 
 export const Route = createFileRoute("/members")({
   validateSearch: (search: Record<string, unknown>) => ({
     q: typeof search.q === "string" ? search.q : "",
+    page: Math.max(1, Math.floor(Number(search.page)) || 1),
   }),
   loaderDeps: ({ search }) => search,
-  loader: ({ deps }) => loadMembers({ data: deps.q }),
+  loader: ({ deps }) => loadMembers({ data: deps }),
   head: () => ({ meta: [{ title: "Legislators · Concord Record" }] }),
   component: MembersPage,
 });
@@ -41,24 +45,82 @@ function MembersPage() {
           Search
         </button>
       </form>
-      <p className="mt-4 text-sm text-muted">
-        {data.total.toLocaleString()} members{data.total > data.items.length ? `, showing the first ${data.items.length}` : ""}.
-      </p>
-      <ul className="mt-3 divide-y divide-line rounded-3xl border border-line bg-raised">
-        {data.items.map((member) => (
-          <li key={member.id}>
-            <Link to="/member/$personId" params={{ personId: member.id }} className="flex items-baseline justify-between gap-3 px-4 py-3 hover:bg-paper">
-              <span>
-                <span className="font-medium">{member.name}</span>
-                <span className="mt-1 block text-sm text-muted">
-                  {[member.chamber, member.party, member.county, member.district ? `District ${member.district}` : ""].filter(Boolean).join(" · ")}
-                </span>
-              </span>
-              <span className="text-sm tabular-nums text-muted">{member.billCount}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+
+      <div className="mt-6">
+        <MembersPager search={search} page={data.page} pages={data.pages} total={data.total} />
+      </div>
+
+      {data.items.length === 0 ? (
+        <p className="mt-8 text-muted">No legislator matched. Try a last name.</p>
+      ) : (
+        <ul className="mt-4 divide-y divide-line rounded-3xl border border-line bg-raised">
+          {data.items.map((member) => {
+            const place = [member.county, member.district ? `District ${member.district}` : ""].filter(Boolean).join(" · ");
+            return (
+              <li key={member.id}>
+                <Link to="/member/$personId" params={{ personId: member.id }} className="flex items-start justify-between gap-3 px-4 py-3 hover:bg-paper">
+                  <span className="min-w-0">
+                    <span className="flex flex-wrap items-center gap-2">
+                      <span className="font-medium">{member.name}</span>
+                      <SideMark side={member.party} />
+                    </span>
+                    {place ? <span className="mt-1 block text-sm text-muted">{place}</span> : null}
+                  </span>
+                  <span className="shrink-0 text-right">
+                    <span className="block text-sm tabular-nums text-muted">
+                      {member.billCount}
+                      <span className="sr-only"> bills</span>
+                    </span>
+                    <span className="mt-1 block text-sm text-muted">{member.chamber}</span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      {data.pages > 1 ? (
+        <div className="mt-6">
+          <MembersPager search={search} page={data.page} pages={data.pages} total={data.total} />
+        </div>
+      ) : null}
     </div>
+  );
+}
+
+function MembersPager({
+  search,
+  page,
+  pages,
+  total,
+}: {
+  search: { q: string; page: number };
+  page: number;
+  pages: number;
+  total: number;
+}) {
+  return (
+    <Pager
+      page={page}
+      pages={pages}
+      total={total}
+      unit="members"
+      note="last name"
+      previous={
+        page > 1 ? (
+          <Link to="/members" search={{ q: search.q, page: page - 1 }} aria-label="Previous page" className={pageLink}>
+            <PageWord direction="back">Previous</PageWord>
+          </Link>
+        ) : undefined
+      }
+      next={
+        page < pages ? (
+          <Link to="/members" search={{ q: search.q, page: page + 1 }} aria-label="Next page" className={pageNext}>
+            <PageWord direction="forward">Next</PageWord>
+          </Link>
+        ) : undefined
+      }
+    />
   );
 }

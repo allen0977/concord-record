@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { sponsorSide } from "./side.ts";
+import { partyMark, sponsorSide } from "./side.ts";
 
 describe("sponsorSide", () => {
   it("reads one party, ignoring case and blanks", () => {
@@ -19,5 +19,14 @@ describe("sponsorSide", () => {
 
   it("treats an independent alongside a major party as mixed", () => {
     assert.equal(sponsorSide(["R", "I"]), "both");
+  });
+});
+
+describe("partyMark", () => {
+  it("keeps R, D, and I, and fixes a lowercase r", () => {
+    assert.equal(partyMark("r"), "R");
+    assert.equal(partyMark("D"), "D");
+    assert.equal(partyMark("I"), "I");
+    assert.equal(partyMark(""), "");
   });
 });
