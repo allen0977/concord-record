@@ -84,12 +84,18 @@ function BillPage() {
         ) : null}
       </dl>
 
-      <p className="mt-4">
-        <Offsite href={bill.officialUrl} className="text-sm font-medium text-accent">
+      <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+        <Offsite href={bill.officialUrl} className="text-accent">
           Open the official bill status page
         </Offsite>
+        {bill.life === "Became law" || bill.life === "Ended" ? (
+          <Offsite href={bill.citizensUrl} className="text-accent">
+            Citizens Count
+          </Offsite>
+        ) : null}
       </p>
 
+      {bill.life === "Became law" || bill.life === "Ended" ? null : (
       <section className="mt-8 max-w-3xl">
         <h2 className={sectionClass}>Weigh in</h2>
         <p className="mt-2 text-sm text-muted">
@@ -102,6 +108,7 @@ function BillPage() {
           <Offsite href={CITIZENS_TESTIFY} className="text-accent">How a hearing works</Offsite>
         </p>
       </section>
+      )}
 
       <section className="mt-10">
         <h2 className={sectionClass}>Sponsors</h2>

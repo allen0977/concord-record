@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — A finished bill does not ask you to weigh in
+
+Sign-in forms and "how a hearing works" are for a bill that is still moving. A law, or a bill that ended, keeps the official page and Citizens Count. It does not invite testimony.
+
 ## 2026-12-02 — House stays on the right of a bill, including the title
 
 The list puts the chamber on the right and the party mark by the number. The bill page had put House back beside the number. It is on the right again, at title size, with Copy link under it.
