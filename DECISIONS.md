@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — Sponsor names are a line of their own
+
+On a bill row, the subject and the committee stay quiet. The sponsor names are the normal dark type, on their own line, so they are not read as another topic. They are not links. The row opens the bill, and that page is where each name goes to the person. On a narrow screen the subject and the committee stack instead of wrapping into one dotted line.
+
 ## 2026-12-02 — The list does not say House twice
 
 The word beside the number is the chamber. The gray line under a bill no longer repeats it. That line keeps the official subject, the committee, and the sponsors. The topic chip is a separate browse label, so it can still say Health when the official subject is narrower.
