@@ -1,0 +1,112 @@
+# Decision log
+
+Newest first. When you change one of these, add a new entry. Do not silently rewrite history.
+
+The date is when the choice was made in this project, not the legislative date of a bill.
+
+## 2026-12-02 — Sign-in forms are links, not prefilled forms
+
+The House remote testimony page requires an account before it shows a bill. The Senate form is an ASP.NET postback. Its bill dropdown stays disabled until a hearing date is chosen. Sending `?bill=HB112` does not select a bill.
+
+We link both forms from the bill page and from Upcoming, and we tell the reader to pick the date and then the bill number. We do not post into either form.
+
+## 2026-12-02 — Citizens Count is a link, not a data source
+
+[Citizens Count](https://www.citizenscount.org/) already writes a staff summary of every bill, lists who represents a town (including city wards), and explains how to testify. They do not publish an API we found.
+
+We link to their bill page, their testify guide, and their elected-officials list. We do not copy their summaries into our JSON. A copied summary would go stale and would hide whose words they are.
+
+Their bill URL is `/bills/{number}-{year}`, lowercased, for example `/bills/hb-112-2025`. The year is the year on the docket's "Introduced" line, not the session year stored on the bill. Many bills in the current table are stored as 2026 and were introduced in 2025. A bare `/bills/hb-112` resolves to an older session and is the wrong bill. Their search page is fuzzy and has returned a different bill number, so we do not link the search.
+
+A few resolutions still 404 because Citizens Count filed them under a later year than the introduction line. We accept that rather than guess a second year and risk the wrong bill.
+
+## 2026-12-02 — Other legislative products stay outside
+
+FastDemocracy, LegiScan, Bill Commons, and USLege also cover New Hampshire. The first three are account or API products. USLege is a paid hearing-video product. None of them is a drop-in civic layer.
+
+LegiScan remains a possible future source for roll calls and bill text. It is not wired in. Do not scrape it, Citizens Count, or USLege to "complete" a page.
+
+## 2026-12-02 — No State House drawing
+
+A single-stroke capitol under the name was tried. At the size that fits the header it read as a sketch, and on a mid-width screen it crowded a title that was already wrapping. It was removed.
+
+Do not replace it with a moose, a covered bridge, the state seal, or a photograph. The New Hampshire part of the design is the paper color and the spruce accent, not a picture.
+
+## 2026-12-02 — The menu does not sit beside the title until 840px
+
+At 640px the header became one row too early. "Concord Record" split across two lines, and the last nav item dropped onto its own row. Labels such as "This week" must stay on one line (`whitespace-nowrap`). The brand and the nav share a row only at `min-[840px]`. Below that, the nav is a left-aligned wrapping row under the title.
+
+## 2026-12-02 — One dry line, and only when the page would be empty
+
+The empty Upcoming page says Concord is quiet, which is not the same as finished, and then gives the date of the newest hearing. That is the allowed humor.
+
+Do not add jokes to bill titles, votes, members, or the status sentence. People use those sentences to decide whether to show up.
+
+## 2026-12-01 — Upcoming and This week are the two doors
+
+A person trying to take part needs two lists the archive did not have:
+
+1. Hearings dated today or later, with public hearings marked as the place to testify and executive sessions marked as the meeting where the committee votes.
+2. Bills touched in the last seven days, with signed, vetoed, or ended bills separated from the ones still moving.
+
+The official calendar cannot do the first list. Its short window is mostly boards and commissions, so those stay on Upcoming under a heading that says they are not bill hearings.
+
+This week falls back to the newest week in the record when the last seven days are empty, and the page has to say it is doing that. In December 2026 the newest action in the snapshot was 23 October.
+
+## 2026-12-01 — A town search is not "who represents my town"
+
+Member search matches name, county, and the city on the mailing address. About 130 members use the State House in Concord as that address. Dunbarton is nobody's mailing city, so a search for Dunbarton correctly returns nothing and still does not mean the town has no representatives.
+
+We do not infer a district from the town a legislator lives in. Merrimack 9 includes Bow and Hopkinton. Two of those representatives live in Bow, one in Hopkinton, one in Contoocook. Dunbarton is Merrimack 10 plus the floterial Merrimack 27, and its senator is not the person whose street happens to say Dunbarton.
+
+Who represents a town, including wards, is Citizens Count's lookup. We link there from the members page.
+
+## 2026-12-01 — Hearing rows show every topic, under the title
+
+Topics are useful in the hearing list. Full names, not color codes or abbreviations. They sit on the bottom of the row so they can wrap. Time and place sit on the top right. The topic menu is alphabetical. One topic does not get a special layout. Several topics use the same chips.
+
+## 2026-12-01 — Committees are grouped by chamber
+
+The same committee name exists in the House and the Senate. A flat dropdown looked like duplicates. Options are grouped. Choosing a chamber of origin clears and filters the committee list on the client, without a new request, because the full list is already on the page.
+
+## 2026-12-01 — Shorthand has a key, not only a tooltip
+
+Docket lines use codes such as OTP, ITL, MA, VV, and room abbreviations. A tooltip alone fails on a phone. The bill page shows a key for the codes that appear on that bill, and a dotted word can be hovered or tapped. Matching is longest-first so a short code does not fire inside a longer word. "eff." must not match inside "effective."
+
+## 2026-12-01 — One status sentence, from the whole docket
+
+The sentence on the bill page, the lists, and a member's bills is the same sentence, produced by `describeBill`. It describes the action that decides the bill, not whichever line was written last.
+
+The scanner walks the docket and keeps the highest rank: law, then dead (inexpedient to legislate, veto, died on the table), then tabled, then interim study, then an ought-to-pass vote. A committee report is a recommendation, not the chamber's vote. A pending motion and a minority report do not replace a later or higher outcome.
+
+Do not add a second, friendlier summary beside it. Two sentences will drift.
+
+## 2026-12-01 — Still moving is the default list
+
+Most bills in a session are already finished. The bill list and the home topic counts default to bills `describeBill` still calls moving. A control switches to all. A search by bill number is not hidden by that filter.
+
+## 2026-12-01 — A past hearing is not the next hearing
+
+`nextHearing` on a bill is the latest hearing date we parsed, which is often in the past. The label is "Next hearing" only when that date is today or later in America/New_York. Otherwise it is "Last hearing on the record."
+
+## 2026-12-01 — JSON files, not SQLite
+
+The corpus is a snapshot that a refresh replaces: about 2,200 bills, 25,000 docket lines, and 8,600 hearing lines. SQLite, MySQL, and the template's Postgres (Neon or PGLite) would add a migration and a write path for data that is thrown away and rewritten.
+
+The template's database and auth code stay in the repo because the app builder put them there. The product does not import them for bills. Do not start writing the corpus through `src/lib/db.ts`.
+
+Search is an in-memory scan in `store.server.ts`. That is fine at this size. Revisit a database only if people need to save their own notes, or if many years of history are stored and queried together.
+
+## 2026-12-01 — History stays in the General Court dump until we choose a second source
+
+The dump we ingest is the current session tables, not the 1989-to-present archive. The official advanced bill status search goes back to 1989. LegiScan publishes New Hampshire datasets for recent years. Neither is ingested.
+
+Do not add a second scraper because a page looks sparse in the off-session. Say the record's newest date instead.
+
+## 2026-12-01 — The published site does not follow the workspace
+
+A refresh rewrites JSON in this project. The site on grok.me stays on the last publish until someone publishes again. A scheduled refresh cannot press publish.
+
+## 2026-12-01 — Topics are a small fixed list, not a model
+
+`scripts/ingest-gc.py` assigns topics from subject codes and title words: Education, Housing, Criminal justice, and the rest of the list in that file. The labels are ordinary words a neighbor would type. We did not install Ollama. A local model can wait until someone wants a summary of the bill text itself. The status sentence is not that summary. It is a reading of the docket.

@@ -5,6 +5,7 @@ import lookupsRaw from "../../data/legislature/lookups.json?raw";
 import meetingsRaw from "../../data/legislature/meetings.json?raw";
 import membersRaw from "../../data/legislature/members.json?raw";
 import metaRaw from "../../data/legislature/meta.json?raw";
+import { citizensCountUrl } from "./civic";
 import { addDays, chamberName, formatDay, formatSpan, formatWhen, generalLabel, kindLabel, roomOnly, todayInConcord, weekdayLabel } from "./format";
 import { describeBill, hearingFactLabel, lifeLabel, readDocketLine } from "./plain";
 import type { Outcome } from "./plain";
@@ -274,6 +275,7 @@ export function getBill(id: string) {
       linked: Boolean(sponsor.name),
     })),
     officialUrl: bill.officialUrl,
+    citizensUrl: citizensCountUrl(bill.number, chronological, bill.year),
     hearingLabel: bill.nextHearing ? hearingFactLabel(bill.nextHearing, today) : "",
     nextHearing: bill.nextHearing ? formatWhen(bill.nextHearing) : "",
     nextPlace: bill.nextPlace,

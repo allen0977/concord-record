@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { loadBill } from "@/lib/legislature/api";
+import { CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN } from "@/lib/legislature/civic";
 import { keyFor, splitOfficial, type Code } from "@/lib/legislature/shorthand";
 
 export const Route = createFileRoute("/bill/$billId")({
@@ -77,6 +78,37 @@ function BillPage() {
           Open the official bill status page
         </a>
       </p>
+
+      <section className="mt-10 max-w-3xl">
+        <h2 className="font-serif text-2xl font-medium">Weigh in</h2>
+        <p className="mt-2 text-sm text-muted">
+          The sign-in forms cannot open on {bill.number}. You pick the hearing date, then the bill. The House form asks you to sign in to an account first.
+        </p>
+        <ul className="mt-3 space-y-2 text-sm font-medium">
+          <li>
+            <a href={HOUSE_SIGN_IN} className="text-accent" target="_blank" rel="noreferrer">
+              House sign-in form
+            </a>
+          </li>
+          <li>
+            <a href={SENATE_SIGN_IN} className="text-accent" target="_blank" rel="noreferrer">
+              Senate sign-in form
+            </a>
+          </li>
+          <li>
+            <a href={bill.citizensUrl} className="text-accent" target="_blank" rel="noreferrer">
+              Citizens Count summary of {bill.number}
+            </a>
+            <span className="font-normal text-muted">. Their staff write the plain-language version.</span>
+          </li>
+          <li>
+            <a href={CITIZENS_TESTIFY} className="text-accent" target="_blank" rel="noreferrer">
+              How a hearing works
+            </a>
+            <span className="font-normal text-muted">, also from Citizens Count.</span>
+          </li>
+        </ul>
+      </section>
 
       <section className="mt-10">
         <h2 className="font-serif text-2xl font-medium">Sponsors</h2>

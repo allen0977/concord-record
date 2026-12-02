@@ -28,14 +28,14 @@ export function Shell({
         Skip to content
       </a>
       <header className="border-b border-line bg-paper">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-end sm:justify-between">
-          <Link to="/" className="group block">
-            <p className="text-sm font-medium tracking-wide text-muted">New Hampshire General Court</p>
-            <p className="font-serif text-2xl font-medium tracking-tight text-ink group-hover:text-accent">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 min-[840px]:flex-row min-[840px]:items-end min-[840px]:justify-between">
+          <Link to="/" className="block shrink-0">
+            <p className="text-sm font-medium tracking-wide whitespace-nowrap text-muted">New Hampshire General Court</p>
+            <p className="font-serif text-2xl font-medium tracking-tight whitespace-nowrap text-ink hover:text-accent">
               Concord Record
             </p>
           </Link>
-          <nav className="flex flex-wrap gap-2" aria-label="Primary">
+          <nav className="flex flex-wrap gap-x-1 min-[840px]:flex-nowrap min-[840px]:justify-end" aria-label="Primary">
             {LINKS.map((link) => {
               const active = pathname === link.to || pathname.startsWith(`${link.to}/`);
               return (
@@ -44,8 +44,8 @@ export function Shell({
                   to={link.to}
                   className={
                     active
-                      ? "inline-flex h-11 items-center rounded-lg bg-accent px-3 text-sm font-medium text-accent-fg"
-                      : "inline-flex h-11 items-center rounded-lg px-3 text-sm font-medium text-ink hover:bg-chip"
+                      ? "inline-flex h-11 items-center rounded-lg bg-accent px-3 text-sm font-medium whitespace-nowrap text-accent-fg"
+                      : "inline-flex h-11 items-center rounded-lg px-3 text-sm font-medium whitespace-nowrap text-ink hover:bg-chip"
                   }
                 >
                   {link.label}

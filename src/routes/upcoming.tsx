@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageIntro } from "@/components/shell";
 import { loadUpcoming } from "@/lib/legislature/api";
+import { CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN } from "@/lib/legislature/civic";
 
 export const Route = createFileRoute("/upcoming")({
   loader: () => loadUpcoming(),
@@ -19,10 +20,25 @@ function UpcomingPage() {
         title="Where you can still speak."
         lede="Bill hearings dated today or later. A public hearing is where you can testify. An executive session is where the committee votes, and you can watch."
       />
+      <p className="mb-8 max-w-3xl text-sm text-muted">
+        To register support or opposition, use the{" "}
+        <a href={HOUSE_SIGN_IN} className="font-medium text-accent" target="_blank" rel="noreferrer">
+          House sign-in form
+        </a>{" "}
+        or the{" "}
+        <a href={SENATE_SIGN_IN} className="font-medium text-accent" target="_blank" rel="noreferrer">
+          Senate sign-in form
+        </a>
+        . Neither one can open on a bill number. You pick the date, then the bill.{" "}
+        <a href={CITIZENS_TESTIFY} className="font-medium text-accent" target="_blank" rel="noreferrer">
+          Citizens Count explains how a hearing works
+        </a>
+        .
+      </p>
 
       {hearingCount === 0 ? (
-        <p className="text-muted">
-          No bill hearing is dated today or later.
+        <p className="max-w-3xl text-muted">
+          No bill hearing is on the calendar. Concord is quiet, which is not the same as finished.
           {data.newestHearing ? ` The newest one in this record is ${data.newestHearing}.` : ""}
         </p>
       ) : (

@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageIntro, controlClass } from "@/components/shell";
 import { loadMembers } from "@/lib/legislature/api";
+import { CITIZENS_TOWN } from "@/lib/legislature/civic";
 
 export const Route = createFileRoute("/members")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -23,6 +24,13 @@ function MembersPage() {
         title="Who filed it."
         lede="The current House and Senate roster, joined to the bills they sponsored. Search a name, town, or county."
       />
+      <p className="mb-6 max-w-3xl text-sm text-muted">
+        A town search here matches the mailing address, which is often the State House.{" "}
+        <a href={CITIZENS_TOWN} className="font-medium text-accent" target="_blank" rel="noreferrer">
+          Citizens Count lists who represents a town
+        </a>
+        , including the cities that are split into wards.
+      </p>
       <form key={search.q} action="/members" method="get" className="flex flex-col gap-2 rounded-3xl border border-line bg-raised p-4 sm:flex-row">
         <label className="sr-only" htmlFor="member-q">
           Search members
