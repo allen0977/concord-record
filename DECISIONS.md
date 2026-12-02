@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-02 — A title-sized bill number needs a title-sized chamber
+
+On the bill page the number is the page title. House and the party mark were still the list size, so they looked pasted on. They sit on the same baseline, at a size that belongs with the title. A legislator's party mark does the same next to the name. Lists stay small.
+
 ## 2026-12-02 — The pages use one set of parts
 
 Search buttons, page buttons, section titles, and topic chips are the same objects everywhere. Speak and Past hearings use one meeting row, and that row uses the same bill number, party mark, and chamber as a bill. The current page in the menu is marked for a screen reader. A keyboard outline is the same accent on every link and button. Counts say bills or hearings, not records.

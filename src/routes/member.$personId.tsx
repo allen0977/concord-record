@@ -35,9 +35,9 @@ function MemberPage() {
         </Link>
       </p>
       <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h1 className="flex flex-wrap items-center gap-3 font-serif text-4xl font-medium tracking-tight">
+        <h1 className="flex flex-wrap items-baseline gap-x-3 gap-y-2 font-serif text-4xl font-medium tracking-tight">
           {member.name}
-          <SideMark side={member.partyCode} />
+          <SideMark side={member.partyCode} large />
         </h1>
         <CopyLink />
       </div>

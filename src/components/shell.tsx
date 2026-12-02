@@ -10,14 +10,15 @@ const LINKS = [
   { to: "/members", label: "Legislators" },
 ] as const;
 
-export function SideMark({ side }: { side: string }) {
+export function SideMark({ side, large = false }: { side: string; large?: boolean }) {
   if (side !== "R" && side !== "D" && side !== "both" && side !== "I") return null;
   const label = side === "both" ? "Both" : side;
   const tone =
     side === "R" ? "bg-gop-bg text-gop" : side === "D" ? "bg-dem-bg text-dem" : side === "both" ? "bg-mix-bg text-mix" : "bg-chip text-ink";
   const name = side === "R" ? "Republican" : side === "D" ? "Democrat" : side === "both" ? "Sponsors from both parties" : "Independent";
+  const size = large ? "px-2.5 py-1 text-lg" : "px-2 py-0.5 text-sm";
   return (
-    <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-sm font-medium ${tone}`}>
+    <span className={`inline-flex items-center rounded-md font-medium ${size} ${tone}`}>
       {label}
       <span className="sr-only">, {name}</span>
     </span>
@@ -204,12 +205,12 @@ export function Pager({
   );
 }
 
-export function BillNumber({ number, className, label = true }: { number: string; className?: string; label?: boolean }) {
+export function BillNumber({ number, className, label = true, labelClassName = "text-sm" }: { number: string; className?: string; label?: boolean; labelClassName?: string }) {
   const match = /^([A-Za-z]+)\s*(.*)$/.exec(number.trim());
   const kind = match ? BILL_KINDS[match[1].toUpperCase()] : undefined;
   if (!kind) return <span className={className}>{number}</span>;
   return (
-    <span className={["inline-flex items-baseline gap-2", className].filter(Boolean).join(" ")}>
+    <span className={["inline-flex items-baseline gap-3", className].filter(Boolean).join(" ")}>
       <span>
         <span aria-hidden="true">{number}</span>
         <span className="sr-only">
@@ -217,7 +218,7 @@ export function BillNumber({ number, className, label = true }: { number: string
         </span>
       </span>
       {label ? (
-        <span aria-hidden="true" className="text-sm font-sans font-normal text-muted">
+        <span aria-hidden="true" className={`font-sans font-normal text-muted ${labelClassName}`}>
           {kind.label}
         </span>
       ) : null}
