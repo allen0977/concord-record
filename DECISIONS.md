@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-04 — The favicon is the gold dome
+
+The old mark was three bars, which read as a menu. The icon is now the State House dome: slate, paper, and a gold roof. It is a symbol, not an illustration on the page.
+
 ## 2026-12-02 — The header is The Unofficial NH General Court
 
 "An unofficial record" was accurate and too long. The kicker is now "The Unofficial NH General Court." Unofficial is part of the name, so a visitor does not have to read a sentence to see it.
