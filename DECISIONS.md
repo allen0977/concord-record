@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-04 — The record is drawn heavier
+
+The first disc sat in the same slate as the tile, and the grooves disappeared at tab size. The mark is now a gold ring, a black disc, and a larger paper label.
+
 ## 2026-12-04 — The favicon is a record
 
 The dome was a capitol, and it did not say Concord Record. The icon is now a disc: slate, a gold groove, and a paper label. A bound book was the other candidate, and it looked like any document.
