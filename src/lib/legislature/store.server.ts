@@ -500,9 +500,26 @@ export function searchMembers(query: { q: string; chamber: string; county: strin
   };
 }
 
+function memberContact(id: string) {
+  let phone = "";
+  let staff = "";
+  let staffEmail = "";
+  for (const town of townFile.towns) {
+    const people = [town.senator, ...town.representatives].filter((person) => person !== null);
+    for (const person of people) {
+      if (person.memberId !== id || person.roster !== "matched") continue;
+      if (!phone && person.phone) phone = person.phone;
+      if (!staff && person.staff) staff = person.staff;
+      if (!staffEmail && person.staffEmail) staffEmail = person.staffEmail;
+    }
+  }
+  return { phone, staff, staffEmail };
+}
+
 export function getMember(id: string) {
   const member = membersById.get(id);
   if (!member) return null;
+  const contact = memberContact(id);
   const linked = member.bills
     .map((item) => {
       const bill = billsById.get(item.billId);
@@ -521,6 +538,9 @@ export function getMember(id: string) {
     district: member.district,
     city: member.city,
     email: member.email,
+    phone: contact.phone,
+    staff: contact.staff,
+    staffEmail: contact.staffEmail,
     bills: linked,
     votes: memberVotes(id),
   };

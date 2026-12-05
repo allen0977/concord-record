@@ -34,7 +34,6 @@ function BillsPage() {
   return (
     <div>
       <PageIntro
-        kicker="Bills"
         title="One page for the bill, not six."
         lede="The list opens on bills that are still moving. Each row is one sentence about where that bill stands. A switch shows laws and bills that already died."
       />
@@ -84,7 +83,7 @@ function BillFilters({
   }
 
   return (
-    <form action="/bills" method="get" className="grid grid-cols-1 gap-3 rounded-3xl border border-line bg-raised p-4 sm:grid-cols-2 lg:grid-cols-3" onSubmit={(event) => { event.preventDefault(); window.location.assign(searchAction(event.currentTarget)); }}>
+    <form action="/bills" method="get" className="grid grid-cols-1 gap-3 rounded-md border border-line p-4 sm:grid-cols-2 lg:grid-cols-3" onSubmit={(event) => { event.preventDefault(); window.location.assign(searchAction(event.currentTarget)); }}>
       <input type="hidden" name="sort" value={search.sort} />
       <div className="sm:col-span-2 lg:col-span-3">
         <Field label="Search">

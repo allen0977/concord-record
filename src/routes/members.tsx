@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Offsite, Field, MailLink, PageIntro, PageWord, Pager, SearchMark, SideMark, buttonClass, controlClass, pageLinkClass, pageNextClass, sectionClass } from "@/components/shell";
+import { Offsite, Field, MailLink, PageIntro, PageWord, Pager, PhoneLink, SearchMark, SideMark, StaffLine, buttonClass, controlClass, pageLinkClass, pageNextClass, sectionClass } from "@/components/shell";
 import { loadMembers } from "@/lib/legislature/api";
 import { CITIZENS_TOWN } from "@/lib/legislature/civic";
 import { asQuery, searchAction } from "@/lib/legislature/query";
@@ -27,12 +27,11 @@ function MembersPage() {
   return (
     <div>
       <PageIntro
-        kicker="Legislators"
-        title="Who filed it."
-        lede="The current House and Senate. Search a name, a district, or a town. A town search asks who represents that place. A name search does not."
+        title="Who represents you."
+        lede="Search a town for the senator, the representatives, and the phone. Search a name for the bills they filed."
       />
       <p className="mb-6 max-w-3xl text-sm text-muted">
-        Search a town, such as Bow, for who represents it. A name search still matches the mailing address, which is often the State House. House district numbers start over in each county, so district 6 is a different seat in Belknap than in Cheshire. Choose the county, then search the number. Cities split into wards are still clearest on{" "}
+        House district numbers start over in each county, so district 6 is a different seat in Belknap than in Cheshire. Choose the county, then search the number. Cities split into wards are still clearest on{" "}
         <Offsite href={CITIZENS_TOWN} className="font-medium text-accent">
           Citizens Count
         </Offsite>
@@ -42,7 +41,7 @@ function MembersPage() {
         key={`${search.q}|${search.chamber}|${search.county}`}
         action="/members"
         method="get"
-        className="grid grid-cols-1 gap-3 rounded-3xl border border-line bg-raised p-4 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid grid-cols-1 gap-3 rounded-md border border-line p-4 sm:grid-cols-2 lg:grid-cols-3"
         onSubmit={(event) => {
           event.preventDefault();
           window.location.assign(searchAction(event.currentTarget));
@@ -89,7 +88,7 @@ function MembersPage() {
           {data.town ? "No one on the roster has this as a mailing address. The card above is who represents the town." : "No legislator matched. Try a last name, a town, or set the chamber back to either."}
         </p>
       ) : (
-        <ul className="mt-4 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
+        <ul className="mt-4 divide-y divide-line overflow-hidden rounded-md border border-line">
           {data.items.map((member) => {
             const place = [member.county, member.district ? `District ${member.district}` : ""].filter(Boolean).join(" · ");
             return (
@@ -189,7 +188,7 @@ function TownCard({
   };
 }) {
   return (
-    <section className="mt-6 rounded-3xl border border-line bg-raised p-4 sm:p-5">
+    <section className="mt-6 rounded-md border border-line p-4 sm:p-5">
       <h2 className={sectionClass}>Who represents {town.town}</h2>
       <p className="mt-2 max-w-3xl text-sm text-muted">
         From the General Court's town page, read {town.read}. The phone is published there. A street address is not copied here.{" "}
@@ -246,15 +245,9 @@ function TownPersonRow({ person, role }: { person: TownPerson; role: string }) {
           {person.roster !== "matched" ? " · Not confirmed by the roster" : ""}
         </span>
       </p>
-      {person.phone ? (
-        <p className="mt-1 text-sm">
-          <a href={`tel:${person.phone.replace(/[^\d+]/g, "")}`} className="font-medium text-accent">
-            {person.phone}
-          </a>
-        </p>
-      ) : null}
+      {person.phone ? <PhoneLink phone={person.phone} className="mt-1 text-sm font-medium text-accent" /> : null}
       {person.email ? <MailLink email={person.email} className="mt-1 text-sm font-medium text-accent" /> : null}
-      {person.staff ? <p className="mt-1 text-sm text-muted">Staff: {person.staff}</p> : null}
+      {person.staff ? <StaffLine name={person.staff} className="mt-1" /> : null}
     </div>
   );
 }

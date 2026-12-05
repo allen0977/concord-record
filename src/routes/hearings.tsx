@@ -25,15 +25,14 @@ function HearingsPage() {
   return (
     <div>
       <PageIntro
-        kicker="Past hearings"
         title="What committees already heard."
-        lede="These hearings already happened. The calendar forgets. This page does not. To attend one, use Speak."
+        lede="These hearings already happened. The calendar forgets. This page does not."
       />
       <form
         key={JSON.stringify(search)}
         action="/hearings"
         method="get"
-        className="grid grid-cols-1 gap-3 rounded-3xl border border-line bg-raised p-4 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid grid-cols-1 gap-3 rounded-md border border-line p-4 sm:grid-cols-2 lg:grid-cols-3"
         onSubmit={(event) => {
           event.preventDefault();
           window.location.assign(searchAction(event.currentTarget));
@@ -96,7 +95,7 @@ function HearingsPage() {
       {data.items.length === 0 ? (
         <p className="mt-8 text-muted">No hearing lines matched.</p>
       ) : (
-        <ul className="mt-4 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
+        <ul className="mt-4 divide-y divide-line overflow-hidden rounded-md border border-line">
           {data.items.map((item, index) => (
             <li key={`${item.billId}-${item.when}-${index}`}>
               <SessionRow

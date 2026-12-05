@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BillList } from "@/components/bill-row";
-import { PageIntro, sectionClass } from "@/components/shell";
+import { OnThisPage, PageIntro, sectionClass } from "@/components/shell";
 import { loadWeek } from "@/lib/legislature/api";
 
 export const Route = createFileRoute("/week")({
@@ -15,7 +15,6 @@ function WeekPage() {
   return (
     <div>
       <PageIntro
-        kicker="This week"
         title="What happened this week."
         lede={
           data.usingLatest
@@ -23,8 +22,15 @@ function WeekPage() {
             : `Bills touched ${data.span}. What was signed, vetoed, or ended is listed first. Motion is not the same as a result.`
         }
       />
+      <OnThisPage
+        links={[
+          { href: "#ended", label: "Signed, vetoed, or ended" },
+          { href: "#motion", label: "Still in motion" },
+        ]}
+      />
 
       <ActionList
+        id="ended"
         title="Signed, vetoed, or ended"
         count={data.endedCount}
         days={data.ended}
@@ -32,6 +38,7 @@ function WeekPage() {
       />
       <div className="mt-10">
         <ActionList
+          id="motion"
           title="Still in motion"
           count={data.movedCount}
           days={data.moved}
@@ -43,11 +50,13 @@ function WeekPage() {
 }
 
 function ActionList({
+  id,
   title,
   count,
   days,
   empty,
 }: {
+  id: string;
   title: string;
   count: number;
   days: Array<{
@@ -58,7 +67,7 @@ function ActionList({
   empty: string;
 }) {
   return (
-    <section>
+    <section id={id} className="scroll-mt-6">
       <h2 className={sectionClass}>
         {title}
         {count > 1 ? <span className="ml-2 text-base font-normal text-muted">{count}</span> : null}

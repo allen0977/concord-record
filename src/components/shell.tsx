@@ -3,11 +3,11 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { formatRead } from "@/lib/legislature/format";
 
 const LINKS = [
-  { to: "/week", label: "This week" },
-  { to: "/upcoming", label: "Speak" },
-  { to: "/bills", label: "Bills" },
-  { to: "/hearings", label: "Past hearings" },
-  { to: "/members", label: "Legislators" },
+  { to: "/week", label: "This week", also: [] },
+  { to: "/upcoming", label: "Speak", also: [] },
+  { to: "/bills", label: "Bills", also: ["/bill"] },
+  { to: "/hearings", label: "Past hearings", also: [] },
+  { to: "/members", label: "Legislators", also: ["/member"] },
 ] as const;
 
 export function SideMark({ side, large = false }: { side: string; large?: boolean }) {
@@ -67,17 +67,20 @@ export function Shell({
       >
         Skip to content
       </a>
-      <header className="border-b border-line bg-paper">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 min-[840px]:flex-row min-[840px]:items-end min-[840px]:justify-between">
-          <Link to="/" className="block shrink-0">
-            <p className="text-sm font-medium tracking-wide text-muted">The Unofficial NH General Court</p>
-            <p className="font-serif text-2xl font-medium tracking-tight whitespace-nowrap text-ink hover:text-accent">
-              Concord Record
-            </p>
+      <header className="bg-paper">
+        <div className="mx-auto w-full max-w-6xl px-4 pt-5">
+          <Link to="/" className="block">
+            <p className="text-xs font-medium tracking-[0.16em] text-muted uppercase">The Unofficial NH General Court</p>
+            <p className="mt-1 font-serif text-3xl font-medium tracking-tight text-ink hover:text-accent">Concord Record</p>
           </Link>
-          <nav className="flex flex-wrap gap-x-1 min-[840px]:flex-nowrap min-[840px]:justify-end" aria-label="Primary">
+          <div className="mt-3 h-0.5 bg-ink" />
+          <div className="mt-0.5 h-px bg-ink" />
+          <nav className="flex flex-wrap" aria-label="Primary">
             {LINKS.map((link) => {
-              const active = pathname === link.to || pathname.startsWith(`${link.to}/`);
+              const active =
+                pathname === link.to ||
+                pathname.startsWith(`${link.to}/`) ||
+                link.also.some((path) => pathname === path || pathname.startsWith(`${path}/`));
               return (
                 <Link
                   key={link.to}
@@ -85,8 +88,8 @@ export function Shell({
                   aria-current={active ? "page" : undefined}
                   className={
                     active
-                      ? "inline-flex h-11 items-center rounded-lg bg-accent px-3 text-sm font-medium whitespace-nowrap text-accent-fg"
-                      : "inline-flex h-11 items-center rounded-lg px-3 text-sm font-medium whitespace-nowrap text-ink hover:bg-chip"
+                      ? "inline-flex h-11 items-center px-3 text-sm font-medium whitespace-nowrap text-ink underline decoration-2 underline-offset-8"
+                      : "inline-flex h-11 items-center px-3 text-sm font-medium whitespace-nowrap text-ink hover:text-accent"
                   }
                 >
                   {link.label}
@@ -133,8 +136,8 @@ export function PageIntro({
 }) {
   return (
     <header className="mb-8 max-w-3xl">
-      {kicker ? <p className="mb-2 text-sm font-medium text-muted">{kicker}</p> : null}
-      <h1 className="font-serif text-4xl font-medium tracking-tight text-ink">{title}</h1>
+      {kicker ? <p className="mb-2 text-xs font-medium tracking-[0.16em] text-muted uppercase">{kicker}</p> : null}
+      <h1 className="border-b border-ink pb-3 font-serif text-4xl font-medium tracking-tight text-ink">{title}</h1>
       <p className="mt-3 text-lg text-muted">{lede}</p>
     </header>
   );
@@ -149,15 +152,29 @@ export function Field({ label, children }: { label: string; children: React.Reac
   );
 }
 
-export const sectionClass = "font-serif text-2xl font-medium tracking-tight";
-export const chipClass = "rounded-md bg-chip px-2 py-1 text-xs font-medium text-ink";
+export const sectionClass = "border-t-2 border-ink pt-2 font-serif text-2xl font-medium tracking-tight scroll-mt-6";
+
+export function OnThisPage({ links }: { links: { href: string; label: string }[] }) {
+  if (links.length < 2) return null;
+  return (
+    <nav aria-label="On this page" className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t-2 border-ink pt-3 text-sm">
+      <span className="text-xs font-medium tracking-wide text-muted uppercase">On this page</span>
+      {links.map((link) => (
+        <a key={link.href} href={link.href} className="text-ink underline decoration-line underline-offset-4 hover:text-accent">
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  );
+}
+export const chipClass = "rounded-md border border-line bg-chip px-2 py-1 text-xs font-medium text-ink";
 export const buttonClass =
-  "inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 font-medium text-accent-fg";
-export const pageLinkClass = "inline-flex h-11 items-center rounded-lg border border-line bg-raised px-3 font-medium";
-export const pageNextClass = "inline-flex h-11 items-center rounded-lg bg-accent px-3 font-medium text-accent-fg";
+  "inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-accent px-4 font-medium text-accent-fg";
+export const pageLinkClass = "inline-flex h-11 items-center rounded-md border border-line px-3 font-medium";
+export const pageNextClass = "inline-flex h-11 items-center rounded-md bg-accent px-3 font-medium text-accent-fg";
 
 export const controlClass =
-  "h-11 w-full rounded-lg border border-line bg-raised px-3 text-base text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "h-11 w-full rounded-md border border-line bg-raised px-3 text-base text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export function Pager({
   page,
@@ -191,12 +208,12 @@ export function Pager({
           {pages > 1 ? (
             <>
               {previous ?? (
-                <span className="inline-flex h-11 items-center rounded-lg px-3 text-faint">
+                <span className="inline-flex h-11 items-center rounded-md px-3 text-faint">
                   <PageWord direction="back">Previous</PageWord>
                 </span>
               )}
               {next ?? (
-                <span className="inline-flex h-11 items-center rounded-lg px-3 text-faint">
+                <span className="inline-flex h-11 items-center rounded-md px-3 text-faint">
                   <PageWord direction="forward">Next</PageWord>
                 </span>
               )}
@@ -261,6 +278,32 @@ export function SearchMark() {
   );
 }
 
+export function SpeakMark() {
+  return (
+    <Mark className="h-5 w-5 text-muted">
+      <path d="M2.75 3.25h7.5a1 1 0 0 1 1 1V8.5a1 1 0 0 1-1 1H6.25L4 12.25V9.5H2.75a1 1 0 0 1-1-1V4.25a1 1 0 0 1 1-1z" />
+    </Mark>
+  );
+}
+
+export function WeekMark() {
+  return (
+    <Mark className="h-5 w-5 text-muted">
+      <rect x="2.5" y="3.5" width="11" height="10" rx="1.25" />
+      <path d="M2.5 6.5h11M5.5 2.5v2M10.5 2.5v2" />
+    </Mark>
+  );
+}
+
+export function PersonMark() {
+  return (
+    <Mark className="h-5 w-5 text-muted">
+      <circle cx="8" cy="5" r="2" />
+      <path d="M3.75 13.25v-.4A3.25 3.25 0 0 1 7 9.6h2a3.25 3.25 0 0 1 3.25 3.25v.4" />
+    </Mark>
+  );
+}
+
 export function ExternalMark() {
   return (
     <Mark className="h-3.5 w-3.5">
@@ -276,6 +319,23 @@ export function MailMark() {
     <Mark className="h-3.5 w-3.5">
       <rect x="2" y="3.5" width="12" height="9" rx="1.25" />
       <path d="m3 5 5 4 5-4" />
+    </Mark>
+  );
+}
+
+export function PhoneMark() {
+  return (
+    <Mark className="h-3.5 w-3.5">
+      <path d="M4.25 2.75h1.6c.28 0 .5.18.58.44l.55 1.7a.6.6 0 0 1-.16.6l-.9.7a6.4 6.4 0 0 0 3.04 3.04l.7-.9a.6.6 0 0 1 .6-.16l1.7.55c.26.08.44.3.44.58v1.6a1.15 1.15 0 0 1-1.22 1.15A9.15 9.15 0 0 1 3.1 3.97a1.15 1.15 0 0 1 1.15-1.22z" />
+    </Mark>
+  );
+}
+
+export function StaffMark() {
+  return (
+    <Mark className="h-3.5 w-3.5">
+      <circle cx="8" cy="5" r="2" />
+      <path d="M3.75 13.25v-.4A3.25 3.25 0 0 1 7 9.6h2a3.25 3.25 0 0 1 3.25 3.25v.4" />
     </Mark>
   );
 }
@@ -311,5 +371,25 @@ export function MailLink({ email, className }: { email: string; className?: stri
       <MailMark />
       {email}
     </a>
+  );
+}
+
+export function PhoneLink({ phone, className }: { phone: string; className?: string }) {
+  return (
+    <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className={["inline-flex items-center gap-1.5", className].filter(Boolean).join(" ")}>
+      <PhoneMark />
+      {phone}
+    </a>
+  );
+}
+
+export function StaffLine({ name, className }: { name: string; className?: string }) {
+  return (
+    <p className={["inline-flex items-center gap-1.5 text-sm text-muted", className].filter(Boolean).join(" ")}>
+      <StaffMark />
+      <span>
+        Staff<span className="sr-only"> member</span>: {name}
+      </span>
+    </p>
   );
 }

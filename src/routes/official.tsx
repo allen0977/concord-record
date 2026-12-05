@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Offsite, PageIntro, sectionClass } from "@/components/shell";
+import { Offsite, OnThisPage, PageIntro, sectionClass } from "@/components/shell";
 import {
   ADMIN_RULES,
   AMENDED_BY_HOUSE,
@@ -25,8 +25,9 @@ export const Route = createFileRoute("/official")({
   component: OfficialPage,
 });
 
-const GROUPS: { title: string; note: string; links: { href: string; label: string }[] }[] = [
+const GROUPS: { id: string; title: string; note: string; links: { href: string; label: string }[] }[] = [
   {
+    id: "senator",
     title: "Your senator, and the vote",
     note: "A town picks the senator. The same names are on Legislators. This is the state's own page, if the two ever disagree.",
     links: [
@@ -35,6 +36,7 @@ const GROUPS: { title: string; note: string; links: { href: string; label: strin
     ],
   },
   {
+    id: "law",
     title: "The law",
     note: "A bill is a proposal. These are the texts it would change.",
     links: [
@@ -45,6 +47,7 @@ const GROUPS: { title: string; note: string; links: { href: string; label: strin
     ],
   },
   {
+    id: "session",
     title: "The session day",
     note: "The floor calendar is a PDF. The video is the session itself.",
     links: [
@@ -55,6 +58,7 @@ const GROUPS: { title: string; note: string; links: { href: string; label: strin
     ],
   },
   {
+    id: "around",
     title: "What happens around a bill",
     note: "Testimony already filed, the other chamber's amendments, and a disagreement sent to conference.",
     links: [
@@ -75,11 +79,19 @@ function OfficialPage() {
       <PageIntro
         kicker="The official site"
         title="What stayed over there."
-        lede="The names on a vote are here, from the roll-call file. The statute, the floor calendar, and the senator for a town are not kept as a second copy of those sites. A town's own senator and representatives are on Legislators."
+        lede="The statute, the floor calendar, and the forms stayed over there. Who represents a town, and how they voted, are here."
+      />
+      <OnThisPage
+        links={[
+          { href: "#senator", label: "Senator and the vote" },
+          { href: "#law", label: "The law" },
+          { href: "#session", label: "The session day" },
+          { href: "#around", label: "Around a bill" },
+        ]}
       />
       <div className="space-y-10">
         {GROUPS.map((group) => (
-          <section key={group.title}>
+          <section id={group.id} key={group.title} className="scroll-mt-6">
             <h2 className={sectionClass}>{group.title}</h2>
             <p className="mt-2 max-w-3xl text-sm text-muted">{group.note}</p>
             <ul className="mt-3 flex flex-col gap-2">

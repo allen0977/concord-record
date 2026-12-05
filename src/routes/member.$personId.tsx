@@ -1,7 +1,7 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { BillList } from "@/components/bill-row";
 import { MemberVotes } from "@/components/votes";
-import { CopyLink, MailLink, SideMark, sectionClass } from "@/components/shell";
+import { CopyLink, MailLink, OnThisPage, PhoneLink, SideMark, StaffLine, sectionClass } from "@/components/shell";
 import { loadMember } from "@/lib/legislature/api";
 
 export const Route = createFileRoute("/member/$personId")({
@@ -27,30 +27,48 @@ export const Route = createFileRoute("/member/$personId")({
 function MemberPage() {
   const member = Route.useLoaderData();
   const place = [member.city, member.county].filter(Boolean).join(", ");
+  const seat = [member.district ? `District ${member.district}` : "", place].filter(Boolean).join(" · ");
+  const hasContact = Boolean(member.phone || member.email || member.staff);
 
   return (
     <article>
-      <p className="text-sm font-medium text-muted">
-        <Link to="/members" search={{ q: "", chamber: "", county: "", page: 1 }} className="text-accent">
-          Legislators
-        </Link>
-      </p>
-      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h1 className="flex flex-wrap items-baseline gap-x-3 gap-y-2 font-serif text-4xl font-medium tracking-tight">
-          {member.name}
-          <SideMark side={member.partyCode} large />
-        </h1>
-        <CopyLink />
-      </div>
-      <p className="mt-2 text-muted">
-        {[member.chamber, member.party, member.district ? `District ${member.district}` : "", place].filter(Boolean).join(" · ")}
-      </p>
-      {member.email ? (
-        <p className="mt-2">
-          <MailLink email={member.email} className="text-sm font-medium text-accent" />
-        </p>
-      ) : null}
-      <h2 className={`mt-10 ${sectionClass}`}>Sponsored bills</h2>
+      <header className="lead rounded-md border-2 border-ink px-4 py-5 sm:px-6">
+        <div className="flex items-center justify-between gap-4">
+          <h1 className="flex flex-wrap items-center gap-x-3 gap-y-2 font-serif text-4xl font-medium tracking-tight">
+            {member.name}
+            <SideMark side={member.partyCode} large />
+          </h1>
+          <div className="shrink-0 text-right">
+            <p className="text-2xl text-muted">{member.chamber}</p>
+            <div className="mt-1">
+              <CopyLink />
+            </div>
+          </div>
+        </div>
+        {seat ? <p className="mt-3 text-muted">{seat}</p> : null}
+        {hasContact ? (
+          <div className="mt-4 flex flex-col gap-2 border-t border-line pt-4">
+            {member.phone || member.email ? (
+              <p className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+                {member.phone ? <PhoneLink phone={member.phone} className="text-sm font-medium text-accent" /> : null}
+                {member.email ? <MailLink email={member.email} className="text-sm font-medium text-accent" /> : null}
+              </p>
+            ) : null}
+            {member.staff ? <StaffLine name={member.staff} /> : null}
+          </div>
+        ) : null}
+      </header>
+      <OnThisPage
+        links={[
+          ...(member.votes.length ? [{ href: "#how-they-voted", label: "How they voted" }] : []),
+          { href: "#sponsored-bills", label: "Sponsored bills" },
+        ]}
+      />
+      <MemberVotes votes={member.votes} />
+      <h2 id="sponsored-bills" className={`mt-10 scroll-mt-6 ${sectionClass}`}>
+        Sponsored bills
+        {member.bills.length ? <span className="ml-2 text-lg text-muted tabular-nums">{member.bills.length}</span> : null}
+      </h2>
       {member.bills.length === 0 ? (
         <p className="mt-3 text-muted">No sponsored bills in this session table.</p>
       ) : (
@@ -58,7 +76,6 @@ function MemberPage() {
           <BillList bills={member.bills} roleFor={(bill) => (bill.prime ? "Prime sponsor" : "Co-sponsor")} />
         </div>
       )}
-      <MemberVotes votes={member.votes} />
     </article>
   );
 }

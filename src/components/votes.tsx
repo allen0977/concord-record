@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { SideMark, controlClass, sectionClass } from "@/components/shell";
+import { SideMark, controlClass, sectionClass, Offsite } from "@/components/shell";
 import { VOTE_ORDER, voteWord } from "@/lib/legislature/votes";
 
 type Person = { id: string; name: string; party: string; linked: boolean };
@@ -46,19 +46,58 @@ function PersonName({ person }: { person: Person }) {
   );
 }
 
-export function NamedVotes({ votes }: { votes: NamedVote[] }) {
-  if (!votes.length) return null;
+export function NamedVotes({
+  votes,
+  journals = [],
+}: {
+  votes: NamedVote[];
+  journals?: { url: string; journal: string; chamber: string; when: string; yeas: number; nays: number; motion: string; result: string }[];
+}) {
+  if (!votes.length && !journals.length) return null;
   return (
-    <section className="mt-10">
+    <section id="how-they-voted" className="mt-10 scroll-mt-6">
       <h2 className={sectionClass}>How they voted</h2>
-      <p className="mt-2 max-w-3xl text-sm text-muted">
-        Each name is from the roll-call file. Someone who has left the roster is marked that way. Find a name if you only need one person. The journal above is the official narrative of that day.
-      </p>
-      <div className="mt-4 space-y-4">
-        {votes.map((vote) => (
-          <VoteCard key={vote.id} vote={vote} />
-        ))}
-      </div>
+      {votes.length ? (
+        <p className="mt-2 max-w-3xl text-sm text-muted">The count is the tally. Open a side for the names. The journal is the official narrative of that day.</p>
+      ) : (
+        <p className="mt-2 max-w-3xl text-sm text-muted">The docket records the count. The journal is the official narrative of that day.</p>
+      )}
+      {votes.length ? (
+        <div className="mt-4 space-y-4">
+          {votes.map((vote) => (
+            <VoteCard key={vote.id} vote={vote} />
+          ))}
+        </div>
+      ) : (
+        <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
+          {journals.map((call) => (
+            <li key={`${call.url}-${call.motion}`} className="px-4 py-4 sm:px-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <p className="text-sm text-muted">
+                  {call.chamber} · {call.when}
+                  {call.result ? ` · ${call.result}` : ""}
+                </p>
+                <p className="font-medium tabular-nums">
+                  {call.yeas}–{call.nays}
+                </p>
+              </div>
+              <p className="mt-1">{call.motion}</p>
+              <Offsite href={call.url} className="mt-2 text-sm font-medium text-accent">
+                {call.journal}
+              </Offsite>
+            </li>
+          ))}
+        </ul>
+      )}
+      {votes.length && journals.length ? (
+        <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+          {journals.map((call) => (
+            <Offsite key={`${call.url}-${call.motion}`} href={call.url} className="text-accent">
+              {call.journal}
+            </Offsite>
+          ))}
+        </p>
+      ) : null}
     </section>
   );
 }
@@ -71,7 +110,7 @@ function VoteCard({ vote }: { vote: NamedVote }) {
     ? groups.flatMap((group) => group.people.filter((person) => person.name.toLowerCase().includes(query)).map((person) => ({ ...person, vote: group.vote })))
     : [];
   return (
-    <div className="rounded-3xl border border-line bg-raised px-4 py-4 sm:px-5">
+    <div className="rounded-md border border-line px-4 py-4 sm:px-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <p className="text-sm text-muted">
           {vote.chamber}
@@ -108,7 +147,7 @@ function VoteCard({ vote }: { vote: NamedVote }) {
       ) : (
         <div className="mt-3 space-y-2">
           {groups.map((group) => (
-            <details key={group.vote} className="rounded-2xl border border-line px-3 py-2">
+            <details key={group.vote} className="rounded-md border border-line px-3 py-2">
               <summary className="cursor-pointer text-sm font-medium">
                 {voteWord(group.vote)} <span className="tabular-nums text-muted">{group.people.length}</span>
               </summary>
@@ -132,15 +171,16 @@ export function MemberVotes({ votes }: { votes: MemberVote[] }) {
   const preview = votes.slice(0, 8);
   const rest = votes.slice(8);
   return (
-    <section className="mt-10">
-      <h2 className={sectionClass}>How they voted</h2>
-      <p className="mt-2 max-w-3xl text-sm text-muted">
-        From the roll-call file for this session. Yea or nay is this person's vote, not whether the bill passed.
-      </p>
+    <section id="how-they-voted" className="mt-10 scroll-mt-6">
+      <h2 className={sectionClass}>
+        How they voted
+        <span className="ml-2 text-lg text-muted tabular-nums">{votes.length}</span>
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm text-muted">Yea or nay is their vote on that motion, not whether the bill passed.</p>
       <VoteRows votes={preview} />
       {rest.length ? (
         <details className="mt-3">
-          <summary className="cursor-pointer text-sm font-medium text-accent">The other {rest.length}</summary>
+          <summary className="cursor-pointer text-sm font-medium text-accent">Show the other {rest.length}</summary>
           <VoteRows votes={rest} />
         </details>
       ) : null}
@@ -150,14 +190,11 @@ export function MemberVotes({ votes }: { votes: MemberVote[] }) {
 
 function VoteRows({ votes }: { votes: MemberVote[] }) {
   return (
-    <ul className="mt-3 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
+    <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
       {votes.map((vote) => (
         <li key={vote.id} className="flex items-start justify-between gap-3 px-4 py-3">
           <span className="min-w-0">
-            <span className="block text-sm text-muted">
-              {vote.chamber}
-              {vote.when ? ` · ${vote.when}` : ""}
-            </span>
+            <span className="block text-sm text-muted">{vote.when}</span>
             {vote.billId ? (
               <Link to="/bill/$billId" params={{ billId: vote.billId }} className="font-medium text-accent">
                 {vote.number}

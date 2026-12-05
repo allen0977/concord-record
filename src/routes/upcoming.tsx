@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SessionRow } from "@/components/session-row";
-import { Offsite, PageIntro, sectionClass } from "@/components/shell";
+import { Offsite, OnThisPage, PageIntro, sectionClass } from "@/components/shell";
 import { loadUpcoming } from "@/lib/legislature/api";
 import { CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN } from "@/lib/legislature/civic";
 
@@ -17,51 +17,58 @@ function UpcomingPage() {
   return (
     <div>
       <PageIntro
-        kicker="Speak"
         title="Where you can still speak."
-        lede="Bill hearings dated today or later. You do not have to be a lawyer. You do have to be brief. A public hearing is where you testify. An executive session is where the committee votes, and you can watch. Hearings that already happened are under Past hearings."
+        lede="Bill hearings dated today or later. You do not have to be a lawyer. You do have to be brief. A public hearing is where you testify. An executive session is where the committee votes, and you can watch."
       />
       <p className="mb-8 max-w-3xl text-sm text-muted">
         To register support or opposition, use the <Offsite href={HOUSE_SIGN_IN} className="font-medium text-accent">House sign-in form</Offsite> or the{" "}
         <Offsite href={SENATE_SIGN_IN} className="font-medium text-accent">Senate sign-in form</Offsite>. Neither one can open on a bill number. You pick the date, then the bill.{" "}
         <Offsite href={CITIZENS_TESTIFY} className="font-medium text-accent">Citizens Count explains how a hearing works</Offsite>.
       </p>
+      <OnThisPage
+        links={[
+          { href: "#hearings", label: "Hearings" },
+          { href: "#calendar", label: "Boards and commissions" },
+        ]}
+      />
 
       {hearingCount === 0 ? (
-        <p className="max-w-3xl text-muted">
+        <p id="hearings" className="max-w-3xl scroll-mt-6 text-muted">
           No bill hearing is on the calendar. Concord is quiet, which is not the same as finished.
           {data.newestHearing ? ` The newest one in this record is ${data.newestHearing}.` : ""}
         </p>
       ) : (
-        <div className="space-y-8">
-          {data.days.map((day) => (
-            <section key={day.day}>
-              <h3 className="font-medium">{day.label}</h3>
-              <ul className="mt-3 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
-                {day.items.map((item) => (
-                  <li key={`${item.billId}-${item.time}-${item.note}`}>
-                    <SessionRow
-                      item={{
-                        billId: item.billId,
-                        kind: item.note,
-                        when: item.time,
-                        place: item.place,
-                        number: item.number,
-                        side: item.side,
-                        title: item.title,
-                        plain: item.plain,
-                        topics: item.topics,
-                      }}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+        <section id="hearings" className="scroll-mt-6">
+          <div className="space-y-8">
+            {data.days.map((day) => (
+              <section key={day.day}>
+                <h3 className="font-medium">{day.label}</h3>
+                <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
+                  {day.items.map((item) => (
+                    <li key={`${item.billId}-${item.time}-${item.note}`}>
+                      <SessionRow
+                        item={{
+                          billId: item.billId,
+                          kind: item.note,
+                          when: item.time,
+                          place: item.place,
+                          number: item.number,
+                          side: item.side,
+                          title: item.title,
+                          plain: item.plain,
+                          topics: item.topics,
+                        }}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </section>
       )}
 
-      <section className="mt-10">
+      <section id="calendar" className="mt-10 scroll-mt-6">
         <h2 className={sectionClass}>Still on the official calendar</h2>
         <p className="mt-2 max-w-3xl text-sm text-muted">
           These are boards and commissions, not hearings on a bill. You can attend, but this is not the meeting where the public testifies on legislation.
@@ -73,7 +80,7 @@ function UpcomingPage() {
             {data.calendar.map((day) => (
               <section key={day.day}>
                 <h3 className="font-medium">{day.label}</h3>
-                <ul className="mt-3 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
+                <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
                   {day.items.map((meeting) => (
                     <li key={meeting.id} className="px-4 py-4 sm:px-5">
                       <p className="text-sm text-muted">{meeting.time}</p>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { BillNumber, ChamberWord, CopyLink, MailLink, Offsite, SideMark, chipClass, lifeClass, sectionClass } from "@/components/shell";
+import { BillNumber, ChamberWord, CopyLink, MailLink, Offsite, OnThisPage, SideMark, chipClass, lifeClass, sectionClass } from "@/components/shell";
 import { NamedVotes } from "@/components/votes";
 import { loadBill } from "@/lib/legislature/api";
 import { CHAPTERED, CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN, SUBSCRIBE, VOTING_RECORDS } from "@/lib/legislature/civic";
@@ -28,88 +28,88 @@ export const Route = createFileRoute("/bill/$billId")({
 
 function BillPage() {
   const bill = Route.useLoaderData();
-  const year = bill.year === 2025 ? "2025" : "2026";
 
   return (
     <article>
-      <p className="text-sm font-medium text-muted">
-        <Link to="/bills" search={{ q: "", topic: "", chamber: "", status: "", year, committee: "", moving: "moving", sort: "recent", page: 1 }} className="text-accent">
-          Bills
-        </Link>
-        {" · "}
-        {bill.year} session · LSR {bill.lsrNo || bill.lsr}
-      </p>
-      <div className="mt-3 flex items-start justify-between gap-4">
-        <h1 className="flex flex-wrap items-baseline gap-x-3 gap-y-2 font-serif text-4xl font-medium tracking-tight">
-          <BillNumber number={bill.number} label={false} />
-          <SideMark side={bill.side} large />
-        </h1>
-        <div className="shrink-0 text-right">
-          <ChamberWord number={bill.number} className="text-2xl text-muted" />
-          <div className="mt-1">
-            <CopyLink />
-          </div>
+      <header className="lead rounded-md border-2 border-ink px-4 py-5 sm:px-6">
+        <div className="flex items-start justify-between gap-4">
+          <p className="text-sm text-muted">
+            {bill.year} session · LSR {bill.lsrNo || bill.lsr}
+          </p>
+          <CopyLink />
         </div>
-      </div>
-      <p className="mt-3 max-w-3xl text-xl leading-snug text-ink">{bill.title}</p>
-      <p className="mt-4 max-w-3xl text-lg font-medium leading-snug">{bill.plain}</p>
-      <p className="mt-1 text-sm font-medium text-muted">
-        <span className={lifeClass(bill.life)}>{bill.life}</span>
-        {" · "}
-        {bill.status}
-      </p>
-
-      {bill.topics.length ? (
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {bill.topics.map((topic) => (
-            <li key={topic}>
-              <Link
-                to="/bills"
-                search={{ q: "", topic, chamber: "", status: "", year: "2026", committee: "", moving: "moving", sort: "recent", page: 1 }}
-                className={`inline-flex hover:bg-accent hover:text-accent-fg ${chipClass}`}
-              >
-                {topic}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-
-      <dl className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Fact label="Chamber of origin" value={bill.chamber} />
-        <Fact label="House committee" value={bill.houseCommittee || "None listed"} />
-        <Fact label="Senate committee" value={bill.senateCommittee || "None listed"} />
-        {bill.chapter ? <Fact label="Chapter" value={bill.chapter} /> : null}
-        {bill.nextHearing ? (
-          <Fact label={bill.hearingLabel} value={`${bill.nextHearing}${bill.nextPlace ? ` · ${bill.nextPlace}` : ""}`} />
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <h1 className="flex flex-wrap items-center gap-x-3 gap-y-2 font-serif text-4xl font-medium tracking-tight">
+            <BillNumber number={bill.number} label={false} />
+            <SideMark side={bill.side} large />
+          </h1>
+          <ChamberWord number={bill.number} className="text-2xl text-muted" />
+        </div>
+        <p className="mt-3 max-w-3xl text-xl leading-snug text-ink">{bill.title}</p>
+        <p className="mt-3 max-w-3xl text-lg font-medium leading-snug">{bill.plain}</p>
+        <p className="mt-3 text-sm font-medium">
+          <span className={lifeClass(bill.life)}>{bill.life}</span>
+          <span className="text-muted"> · {bill.status}</span>
+        </p>
+        {bill.topics.length ? (
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {bill.topics.map((topic) => (
+              <li key={topic}>
+                <Link
+                  to="/bills"
+                  search={{ q: "", topic, chamber: "", status: "", year: "2026", committee: "", moving: "moving", sort: "recent", page: 1 }}
+                  className={`inline-flex hover:bg-accent hover:text-accent-fg ${chipClass}`}
+                >
+                  {topic}
+                </Link>
+              </li>
+            ))}
+          </ul>
         ) : null}
-      </dl>
-
-      <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
-        <Offsite href={bill.officialUrl} className="text-accent">
-          Open the official bill status page
-        </Offsite>
-        {bill.life === "Became law" || bill.life === "Ended" ? (
-          <Offsite href={bill.citizensUrl} className="text-accent">
-            Citizens Count
+        {bill.houseCommittee || bill.senateCommittee || bill.chapter || bill.nextHearing ? (
+          <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 border-t border-line pt-4 sm:grid-cols-2">
+            {bill.houseCommittee ? <Fact label="House committee" value={bill.houseCommittee} /> : null}
+            {bill.senateCommittee ? <Fact label="Senate committee" value={bill.senateCommittee} /> : null}
+            {bill.chapter ? <Fact label="Chapter" value={bill.chapter} /> : null}
+            {bill.nextHearing ? (
+              <Fact label={bill.hearingLabel} value={`${bill.nextHearing}${bill.nextPlace ? ` · ${bill.nextPlace}` : ""}`} />
+            ) : null}
+          </dl>
+        ) : null}
+        <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-4 text-sm font-medium">
+          <Offsite href={bill.officialUrl} className="text-accent">
+            Official bill status
           </Offsite>
-        ) : null}
-      </p>
-      <p className="mt-2 max-w-3xl text-sm text-muted">
-        <Offsite href={SUBSCRIBE} className="font-medium text-accent">Subscribe</Offsite>
-        {" "}on the official site if you want an email when this bill moves. How they voted, below, names each member when the roll-call file has the vote.{" "}
-        <Offsite href={VOTING_RECORDS} className="font-medium text-accent">Voting records</Offsite>
-        {" "}are the state's own search, and that search opens on a session year, not on this bill.
-        {bill.life === "Became law" ? (
-          <>
-            {" "}The enacted text is in the{" "}
-            <Offsite href={CHAPTERED} className="font-medium text-accent">chaptered final versions</Offsite>.
-          </>
-        ) : null}
-      </p>
+          <Offsite href={SUBSCRIBE} className="text-accent">
+            Subscribe
+          </Offsite>
+          <Offsite href={VOTING_RECORDS} className="text-accent">
+            Voting records
+          </Offsite>
+          {bill.life === "Became law" || bill.life === "Ended" ? (
+            <Offsite href={bill.citizensUrl} className="text-accent">
+              Citizens Count
+            </Offsite>
+          ) : null}
+          {bill.life === "Became law" ? (
+            <Offsite href={CHAPTERED} className="text-accent">
+              Chaptered text
+            </Offsite>
+          ) : null}
+        </p>
+      </header>
+      <OnThisPage
+        links={[
+          ...(bill.life === "Became law" || bill.life === "Ended" ? [] : [{ href: "#weigh-in", label: "Weigh in" }]),
+          { href: "#sponsors", label: "Sponsors" },
+          { href: "#hearings", label: "Hearings" },
+          ...(bill.namedVotes.length || bill.rollCalls.length ? [{ href: "#how-they-voted", label: "How they voted" }] : []),
+          ...(bill.docket.length ? [{ href: "#docket", label: "Docket" }] : []),
+        ]}
+      />
 
       {bill.life === "Became law" || bill.life === "Ended" ? null : (
-      <section className="mt-8 max-w-3xl">
+      <section id="weigh-in" className="mt-8 max-w-3xl scroll-mt-6">
         <h2 className={sectionClass}>Weigh in</h2>
         <p className="mt-2 text-sm text-muted">
           The forms cannot open on {bill.number}. Pick the hearing date, then the bill. The House form asks for an account first. Citizens Count writes the staff summary.
@@ -123,12 +123,12 @@ function BillPage() {
       </section>
       )}
 
-      <section className="mt-10">
+      <section id="sponsors" className="mt-10 scroll-mt-6">
         <h2 className={sectionClass}>Sponsors</h2>
         {bill.sponsors.length === 0 ? (
           <p className="mt-3 text-muted">No sponsors in the current roster file.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
+          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
             {bill.sponsors.map((sponsor) => (
               <li key={`${sponsor.id}-${sponsor.name}`} className="px-4 py-3">
                 <div className="flex items-center justify-between gap-3">
@@ -151,12 +151,12 @@ function BillPage() {
         )}
       </section>
 
-      <section className="mt-10">
+      <section id="hearings" className="mt-10 scroll-mt-6">
         <h2 className={sectionClass}>Hearings</h2>
         {bill.hearings.length === 0 ? (
           <p className="mt-3 text-muted">No hearing, executive session, or work session line was found.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
+          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
             {bill.hearings.map((hearing, index) => (
               <li key={`${hearing.when}-${index}`} className="px-4 py-3">
                 <p className="text-sm text-muted">
@@ -169,40 +169,14 @@ function BillPage() {
         )}
       </section>
 
-      {bill.rollCalls.length ? (
-        <section className="mt-10">
-          <h2 className={sectionClass}>Recorded votes</h2>
-          <p className="mt-2 max-w-3xl text-sm text-muted">The docket records the count. The journal is the official narrative of that day. The names, when the roll-call file has them, are in How they voted.</p>
-          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
-            {bill.rollCalls.map((call) => (
-              <li key={`${call.url}-${call.motion}`} className="px-4 py-4 sm:px-5">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <p className="text-sm text-muted">
-                    {call.chamber} · {call.when}
-                    {call.result ? ` · ${call.result}` : ""}
-                  </p>
-                  <p className="font-medium tabular-nums">
-                    {call.yeas}–{call.nays}
-                  </p>
-                </div>
-                <p className="mt-1">{call.motion}</p>
-                <Offsite href={call.url} className="mt-2 text-sm font-medium text-accent">
-                  {call.journal}
-                </Offsite>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+      <NamedVotes votes={bill.namedVotes} journals={bill.rollCalls} />
 
-      <NamedVotes votes={bill.namedVotes} />
-
-      <section className="mt-10">
+      <section id="docket" className="mt-10 scroll-mt-6">
         {bill.docket.length === 0 ? (
-          <p className="text-muted">No official lines for this bill.</p>
+          <p className="text-muted">No docket lines for this bill.</p>
         ) : (
           <details>
-            <summary className={`cursor-pointer ${sectionClass}`}>Official record</summary>
+            <summary className={`cursor-pointer ${sectionClass}`}>Docket</summary>
             <p className="mt-3 max-w-3xl text-sm text-muted">
               Newest action first. The sentence is a reading of that line. The gray text is the wording Concord used. Dotted words are codes. Hover one on a computer, or tap it.
             </p>
@@ -271,7 +245,7 @@ function Shorthand({ texts }: { texts: string[] }) {
   const key = keyFor(texts);
   if (key.phrases.length === 0 && key.codes.length === 0) return null;
   return (
-    <section className="mt-8 rounded-3xl border border-line bg-raised px-4 py-4 sm:px-5">
+    <section className="mt-8 rounded-md border border-line px-4 py-4 sm:px-5">
       <h3 className="font-serif text-xl font-medium">Shorthand on this bill</h3>
       <p className="mt-1 text-sm text-muted">The codes and phrases that appear in the official lines above.</p>
       {key.phrases.length ? (
@@ -303,9 +277,9 @@ function Shorthand({ texts }: { texts: string[] }) {
 
 function Fact({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-3xl border border-line bg-raised px-4 py-3">
+    <div>
       <dt className="text-sm text-muted">{label}</dt>
-      <dd className="mt-1 font-medium">{value}</dd>
+      <dd className="font-medium">{value}</dd>
     </div>
   );
 }

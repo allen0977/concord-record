@@ -4,6 +4,87 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-05 — A committee tally is not a link
+
+`(Vote 11-0; )` is the committee's count on that report. The blank after the semicolon is where `RC` would sit. Even a committee line marked `RC` is skipped, because those names are not in the floor roll-call file. There is no 11–0, and nothing dated that day, in the file. Linking it to How they voted would open a different vote, or nothing. The plain sentence says the outcome. The count stays in the gray official wording.
+
+## 2026-12-05 — What still holds
+
+Newest first. These older lines are no longer how the page works.
+
+- The menu says Legislators, not Who's mine. The three marks sit on the home doors, not in the menu.
+- Only Speak gets the screen and the accent edge. This week and Who represents you do not.
+- The contents line is a labeled rule. It is not a row of dotted accent links.
+- A legislator's phone and staff sit inside the same frame as the name, not in a second card. The towns that page was read from are not listed.
+- Copy link is the top line of a bill. House is centered with the number, not set on the baseline under it.
+- The home page does not repeat the Subscribe sentence. The bill frame keeps the link.
+- Speak, Past hearings, and the board calendar do not point at each other in the introduction. The menu does that.
+- Floor votes name each member on the bill. The journal link stays. The older line that left the names only in the journal is out of date.
+- A phone can come from the town page. The older line that the dump has no phones, so none are shown, is out of date.
+- Search, an outside link, and email were the only icons. The doors, the phone, and the staff mark are the later exceptions.
+
+What did not move: the header says unofficial. The type is a record, and the job is a tool. Party is a border and a wash, and the row stays paper. A bill is one row everywhere. The history of a bill is the docket. Each fact has one source, and the files are JSON. The page does not narrate the import. Yea and nay stay words. A finished bill does not ask you to weigh in. Search pages stay one list.
+
+## 2026-12-05 — Speak is the only loud door
+
+The home page has one call to action. Where you can still speak keeps the screen and the accent edge. This week and Who represents you are a quiet rule and quieter type. A thick rule on all three made them the same weight.
+
+## 2026-12-05 — Weight, not a second color
+
+A flat sheet made the lead and the lists the same. A newspaper separates them by weight. The story you opened, and the three doors on the home page, get an ink rule and a short screen that is darker at the top and fades into the paper. Section names get a thick rule above them. The hairlines between rows are darker, so a list can be read without a white card. The white fill is still only a text field and a tooltip.
+
+## 2026-12-05 — One sheet of paper
+
+A newspaper is one color. The rule is the box, not a second sheet. The near-white fill stays on a text field, and on a tooltip, because those have to sit on top of the type. Lists, the bill frame, and the home cards are the paper with a line around them.
+
+## 2026-12-05 — The bill is one framed block
+
+The number, the plain sentence, the status, the topics, and the committees share one ink border. Empty committee boxes are not shown. Chamber of origin is not repeated, because House or Senate is already in the corner. The links at the bottom of the frame are the actions. The explanation of those links is gone.
+
+## 2026-12-05 — Topics sit with the bill, not under the contents line
+
+Energy and Environment say what the bill is. They belong with the title and the status. The "On this page" line is the start of the rest of the page, so the chips come before it.
+
+## 2026-12-05 — A bill still means Bills
+
+The menu matches the section, not only the list. Opening one bill underlines Bills. Opening one legislator underlines Legislators.
+
+## 2026-12-05 — The menu is the section name
+
+The underline on the menu already says This week, Speak, Bills, Past hearings, or Legislators. Printing that word again above the title was a second label. Those lines are gone. Boards and the official-record page stay labeled, because they are not in the menu.
+
+## 2026-12-05 — A record, not an app and not a broadsheet
+
+The name is a newspaper. The job is a tool: search, filters, a phone number. A broadsheet layout loses on a phone. The app look, the filled menu pills and the very round cards, fought the name. The choice is the record. Serif for the name and the titles. Sans for anything you operate. A double rule under the name. Section links are words with an underline, not buttons. Panels have a small corner, not a bubble. Search stays a filled button, because that is an action.
+
+## 2026-12-05 — The bill history is the docket
+
+On a bill, that list of actions is labeled Docket. That is the word on the General Court button. The footer page called The official record is a different thing: the statute, the calendars, and the forms that stayed on the state's site.
+
+## 2026-12-05 — Icons on the doors, not the menu
+
+The menu icons competed with the words. The three home cards carry them instead: a speech mark, a calendar, and a person. The section is Legislators again. Who's mine did not say what the page was.
+
+## 2026-12-05 — One name, one vote, a contents line
+
+Who represents you is the same place in the menu, on the home page, and on the page itself. The menu calls it Who's mine. Latest action means the bills with the newest action, not a hearing. The contents line says "On this page" and sits under the doors, so it is not a second menu. A bill has one vote section: the tally, the names, and the journal. Menu icons are the same stroke as search and mail. Speak keeps the only accent edge.
+
+## 2026-12-04 — A line of jumps, not a table of contents
+
+Pages with more than one section get a single line under the introduction: the section names, separated by dots, linking to those headings. It is hidden when a page has only one place to go. Search pages stay as they are. They already have a pager, and they are one list.
+
+## 2026-12-04 — A member page matches a bill page
+
+The name and the party chip are the title. The chamber sits at the right, the way House sits on a bill, so it is not also written in the line under the name. District and county stay. Phone, email, and staff share one card. Votes come before the sponsored bills, because the bill list is long. A vote row does not repeat the chamber.
+
+## 2026-12-04 — Do not narrate the import on a member
+
+The phone and the staff name belong on the member page. A sentence about which town pages were read does not. Atkinson was the only town fetched for that senator, and saying so looked like the district. The page shows the number. It does not explain the file.
+
+## 2026-12-04 — The phone is on the member, not only the town
+
+The town page is still the source. A confirmed phone and staff name are shown on that member's page. A representative whose town page publishes no phone stays without one. The towns listed are only the pages this import actually read.
+
 ## 2026-12-04 — One source for each fact
 
 The General Court does not publish one file. This record trusts the office that owns the fact, and it says so when two of them disagree.
