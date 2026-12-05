@@ -107,6 +107,9 @@ export function Shell({
               <Offsite href="https://gc.nh.gov" className="font-medium text-accent">
                 General Court
               </Offsite>
+              <Link to="/official" className="font-medium text-accent">
+                The official record
+              </Link>
               <Link to="/schedule" className="font-medium text-accent">
                 Boards and commissions
               </Link>

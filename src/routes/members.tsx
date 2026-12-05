@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Offsite, Field, PageIntro, PageWord, Pager, SearchMark, SideMark, buttonClass, controlClass, pageLinkClass, pageNextClass } from "@/components/shell";
 import { loadMembers } from "@/lib/legislature/api";
-import { CITIZENS_TOWN } from "@/lib/legislature/civic";
+import { CITIZENS_TOWN, WHO_IS_MY_SENATOR } from "@/lib/legislature/civic";
 import { asQuery, searchAction } from "@/lib/legislature/query";
 
 const pageLink = pageLinkClass;
@@ -36,7 +36,11 @@ function MembersPage() {
         <Offsite href={CITIZENS_TOWN} className="font-medium text-accent">
           Citizens Count lists who represents a town
         </Offsite>
-        , including the cities that are split into wards. House district numbers start over in each county, so district 6 is a different seat in Belknap than in Cheshire. Choose the county, then search the number.
+        , including the cities that are split into wards. The Senate seat alone is on{" "}
+        <Offsite href={WHO_IS_MY_SENATOR} className="font-medium text-accent">
+          Who's my senator
+        </Offsite>
+        . House district numbers start over in each county, so district 6 is a different seat in Belknap than in Cheshire. Choose the county, then search the number.
       </p>
       <form
         key={`${search.q}|${search.chamber}|${search.county}`}

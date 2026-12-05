@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-04 — Yea or nay stays on the official roll call
+
+The docket has the count. The name beside yea or nay is in the General Court's voting-record search, which opens on a session year and will not take a bill number in the address. Who's my senator is a town list, not a street address, and it does not name the House seats. Both are linked from the footer page, the bill, and the roster. The statutes, the floor calendar, the video, and the chaptered text stay links too. They are not copied here.
+
 ## 2026-12-04 — The record is drawn heavier
 
 The first disc sat in the same slate as the tile, and the grooves disappeared at tab size. The mark is now a gold ring, a black disc, and a larger paper label.

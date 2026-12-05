@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { BillNumber, ChamberWord, CopyLink, MailLink, Offsite, SideMark, chipClass, lifeClass, sectionClass } from "@/components/shell";
 import { loadBill } from "@/lib/legislature/api";
-import { CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN } from "@/lib/legislature/civic";
+import { CHAPTERED, CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN, SUBSCRIBE, VOTING_RECORDS } from "@/lib/legislature/civic";
 import { keyFor, splitOfficial, type Code } from "@/lib/legislature/shorthand";
 
 export const Route = createFileRoute("/bill/$billId")({
@@ -94,7 +94,18 @@ function BillPage() {
           </Offsite>
         ) : null}
       </p>
-      <p className="mt-2 max-w-3xl text-sm text-muted">Subscribe on that page if you want an email when this bill moves.</p>
+      <p className="mt-2 max-w-3xl text-sm text-muted">
+        <Offsite href={SUBSCRIBE} className="font-medium text-accent">Subscribe</Offsite>
+        {" "}on the official site if you want an email when this bill moves. The tally is below.{" "}
+        <Offsite href={VOTING_RECORDS} className="font-medium text-accent">Voting records</Offsite>
+        {" "}list each member's yea or nay. That search opens on a session year, not on this bill.
+        {bill.life === "Became law" ? (
+          <>
+            {" "}The enacted text is in the{" "}
+            <Offsite href={CHAPTERED} className="font-medium text-accent">chaptered final versions</Offsite>.
+          </>
+        ) : null}
+      </p>
 
       {bill.life === "Became law" || bill.life === "Ended" ? null : (
       <section className="mt-8 max-w-3xl">

@@ -1,0 +1,99 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { Offsite, PageIntro, sectionClass } from "@/components/shell";
+import {
+  ADMIN_RULES,
+  AMENDED_BY_HOUSE,
+  AMENDED_BY_SENATE,
+  CALENDAR_SUBSCRIBE,
+  CHAPTERED,
+  CONFERENCE,
+  CONSTITUTION,
+  HOUSE_CALENDAR,
+  HOUSE_TESTIMONY,
+  HOUSE_VIDEO,
+  HOW_TO_READ,
+  LSR_2027,
+  RSA_HOME,
+  SENATE_CALENDAR,
+  SENATE_VIDEO,
+  VOTING_RECORDS,
+  WHO_IS_MY_SENATOR,
+} from "@/lib/legislature/civic";
+
+export const Route = createFileRoute("/official")({
+  head: () => ({ meta: [{ title: "The official record · Concord Record" }] }),
+  component: OfficialPage,
+});
+
+const GROUPS: { title: string; note: string; links: { href: string; label: string }[] }[] = [
+  {
+    title: "Your senator, and the vote",
+    note: "A town picks the senator. A roll call there lists yea and nay by name. This record has the count, not the names, and the official search will not open on a bill number from here.",
+    links: [
+      { href: WHO_IS_MY_SENATOR, label: "Who's my senator" },
+      { href: VOTING_RECORDS, label: "Voting records" },
+    ],
+  },
+  {
+    title: "The law",
+    note: "A bill is a proposal. These are the texts it would change.",
+    links: [
+      { href: RSA_HOME, label: "Revised statutes" },
+      { href: CONSTITUTION, label: "Constitution" },
+      { href: ADMIN_RULES, label: "Administrative rules" },
+      { href: CHAPTERED, label: "Chaptered final versions" },
+    ],
+  },
+  {
+    title: "The session day",
+    note: "The floor calendar is a PDF. The video is the session itself.",
+    links: [
+      { href: HOUSE_CALENDAR, label: "House calendar" },
+      { href: SENATE_CALENDAR, label: "Senate calendar" },
+      { href: HOUSE_VIDEO, label: "House video" },
+      { href: SENATE_VIDEO, label: "Senate video" },
+    ],
+  },
+  {
+    title: "What happens around a bill",
+    note: "Testimony already filed, the other chamber's amendments, and a disagreement sent to conference.",
+    links: [
+      { href: HOUSE_TESTIMONY, label: "House testimony on file" },
+      { href: AMENDED_BY_SENATE, label: "House bills the Senate amended" },
+      { href: AMENDED_BY_HOUSE, label: "Senate bills the House amended" },
+      { href: CONFERENCE, label: "Committees of conference" },
+      { href: CALENDAR_SUBSCRIBE, label: "Subscribe to calendars and journals" },
+      { href: HOW_TO_READ, label: "How to read a bill draft" },
+      { href: LSR_2027, label: "Requests for the 2027 session" },
+    ],
+  },
+];
+
+function OfficialPage() {
+  return (
+    <div>
+      <PageIntro
+        kicker="The official site"
+        title="What stayed over there."
+        lede="The count is here. The name beside yea or nay is not. Neither is the statute, the floor calendar, or the senator for a town."
+      />
+      <div className="space-y-10">
+        {GROUPS.map((group) => (
+          <section key={group.title}>
+            <h2 className={sectionClass}>{group.title}</h2>
+            <p className="mt-2 max-w-3xl text-sm text-muted">{group.note}</p>
+            <ul className="mt-3 flex flex-col gap-2">
+              {group.links.map((link) => (
+                <li key={link.href}>
+                  <Offsite href={link.href} className="font-medium text-accent">
+                    {link.label}
+                  </Offsite>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}
