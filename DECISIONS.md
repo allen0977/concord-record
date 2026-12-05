@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-04 — The favicon is a record
+
+The dome was a capitol, and it did not say Concord Record. The icon is now a disc: slate, a gold groove, and a paper label. A bound book was the other candidate, and it looked like any document.
+
 ## 2026-12-04 — The favicon is the gold dome
 
 The old mark was three bars, which read as a menu. The icon is now the State House dome: slate, paper, and a gold roof. It is a symbol, not an illustration on the page.

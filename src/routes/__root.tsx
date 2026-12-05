@@ -18,7 +18,7 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#f3f0e8" },
     ],
     links: [
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg?v=2" },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg?v=3" },
       { rel: "stylesheet", href: appCss },
       {
         rel: "stylesheet",
