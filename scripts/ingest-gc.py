@@ -2,16 +2,21 @@
 """Download General Court public dumps and write the Concord Record corpus.
 
 Sources (all published by gc.nh.gov, no login):
-  https://gc.nh.gov/dynamicdatadump/
+  https://gc.nh.gov/dynamicdatadump/   bills, roster, and roll calls
+  https://gc.nh.gov/senate/members/wml/wmlResults.aspx?town=   who represents a town
   SOAP GetEvents on the House and Senate CalendarWS.asmx services
   eventDetails.aspx for room, building, and the bill agenda
+
+HouseDistricts.txt is not used. It has disagreed with the town page and the roster.
 """
 
 from __future__ import annotations
 
 import json
 import re
+import sys
 import time
+import urllib.parse
 import urllib.request
 from html import unescape
 from collections import Counter, defaultdict
@@ -154,19 +159,19 @@ TOPICS: list[tuple[str, dict]] = [
 ]
 
 
-def fetch(url: str, data: bytes | None = None, headers: dict | None = None) -> bytes:
+def fetch(url: str, data: bytes | None = None, headers: dict | None = None, attempts: int = 3) -> bytes:
     h = {"User-Agent": UA, "Accept": "*/*"}
     if headers:
         h.update(headers)
     last: Exception | None = None
-    for attempt in range(3):
+    for attempt in range(attempts):
         try:
             req = urllib.request.Request(url, data=data, headers=h)
             with urllib.request.urlopen(req, timeout=90) as res:
                 return res.read()
         except Exception as exc:
             last = exc
-            if attempt == 2:
+            if attempt == attempts - 1:
                 raise
             time.sleep(2 * (attempt + 1))
     raise last if last else RuntimeError(url)
@@ -363,6 +368,239 @@ def topics_for(title: str, subject: str, committee_names: list[str]) -> list[str
         if any(re.search(rf"\b{re.escape(word)}\b", hay) for word in rule["words"]):
             found.append(name)
     return found
+
+
+VOTES = ("Yea", "Nay", "Not Voting/Excused", "Not Voting/Not Excused", "Presiding")
+
+
+def person_key(name: str) -> str:
+    name = unescape(name).replace("\xa0", " ")
+    name = re.sub(r"[^A-Za-z' -]", " ", name)
+    return re.sub(r"\s+", " ", name).strip().lower()
+
+
+def roster_index(members_by_id: dict[str, dict]) -> dict[tuple[str, str], list[str]]:
+    index: dict[tuple[str, str], list[str]] = defaultdict(list)
+    for member in members_by_id.values():
+        index[(member["chamber"], person_key(member["name"]))].append(member["id"])
+    return index
+
+
+def match_member(index: dict[tuple[str, str], list[str]], chamber: str, name: str) -> tuple[str, str]:
+    """Return (member id or '', note). note is matched, missing, or ambiguous."""
+    ids = index.get((chamber, person_key(name)), [])
+    if len(ids) == 1:
+        return ids[0], "matched"
+    if len(ids) > 1:
+        return "", "ambiguous"
+    return "", "missing"
+
+
+def parse_town_page(html: str, town: str) -> dict:
+    text = unescape(html).replace("\xa0", " ").replace("&nbsp;", " ")
+    senator = None
+    title = re.search(r"District\s+(\d+)\s*-\s*Senator\s+([^<]+)", text, re.I)
+    if title:
+        phone = re.search(r"Phone:\s*</i>\s*([0-9][0-9.\- ]{6,})", text, re.I)
+        if not phone:
+            phone = re.search(r"Phone:\s*([0-9][0-9.\- ]{6,})", text, re.I)
+        emails = re.findall(r"mailto:([^'\"\s>]+)", text, re.I)
+        staff = re.search(r"Staff:\s*</i>\s*<a[^>]*>([^<]+)</a>", text, re.I)
+        senator = {
+            "name": re.sub(r"\s+", " ", title.group(2)).strip(),
+            "district": title.group(1),
+            "phone": re.sub(r"\s+", "", phone.group(1)) if phone else "",
+            "email": emails[0] if emails else "",
+            "staff": re.sub(r"\s+", " ", staff.group(1)).strip() if staff else "",
+            "staffEmail": emails[1] if len(emails) > 1 else "",
+        }
+    reps: list[dict] = []
+    section = text.split("Your Representatives", 1)[1] if "Your Representatives" in text else ""
+    district = ""
+    for kind, chunk in re.findall(r"(<h5[^>]*>.*?</h5>)|(<a\s+href=\"[^\"]*member\.aspx\?member=\d+\"[^>]*>.*?</a>)", section, re.I | re.S):
+        if kind:
+            found = re.search(r"District\s+(\d+)", kind, re.I)
+            if found:
+                district = found.group(1)
+            continue
+        name = re.sub(r"<[^>]+>", "", chunk)
+        name = re.sub(r"\s+", " ", name).strip(" :")
+        after = section.split(chunk, 1)[1]
+        after = re.split(r"<a\s+href=\"|<h5", after, maxsplit=1, flags=re.I)[0]
+        place = ""
+        city = re.search(r"([A-Za-z][A-Za-z .'-]{1,40}),\s*(?:NH|N\.H\.)", after)
+        if city:
+            place = re.sub(r"\s+", " ", city.group(1)).strip(" ,")
+        if name:
+            reps.append({"name": name, "district": district, "place": place})
+    return {"town": town, "senator": senator, "representatives": reps}
+
+
+def town_names() -> list[str]:
+    html = fetch(f"{BASE}/senate/members/wml.aspx").decode("utf-8", "replace")
+    names = []
+    for value, label in re.findall(r"<option[^>]*value=['\"]([^'\"]+)['\"][^>]*>([^<]*)</option>", html, re.I):
+        town = unescape(value).strip()
+        if town and "select" not in town.lower():
+            names.append(town)
+    if not names:
+        raise RuntimeError("the town list was empty")
+    return names
+
+
+def fetch_town(town: str, attempts: int = 3) -> dict:
+    url = f"{BASE}/senate/members/wml/wmlResults.aspx?town={urllib.parse.quote(town)}"
+    try:
+        html = fetch(url, attempts=attempts).decode("utf-8", "replace")
+    except Exception as exc:
+        return {"town": town, "url": url, "error": str(exc), "senator": None, "representatives": []}
+    parsed = parse_town_page(html, town)
+    parsed["url"] = url
+    parsed["error"] = "" if parsed["senator"] else "The town page did not name a senator."
+    return parsed
+
+
+def write_towns(members_by_id: dict[str, dict]) -> None:
+    index = roster_index(members_by_id)
+    names = town_names()
+    print(f"fetching {len(names)} town pages")
+    found: dict[str, dict] = {}
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        futures = {pool.submit(fetch_town, town): town for town in names}
+        done = 0
+        for future in as_completed(futures):
+            row = future.result()
+            found[row["town"]] = row
+            done += 1
+            if done % 40 == 0:
+                print(f"  towns {done}/{len(names)}")
+    again = [town for town, row in found.items() if row.get("error") and "did not name" not in row["error"]]
+    if again:
+        print(f"retrying {len(again)} towns the server dropped")
+        for town in again:
+            time.sleep(1)
+            found[town] = fetch_town(town, attempts=1)
+    rows = []
+    missing = 0
+    for town in names:
+        row = found[town]
+        senator = row.get("senator")
+        if senator:
+            member_id, note = match_member(index, "S", senator["name"])
+            senator = {**senator, "memberId": member_id, "roster": note}
+            if note != "matched":
+                missing += 1
+        reps = []
+        for rep in row.get("representatives") or []:
+            member_id, note = match_member(index, "H", rep["name"])
+            reps.append({**rep, "memberId": member_id, "roster": note})
+            if note != "matched":
+                missing += 1
+        rows.append(
+            {
+                "town": town,
+                "url": row.get("url") or "",
+                "error": row.get("error") or "",
+                "senator": senator,
+                "representatives": reps,
+            }
+        )
+    payload = {
+        "fetchedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": f"{BASE}/senate/members/wml/wmlResults.aspx",
+        "towns": rows,
+    }
+    path = OUT / "towns.json"
+    path.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+    print(f"wrote {path.relative_to(ROOT)} {path.stat().st_size // 1024} KB, {len(rows)} towns, {missing} names the roster did not confirm")
+
+
+def write_rollcalls() -> None:
+    summary = dump("RollCallSummary.txt")
+    history = dump("RollCallHistory.txt")
+    calls = []
+    by_id: dict[str, dict] = {}
+    for row in summary:
+        parts = row.split("|")
+        if len(parts) < 12:
+            continue
+        year, chamber, number = parts[0].strip(), parts[1].strip(), parts[2].strip()
+        if chamber not in ("H", "S") or not number.isdigit():
+            continue
+        call_id = f"{year}-{chamber}-{int(number)}"
+        published = [int(part) if part.strip().isdigit() else 0 for part in parts[5:9]]
+        call = {
+            "id": call_id,
+            "at": iso(parse_dt(parts[3])),
+            "chamber": chamber,
+            "number": pretty_number(parts[4]) if parts[4].strip() else "",
+            "numberKey": norm_number(parts[4]),
+            "yea": published[0],
+            "nay": published[1],
+            "excused": published[2],
+            "other": published[3],
+            "motion": re.sub(r"\s+", " ", parts[11]).strip(),
+            "question": re.sub(r"\s+", " ", parts[12]).strip() if len(parts) > 12 else "",
+        }
+        calls.append(call)
+        by_id[call_id] = call
+    ballots = []
+    unknown = Counter()
+    for row in history:
+        parts = row.split("|")
+        if len(parts) < 7:
+            continue
+        year, chamber, number = parts[0].strip(), parts[1].strip(), parts[2].strip()
+        if not number.isdigit():
+            continue
+        call_id = f"{year}-{chamber}-{int(number)}"
+        member_id = parts[4].strip()
+        vote = parts[6].strip()
+        if vote not in VOTES:
+            unknown[vote or "(blank)"] += 1
+            continue
+        if call_id not in by_id or not member_id:
+            continue
+        ballots.append([call_id, member_id, vote])
+    counted: dict[str, Counter] = defaultdict(Counter)
+    for call_id, _member, vote in ballots:
+        if vote == "Yea":
+            counted[call_id]["yea"] += 1
+        elif vote == "Nay":
+            counted[call_id]["nay"] += 1
+    differ = 0
+    for call in calls:
+        got = counted[call["id"]]
+        call["namedYea"] = got["yea"]
+        call["namedNay"] = got["nay"]
+        if got["yea"] != call["yea"] or got["nay"] != call["nay"]:
+            differ += 1
+    payload = {
+        "fetchedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": f"{BASE}/dynamicdatadump/RollCallHistory.txt",
+        "calls": calls,
+        "ballots": ballots,
+    }
+    path = OUT / "rollcalls.json"
+    path.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+    print(
+        f"wrote {path.relative_to(ROOT)} {path.stat().st_size // 1024} KB, "
+        f"{len(calls)} roll calls, {len(ballots)} named votes, {differ} counts that disagree, unknown {dict(unknown)}"
+    )
+
+
+def load_roster() -> dict[str, dict]:
+    members_by_id: dict[str, dict] = {}
+    for row in dump("legislators.txt"):
+        parts = row.split("|")
+        if len(parts) < 15:
+            continue
+        members_by_id[parts[0].strip()] = {
+            "id": parts[0].strip(),
+            "name": " ".join(bit for bit in (parts[2].strip(), parts[3].strip(), parts[1].strip()) if bit),
+            "chamber": parts[4].strip(),
+        }
+    return members_by_id
 
 
 def main() -> None:
@@ -706,8 +944,14 @@ def main() -> None:
     lookups["subjects"] = subject_rows
     write("lookups.json", lookups)
     write("meta.json", meta)
+    write_rollcalls()
+    write_towns(members_by_id)
     print(json.dumps(meta, indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "people":
+        write_rollcalls()
+        write_towns(load_roster())
+    else:
+        main()

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Offsite, Field, PageIntro, PageWord, Pager, SearchMark, SideMark, buttonClass, controlClass, pageLinkClass, pageNextClass } from "@/components/shell";
+import { Offsite, Field, MailLink, PageIntro, PageWord, Pager, SearchMark, SideMark, buttonClass, controlClass, pageLinkClass, pageNextClass, sectionClass } from "@/components/shell";
 import { loadMembers } from "@/lib/legislature/api";
-import { CITIZENS_TOWN, WHO_IS_MY_SENATOR } from "@/lib/legislature/civic";
+import { CITIZENS_TOWN } from "@/lib/legislature/civic";
 import { asQuery, searchAction } from "@/lib/legislature/query";
 
 const pageLink = pageLinkClass;
@@ -29,18 +29,14 @@ function MembersPage() {
       <PageIntro
         kicker="Legislators"
         title="Who filed it."
-        lede="The current House and Senate. Search a name to see the bills they sponsored. A town often matches the State House, where their mail goes, not the town they represent."
+        lede="The current House and Senate. Search a name, a district, or a town. A town search asks who represents that place. A name search does not."
       />
       <p className="mb-6 max-w-3xl text-sm text-muted">
-        A town search here matches the mailing address, which is often the State House.{" "}
+        Search a town, such as Bow, for who represents it. A name search still matches the mailing address, which is often the State House. House district numbers start over in each county, so district 6 is a different seat in Belknap than in Cheshire. Choose the county, then search the number. Cities split into wards are still clearest on{" "}
         <Offsite href={CITIZENS_TOWN} className="font-medium text-accent">
-          Citizens Count lists who represents a town
+          Citizens Count
         </Offsite>
-        , including the cities that are split into wards. The Senate seat alone is on{" "}
-        <Offsite href={WHO_IS_MY_SENATOR} className="font-medium text-accent">
-          Who's my senator
-        </Offsite>
-        . House district numbers start over in each county, so district 6 is a different seat in Belknap than in Cheshire. Choose the county, then search the number.
+        .
       </p>
       <form
         key={`${search.q}|${search.chamber}|${search.county}`}
@@ -54,7 +50,7 @@ function MembersPage() {
       >
         <div className="sm:col-span-2 lg:col-span-3">
           <Field label="Search">
-            <input name="q" defaultValue={search.q} placeholder="A name or a district" className={controlClass} />
+            <input name="q" defaultValue={search.q} placeholder="A name, a district, or a town" className={controlClass} />
           </Field>
         </div>
         <Field label="Chamber">
@@ -82,12 +78,16 @@ function MembersPage() {
         </div>
       </form>
 
+      {data.town ? <TownCard town={data.town} /> : null}
+
       <div className="mt-6">
         <MembersPager search={search} page={data.page} pages={data.pages} total={data.total} />
       </div>
 
       {data.items.length === 0 ? (
-        <p className="mt-8 text-muted">No legislator matched. Try a last name, or set the chamber back to either.</p>
+        <p className="mt-8 text-muted">
+          {data.town ? "No one on the roster has this as a mailing address. The card above is who represents the town." : "No legislator matched. Try a last name, a town, or set the chamber back to either."}
+        </p>
       ) : (
         <ul className="mt-4 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
           {data.items.map((member) => {
@@ -158,5 +158,103 @@ function MembersPager({
         ) : undefined
       }
     />
+  );
+}
+
+type TownPerson = {
+  name: string;
+  district: string;
+  phone: string;
+  email: string;
+  staff: string;
+  staffEmail: string;
+  place: string;
+  party: string;
+  memberId: string;
+  roster: string;
+};
+
+function TownCard({
+  town,
+}: {
+  town: {
+    town: string;
+    url: string;
+    error: string;
+    read: string;
+    disagree: boolean;
+    unread: boolean;
+    senator: TownPerson | null;
+    representatives: TownPerson[];
+  };
+}) {
+  return (
+    <section className="mt-6 rounded-3xl border border-line bg-raised p-4 sm:p-5">
+      <h2 className={sectionClass}>Who represents {town.town}</h2>
+      <p className="mt-2 max-w-3xl text-sm text-muted">
+        From the General Court's town page, read {town.read}. The phone is published there. A street address is not copied here.{" "}
+        <Offsite href={town.url} className="font-medium text-accent">
+          Official town page
+        </Offsite>
+        .
+      </p>
+      {town.unread ? (
+        <p className="mt-3 max-w-3xl text-sm text-muted">This town was not read on the last import. Use the official page until the next one.</p>
+      ) : town.disagree ? (
+        <p className="mt-3 max-w-3xl text-sm text-muted">
+          {town.error
+            ? "The town page did not name a senator. Use the official page before you rely on this."
+            : "A name below is on the town page and not confirmed by the roster. The roster is who holds the seat. Use the official page before you rely on the unconfirmed name."}
+        </p>
+      ) : (
+        <p className="mt-3 max-w-3xl text-sm text-muted">The roster confirms these names.</p>
+      )}
+      {town.senator ? <TownPersonRow person={town.senator} role="Senator" /> : null}
+      {town.representatives.length ? (
+        <div className="mt-4">
+          <h3 className="text-sm font-medium text-muted">Representatives</h3>
+          <ul className="mt-2 divide-y divide-line">
+            {town.representatives.map((person) => (
+              <li key={`${person.name}-${person.district}`}>
+                <TownPersonRow person={person} role="Representative" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+function TownPersonRow({ person, role }: { person: TownPerson; role: string }) {
+  const name = person.memberId ? (
+    <Link to="/member/$personId" params={{ personId: person.memberId }} className="font-medium text-ink hover:text-accent">
+      {person.name}
+    </Link>
+  ) : (
+    <span className="font-medium">{person.name}</span>
+  );
+  return (
+    <div className="py-2">
+      <p className="flex flex-wrap items-center gap-2">
+        {name}
+        {person.party ? <SideMark side={person.party} /> : null}
+        <span className="text-sm text-muted">
+          {role}
+          {person.district ? ` · District ${person.district}` : ""}
+          {person.place ? ` · ${person.place}` : ""}
+          {person.roster !== "matched" ? " · Not confirmed by the roster" : ""}
+        </span>
+      </p>
+      {person.phone ? (
+        <p className="mt-1 text-sm">
+          <a href={`tel:${person.phone.replace(/[^\d+]/g, "")}`} className="font-medium text-accent">
+            {person.phone}
+          </a>
+        </p>
+      ) : null}
+      {person.email ? <MailLink email={person.email} className="mt-1 text-sm font-medium text-accent" /> : null}
+      {person.staff ? <p className="mt-1 text-sm text-muted">Staff: {person.staff}</p> : null}
+    </div>
   );
 }

@@ -1,4 +1,4 @@
-import type { Bill, DocketEntry, Hearing, Lookups, Meeting, Member, Meta } from "./types";
+import type { Bill, DocketEntry, Hearing, Lookups, Meeting, Member, Meta, RollCallFile, TownsFile } from "./types";
 
 export class CorpusError extends Error {
   constructor(message: string) {
@@ -124,3 +124,74 @@ export function readMeta(raw: string): Meta {
   textField(parsed, "generatedAt", "meta.json");
   return parsed as Meta;
 }
+
+const ROSTER_NOTES = new Set(["matched", "missing", "ambiguous"]);
+
+function readTownPerson(row: Record<string, unknown>, where: string, senator: boolean): void {
+  textField(row, "name", where);
+  stringField(row, "district", where);
+  stringField(row, "memberId", where);
+  if (!ROSTER_NOTES.has(String(row.roster))) throw new CorpusError(`${where} has a bad roster note.`);
+  if (senator) {
+    for (const key of ["phone", "email", "staff", "staffEmail"]) stringField(row, key, where);
+  } else {
+    stringField(row, "place", where);
+  }
+}
+
+export function readTowns(raw: string): TownsFile {
+  const parsed = parse(raw, "towns.json");
+  if (!isRecord(parsed) || !Array.isArray(parsed.towns)) throw new CorpusError("towns.json must list towns.");
+  textField(parsed, "fetchedAt", "towns.json");
+  const seen = new Set<string>();
+  parsed.towns.forEach((row, index) => {
+    if (!isRecord(row)) throw new CorpusError(`towns.json item ${index} is not an object.`);
+    textField(row, "town", `towns.json item ${index}`);
+    const town = row.town as string;
+    if (seen.has(town.toLowerCase())) throw new CorpusError(`towns.json repeats ${town}.`);
+    seen.add(town.toLowerCase());
+    stringField(row, "url", town);
+    stringField(row, "error", town);
+    if (row.senator !== null) {
+      if (!isRecord(row.senator)) throw new CorpusError(`${town} senator is not an object.`);
+      readTownPerson(row.senator, `${town} senator`, true);
+    }
+    if (!Array.isArray(row.representatives)) throw new CorpusError(`${town} is missing representatives.`);
+    row.representatives.forEach((rep, repIndex) => {
+      if (!isRecord(rep)) throw new CorpusError(`${town} representative ${repIndex} is not an object.`);
+      readTownPerson(rep, `${town} representative ${repIndex}`, false);
+    });
+  });
+  return parsed as TownsFile;
+}
+
+const VOTE_WORDS = new Set(["Yea", "Nay", "Not Voting/Excused", "Not Voting/Not Excused", "Presiding"]);
+
+export function readRollCalls(raw: string): RollCallFile {
+  const parsed = parse(raw, "rollcalls.json");
+  if (!isRecord(parsed) || !Array.isArray(parsed.calls) || !Array.isArray(parsed.ballots)) {
+    throw new CorpusError("rollcalls.json must have calls and ballots.");
+  }
+  textField(parsed, "fetchedAt", "rollcalls.json");
+  const ids = new Set<string>();
+  parsed.calls.forEach((row, index) => {
+    if (!isRecord(row)) throw new CorpusError(`rollcalls.json call ${index} is not an object.`);
+    textField(row, "id", `rollcalls.json call ${index}`);
+    const id = row.id as string;
+    if (ids.has(id)) throw new CorpusError(`rollcalls.json repeats ${id}.`);
+    ids.add(id);
+    for (const key of ["at", "chamber", "number", "numberKey", "motion", "question"]) stringField(row, key, id);
+    for (const key of ["yea", "nay", "excused", "other", "namedYea", "namedNay"]) {
+      if (typeof row[key] !== "number") throw new CorpusError(`${id} is missing ${key}.`);
+    }
+  });
+  parsed.ballots.forEach((row, index) => {
+    if (!Array.isArray(row) || row.length !== 3 || row.some((part) => typeof part !== "string")) {
+      throw new CorpusError(`rollcalls.json ballot ${index} is not a triple.`);
+    }
+    if (!ids.has(row[0])) throw new CorpusError(`rollcalls.json ballot ${index} names an unknown roll call.`);
+    if (!VOTE_WORDS.has(row[2])) throw new CorpusError(`rollcalls.json ballot ${index} has a bad vote.`);
+  });
+  return parsed as RollCallFile;
+}
+

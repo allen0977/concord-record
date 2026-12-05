@@ -5,13 +5,16 @@ import lookupsRaw from "../../data/legislature/lookups.json?raw";
 import meetingsRaw from "../../data/legislature/meetings.json?raw";
 import membersRaw from "../../data/legislature/members.json?raw";
 import metaRaw from "../../data/legislature/meta.json?raw";
+import rollcallsRaw from "../../data/legislature/rollcalls.json?raw";
+import townsRaw from "../../data/legislature/towns.json?raw";
 import { citizensCountUrl } from "./civic";
-import { readBills, readDockets, readHearings, readLookups, readMeetings, readMembers, readMeta } from "./corpus";
-import { addDays, chamberName, formatDay, formatSpan, formatWhen, generalLabel, kindLabel, roomOnly, todayInConcord, weekdayLabel } from "./format";
+import { readBills, readDockets, readHearings, readLookups, readMeetings, readMembers, readMeta, readRollCalls, readTowns } from "./corpus";
+import { addDays, chamberName, formatDay, formatRead, formatSpan, formatWhen, generalLabel, kindLabel, roomOnly, todayInConcord, weekdayLabel } from "./format";
 import { rollCalls } from "./rollcall";
 import { describeBill, hearingFactLabel, lifeLabel, readDocketLine } from "./plain";
 import { partyMark, sponsorSide } from "./side";
 import { formatPerson } from "./name";
+import { countsDisagree, findTown } from "./votes";
 import { memberMatches, memberTerms } from "./member-query";
 import { compareBills } from "./sort";
 import type { Outcome } from "./plain";
@@ -32,7 +35,36 @@ lookups.topics.sort((a, b) => a.localeCompare(b));
 const meta = readMeta(metaRaw);
 
 const billsById = new Map(bills.map((bill) => [bill.id, bill]));
+const billIdByNumber = new Map<string, string>();
+const ambiguousNumbers = new Set<string>();
+for (const bill of bills) {
+  if (!bill.numberKey) continue;
+  const key = `${bill.year}|${bill.numberKey}`;
+  if (billIdByNumber.has(key)) ambiguousNumbers.add(key);
+  else billIdByNumber.set(key, bill.id);
+}
 const membersById = new Map(members.map((member) => [member.id, member]));
+const rollcalls = readRollCalls(rollcallsRaw);
+const townFile = readTowns(townsRaw);
+const callById = new Map(rollcalls.calls.map((call) => [call.id, call]));
+const callsByNumber = new Map<string, typeof rollcalls.calls>();
+for (const call of rollcalls.calls) {
+  if (!call.numberKey) continue;
+  const key = `${call.id.slice(0, 4)}|${call.numberKey}`;
+  const list = callsByNumber.get(key) ?? [];
+  list.push(call);
+  callsByNumber.set(key, list);
+}
+const ballotsByCall = new Map<string, { id: string; vote: string }[]>();
+const ballotsByMember = new Map<string, { callId: string; vote: string }[]>();
+for (const [callId, memberId, vote] of rollcalls.ballots) {
+  const list = ballotsByCall.get(callId) ?? [];
+  list.push({ id: memberId, vote });
+  ballotsByCall.set(callId, list);
+  const mine = ballotsByMember.get(memberId) ?? [];
+  mine.push({ callId, vote });
+  ballotsByMember.set(memberId, mine);
+}
 const committeeName = new Map(lookups.committees.map((item) => [item.code, item.name]));
 const haystacks = new Map<string, string>();
 const outcomes = new Map<string, Outcome>();
@@ -48,6 +80,92 @@ function committeeChamber(code: string): "House" | "Senate" | "" {
   if (lead === "H") return "House";
   if (lead === "S") return "Senate";
   return "";
+}
+
+function votePerson(id: string) {
+  const member = membersById.get(id);
+  if (!member) return { id, name: "Not on the current roster", party: "", linked: false };
+  return { id, name: formatPerson(member.name), party: partyMark(member.party), linked: true };
+}
+
+function namedVote(call: (typeof rollcalls.calls)[number]) {
+  const groups = new Map<string, ReturnType<typeof votePerson>[]>();
+  for (const ballot of ballotsByCall.get(call.id) ?? []) {
+    const list = groups.get(ballot.vote) ?? [];
+    list.push(votePerson(ballot.id));
+    groups.set(ballot.vote, list);
+  }
+  for (const list of groups.values()) list.sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+  return {
+    id: call.id,
+    when: call.at ? formatWhen(call.at) : "",
+    chamber: chamberName(call.chamber),
+    motion: call.motion || "Recorded vote",
+    question: call.question,
+    yea: call.yea,
+    nay: call.nay,
+    namedYea: call.namedYea,
+    namedNay: call.namedNay,
+    disagree: countsDisagree(call),
+    groups: [...groups.entries()].map(([vote, people]) => ({ vote, people })),
+  };
+}
+
+function townPerson(person: { name: string; district: string; memberId: string; roster: string; phone?: string; email?: string; staff?: string; staffEmail?: string; place?: string }) {
+  const member = person.memberId ? membersById.get(person.memberId) : undefined;
+  const confirmed = person.roster === "matched" && Boolean(member);
+  return {
+    name: member ? formatPerson(member.name) : person.name,
+    district: person.district,
+    phone: person.phone ?? "",
+    email: person.email ?? "",
+    staff: person.staff ?? "",
+    staffEmail: person.staffEmail ?? "",
+    place: person.place ?? "",
+    party: member ? partyMark(member.party) : "",
+    memberId: confirmed ? person.memberId : "",
+    roster: confirmed ? "matched" : person.roster,
+  };
+}
+
+function townView(q: string) {
+  const found = findTown(townFile.towns, q);
+  if (!found) return null;
+  const senator = found.senator ? townPerson(found.senator) : null;
+  const representatives = found.representatives.map((person) => townPerson(person));
+  const people = [senator, ...representatives].filter((person) => person !== null);
+  return {
+    town: found.town,
+    url: found.url,
+    error: found.error,
+    read: formatRead(townFile.fetchedAt),
+    senator,
+    representatives,
+    disagree: Boolean(found.error) || people.some((person) => person.roster !== "matched"),
+    unread: Boolean(found.error) && !found.error.includes("did not name"),
+  };
+}
+
+function memberVotes(id: string) {
+  return (ballotsByMember.get(id) ?? [])
+    .map((ballot) => {
+      const call = callById.get(ballot.callId);
+      if (!call) return null;
+      const yearKey = `${call.id.slice(0, 4)}|${call.numberKey}`;
+      const billId = call.numberKey && !ambiguousNumbers.has(yearKey) ? (billIdByNumber.get(yearKey) ?? "") : "";
+      return {
+        id: call.id,
+        when: call.at ? formatWhen(call.at) : "",
+        at: call.at,
+        chamber: chamberName(call.chamber),
+        number: call.number,
+        billId,
+        motion: call.motion || "Recorded vote",
+        vote: ballot.vote,
+      };
+    })
+    .filter((vote) => vote !== null)
+    .sort((a, b) => b.at.localeCompare(a.at) || b.id.localeCompare(a.id));
 }
 
 function haystack(bill: Bill): string {
@@ -285,6 +403,7 @@ export function getBill(id: string) {
       reading: readDocketLine(entry.text, entry.body),
     })),
     rollCalls: rollCalls(history),
+    namedVotes: (callsByNumber.get(`${bill.year}|${bill.numberKey}`) ?? []).map(namedVote).sort((a, b) => b.id.localeCompare(a.id)),
     hearings: related.map((hearing) => ({
       when: hearing.at ? formatWhen(hearing.at) : "Date not parsed",
       kind: kindLabel(hearing.kind),
@@ -377,6 +496,7 @@ export function searchMembers(query: { q: string; chamber: string; county: strin
       city: member.city,
       billCount: member.billCount,
     })),
+    town: townView(query.q),
   };
 }
 
@@ -402,6 +522,7 @@ export function getMember(id: string) {
     city: member.city,
     email: member.email,
     bills: linked,
+    votes: memberVotes(id),
   };
 }
 

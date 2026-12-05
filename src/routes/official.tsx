@@ -28,7 +28,7 @@ export const Route = createFileRoute("/official")({
 const GROUPS: { title: string; note: string; links: { href: string; label: string }[] }[] = [
   {
     title: "Your senator, and the vote",
-    note: "A town picks the senator. A roll call there lists yea and nay by name. This record has the count, not the names, and the official search will not open on a bill number from here.",
+    note: "A town picks the senator. The same names are on Legislators. This is the state's own page, if the two ever disagree.",
     links: [
       { href: WHO_IS_MY_SENATOR, label: "Who's my senator" },
       { href: VOTING_RECORDS, label: "Voting records" },
@@ -75,7 +75,7 @@ function OfficialPage() {
       <PageIntro
         kicker="The official site"
         title="What stayed over there."
-        lede="The count is here. The name beside yea or nay is not. Neither is the statute, the floor calendar, or the senator for a town."
+        lede="The names on a vote are here, from the roll-call file. The statute, the floor calendar, and the senator for a town are not kept as a second copy of those sites. A town's own senator and representatives are on Legislators."
       />
       <div className="space-y-10">
         {GROUPS.map((group) => (

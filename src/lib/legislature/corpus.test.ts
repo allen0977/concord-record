@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { citizensCountUrl } from "./civic.ts";
-import { CorpusError, readBills, readDockets, readHearings, readLookups, readMeetings, readMembers, readMeta } from "./corpus.ts";
+import { CorpusError, readBills, readDockets, readHearings, readLookups, readMeetings, readMembers, readMeta, readRollCalls, readTowns } from "./corpus.ts";
 import { describeBill } from "./plain.ts";
 
 const root = new URL("../../data/legislature/", import.meta.url);
@@ -59,6 +59,11 @@ describe("the current snapshot", () => {
     assert.ok(readMembers(file("members.json")).length > 100);
     assert.ok(readLookups(file("lookups.json")).topics.length > 0);
     assert.match(readMeta(file("meta.json")).generatedAt, /Z$/);
+    const towns = readTowns(file("towns.json"));
+    assert.ok(towns.towns.some((town) => town.town === "Bow" && town.senator?.roster === "matched"));
+    const rolls = readRollCalls(file("rollcalls.json"));
+    assert.ok(rolls.calls.length > 100);
+    assert.ok(rolls.ballots.length > 1000);
   });
 
   it("still reads HB 112 as passed by the House and tabled by the Senate", () => {

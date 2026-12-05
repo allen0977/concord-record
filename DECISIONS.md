@@ -4,6 +4,19 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-04 — One source for each fact
+
+The General Court does not publish one file. This record trusts the office that owns the fact, and it says so when two of them disagree.
+
+- A bill and what happened to it come from the docket dump. The live bill page wins if they ever disagree.
+- Who holds a seat comes from the roster, `legislators.txt`.
+- Which town that person represents comes from the town page, `wmlResults.aspx?town=`. `HouseDistricts.txt` is not used. It put Bow in House district 23 while the town page and the roster say district 9.
+- The phone and the staff come from the town page. The dump has no phone. Street addresses on that page are not copied.
+- Yea and nay come from `RollCallSummary.txt` and `RollCallHistory.txt`. The member number matches the roster. A vote whose member is gone stays, labeled not on the current roster. If the published count and the names disagree, both are shown.
+- The Secretary of State is the check after an election, not the daily record.
+
+The town pages and the roll calls are fetched with the same import as the bills. They are JSON files, not a database.
+
 ## 2026-12-04 — Yea or nay stays on the official roll call
 
 The docket has the count. The name beside yea or nay is in the General Court's voting-record search, which opens on a session year and will not take a bill number in the address. Who's my senator is a town list, not a street address, and it does not name the House seats. Both are linked from the footer page, the bill, and the roster. The statutes, the floor calendar, the video, and the chaptered text stay links too. They are not copied here.

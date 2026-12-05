@@ -1,8 +1,8 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { BillList } from "@/components/bill-row";
-import { CopyLink, MailLink, Offsite, SideMark, sectionClass } from "@/components/shell";
+import { MemberVotes } from "@/components/votes";
+import { CopyLink, MailLink, SideMark, sectionClass } from "@/components/shell";
 import { loadMember } from "@/lib/legislature/api";
-import { VOTING_RECORDS } from "@/lib/legislature/civic";
 
 export const Route = createFileRoute("/member/$personId")({
   loader: async ({ params }) => {
@@ -50,13 +50,6 @@ function MemberPage() {
           <MailLink email={member.email} className="text-sm font-medium text-accent" />
         </p>
       ) : null}
-      <p className="mt-3 max-w-3xl text-sm text-muted">
-        How {member.name} voted, yea or nay, is not in this record.{" "}
-        <Offsite href={VOTING_RECORDS} className="font-medium text-accent">
-          Voting records
-        </Offsite>{" "}
-        search by senator or representative, then by session year.
-      </p>
       <h2 className={`mt-10 ${sectionClass}`}>Sponsored bills</h2>
       {member.bills.length === 0 ? (
         <p className="mt-3 text-muted">No sponsored bills in this session table.</p>
@@ -65,6 +58,7 @@ function MemberPage() {
           <BillList bills={member.bills} roleFor={(bill) => (bill.prime ? "Prime sponsor" : "Co-sponsor")} />
         </div>
       )}
+      <MemberVotes votes={member.votes} />
     </article>
   );
 }

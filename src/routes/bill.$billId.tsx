@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { BillNumber, ChamberWord, CopyLink, MailLink, Offsite, SideMark, chipClass, lifeClass, sectionClass } from "@/components/shell";
+import { NamedVotes } from "@/components/votes";
 import { loadBill } from "@/lib/legislature/api";
 import { CHAPTERED, CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN, SUBSCRIBE, VOTING_RECORDS } from "@/lib/legislature/civic";
 import { keyFor, splitOfficial, type Code } from "@/lib/legislature/shorthand";
@@ -96,9 +97,9 @@ function BillPage() {
       </p>
       <p className="mt-2 max-w-3xl text-sm text-muted">
         <Offsite href={SUBSCRIBE} className="font-medium text-accent">Subscribe</Offsite>
-        {" "}on the official site if you want an email when this bill moves. The tally is below.{" "}
+        {" "}on the official site if you want an email when this bill moves. How they voted, below, names each member when the roll-call file has the vote.{" "}
         <Offsite href={VOTING_RECORDS} className="font-medium text-accent">Voting records</Offsite>
-        {" "}list each member's yea or nay. That search opens on a session year, not on this bill.
+        {" "}are the state's own search, and that search opens on a session year, not on this bill.
         {bill.life === "Became law" ? (
           <>
             {" "}The enacted text is in the{" "}
@@ -171,9 +172,7 @@ function BillPage() {
       {bill.rollCalls.length ? (
         <section className="mt-10">
           <h2 className={sectionClass}>Recorded votes</h2>
-          <p className="mt-2 max-w-3xl text-sm text-muted">
-            The docket records the count, not each name. The journal lists who voted yea and nay.
-          </p>
+          <p className="mt-2 max-w-3xl text-sm text-muted">The docket records the count. The journal is the official narrative of that day. The names, when the roll-call file has them, are in How they voted.</p>
           <ul className="mt-3 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-raised">
             {bill.rollCalls.map((call) => (
               <li key={`${call.url}-${call.motion}`} className="px-4 py-4 sm:px-5">
@@ -195,6 +194,8 @@ function BillPage() {
           </ul>
         </section>
       ) : null}
+
+      <NamedVotes votes={bill.namedVotes} />
 
       <section className="mt-10">
         {bill.docket.length === 0 ? (
