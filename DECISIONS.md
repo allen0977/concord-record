@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-05 — One drawer for anything this browser should remember
+
+A watched bill and a remembered town both use `localStorage`. The keys, the shapes, and the rule for the next one are in [THIS-DEVICE.md](THIS-DEVICE.md). Do not add a cookie, a second store, or an account for the same job.
+
 ## 2026-12-05 — The text stays first, and Watching is a menu item
 
 On a bill, the wording is the first section. "On this page" now lists it first too. Moving the wording down would hide the thing the page is for. A watched bill is stored in this browser's localStorage, under `concord-record-watching`, not in a cookie and not on a server. It survives a refresh on this device and disappears in another browser. The list lives at Watching, in the main menu and next to the button. The footer link stays.
