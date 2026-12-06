@@ -19,7 +19,7 @@ type Town = {
   senator: Person | null;
   representatives: Person[];
 };
-type Vote = { when: string; motion: string; groups: { vote: string; people: { id: string }[] }[] };
+type Vote = { when: string; motion: string; chamber: string; groups: { vote: string; people: { id: string }[] }[] };
 
 function latest(memberId: string, votes: Vote[]) {
   if (!memberId) return null;
@@ -72,7 +72,12 @@ export function YourTown({ votes }: { votes: Vote[] }) {
     setChosen(true);
   }
 
-  const people = record ? [record.senator ? { ...record.senator, role: "Senator" } : null, ...record.representatives.map((person) => ({ ...person, role: "Representative" }))].filter((person) => person !== null) : [];
+  const houseVoted = votes.some((vote) => vote.chamber === "House");
+  const senateVoted = votes.some((vote) => vote.chamber === "Senate");
+  const people = (record
+    ? [record.senator ? { ...record.senator, role: "Senator" } : null, ...record.representatives.map((person) => ({ ...person, role: "Representative" }))].filter((person) => person !== null)
+    : []
+  ).filter((person) => (person.role === "Senator" ? senateVoted : houseVoted));
 
   return (
     <section className="mt-8 max-w-3xl" id="your-town">
@@ -107,6 +112,9 @@ export function YourTown({ votes }: { votes: Vote[] }) {
       ) : (
         <>
           {record.disagree ? <p className="mt-3 text-sm text-muted">A name here may not match the roster. Use the town page on Legislators before you rely on it.</p> : null}
+          {people.length === 0 ? (
+            <p className="mt-3 text-muted">No roll call from their chamber on this bill yet.</p>
+          ) : (
           <ul className="mt-3 divide-y divide-line border-y border-line">
             {people.map((person) => {
               const hit = latest(person.memberId, votes);
@@ -137,6 +145,7 @@ export function YourTown({ votes }: { votes: Vote[] }) {
               );
             })}
           </ul>
+          )}
         </>
       )}
     </section>
