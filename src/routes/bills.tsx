@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { BillList } from "@/components/bill-row";
 import { Field, PageIntro, PageWord, Pager, SearchMark, buttonClass, controlClass, pageLinkClass, pageNextClass } from "@/components/shell";
+import { WatchingLink } from "@/components/watch";
 import { loadBills } from "@/lib/legislature/api";
 import type { BillSearch } from "@/lib/legislature/types";
 import { asQuery, searchAction } from "@/lib/legislature/query";
@@ -46,7 +47,11 @@ function BillsPage() {
                   ? "Bills still moving. Waiting is its own list."
                   : "Bills still moving, one sentence each. The switch will also show the ones that became law, or died."
         }
-      />
+      >
+        <p className="mt-3 text-sm">
+          <WatchingLink />
+        </p>
+      </PageIntro>
       <BillFilters key={JSON.stringify({ ...search, page: 1 })} search={search} facets={data.facets} />
 
       <div className="mt-6">

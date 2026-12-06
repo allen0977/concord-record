@@ -5,8 +5,7 @@ import { formatRead } from "@/lib/legislature/format";
 const LINKS = [
   { to: "/week", label: "This week", also: [] },
   { to: "/upcoming", label: "Speak", also: [] },
-  { to: "/bills", label: "Bills", also: ["/bill"] },
-  { to: "/watching", label: "Watching", also: [] },
+  { to: "/bills", label: "Bills", also: ["/bill", "/watching"] },
   { to: "/hearings", label: "Past hearings", also: [] },
   { to: "/members", label: "Legislators", also: ["/member"] },
 ] as const;
@@ -165,16 +164,19 @@ export function PageIntro({
   kicker,
   title,
   lede,
+  children,
 }: {
   kicker?: string;
   title: string;
   lede: string;
+  children?: React.ReactNode;
 }) {
   return (
     <header className="mb-8 max-w-3xl">
       {kicker ? <p className="mb-2 text-xs font-medium tracking-[0.16em] text-muted uppercase">{kicker}</p> : null}
       <h1 className="border-b border-ink pb-3 font-serif text-4xl font-medium tracking-tight text-ink">{title}</h1>
       <p className="mt-3 text-lg text-muted">{lede}</p>
+      {children}
     </header>
   );
 }

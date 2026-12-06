@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-05 — Watching lives with the bills
+
+The top menu is the public record. A private list was sitting in it. The list is a link under the title on Bills, next to the button on a bill, and in the footer. Bills stays underlined on that page. A count shows on the Bills link only when this browser has at least one. No dropdown. A Settings footer item waits. One remembered town is not a panel, and a panel with one field looks like an account. The town is still set by a search on Legislators and cleared on the bill.
+
 ## 2026-12-05 — One drawer for anything this browser should remember
 
 A watched bill and a remembered town both use `localStorage`. The keys, the shapes, and the rule for the next one are in [THIS-DEVICE.md](THIS-DEVICE.md). Do not add a cookie, a second store, or an account for the same job.

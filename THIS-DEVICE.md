@@ -22,7 +22,7 @@ Read this before adding another thing the site should remember. Use this mechani
 | `concord-record-town` | `RememberTown` in [src/components/your-town.tsx](src/components/your-town.tsx), after a town search on Legislators | One string, the town name | `YourTown` on a bill. It calls `loadTown` and then matches those people to the roll call. **Forget it** removes the key. |
 | `concord-record-watching` | `WatchBill` in [src/components/watch.tsx](src/components/watch.tsx) | An object keyed by bill id. Each value is `{ action, plain }`, the docket line and the sentence at the moment they marked it. | `/watching`, through `readWatch` in [src/lib/legislature/watch.ts](src/lib/legislature/watch.ts). `loadWatched` looks the ids up. `moved` is true when today's action or sentence differs from the saved one. |
 
-The list of watched bills is **Watching** in the main menu, and the link next to the button on a bill. The town is not a menu item. The next bill shows it, and Legislators is where it is changed.
+The list of watched bills is a link under the title on Bills, the link next to the button on a bill, and a footer link. Bills stays underlined while that list is open. The town is not a menu item. The next bill shows it, and Legislators is where it is changed.
 
 ## Adding another one
 
