@@ -92,8 +92,8 @@ function BillPage() {
         ) : null}
         {bill.houseCommittee || bill.senateCommittee || bill.chapter || bill.nextHearing ? (
           <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 border-t border-line pt-4 sm:grid-cols-2">
-            {bill.houseCommittee ? <Fact label="House committee" value={bill.houseCommittee} href={bill.houseCommitteeUrl} /> : null}
-            {bill.senateCommittee ? <Fact label="Senate committee" value={bill.senateCommittee} href={bill.senateCommitteeUrl} /> : null}
+            {bill.houseCommittee ? <Fact label="House committee" value={bill.houseCommittee} code={bill.houseCommitteeCode} /> : null}
+            {bill.senateCommittee ? <Fact label="Senate committee" value={bill.senateCommittee} code={bill.senateCommitteeCode} /> : null}
             {bill.chapter ? <Fact label="Chapter" value={bill.chapter} /> : null}
             {bill.nextHearing ? (
               <Fact label={bill.hearingLabel} value={`${bill.nextHearing}${bill.nextPlace ? ` · ${bill.nextPlace}` : ""}`} />
@@ -397,12 +397,16 @@ function Shorthand({ texts }: { texts: string[] }) {
   );
 }
 
-function Fact({ label, value, href }: { label: string; value: string; href?: string }) {
+function Fact({ label, value, href, code }: { label: string; value: string; href?: string; code?: string }) {
   return (
     <div>
       <dt className="text-sm text-muted">{label}</dt>
       <dd className="font-medium">
-        {href ? (
+        {code ? (
+          <Link to="/committee/$code" params={{ code }} className="text-accent">
+            {value}
+          </Link>
+        ) : href ? (
           <Offsite href={href} className="text-accent">
             {value}
           </Offsite>

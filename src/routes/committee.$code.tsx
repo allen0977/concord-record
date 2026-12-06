@@ -1,0 +1,129 @@
+import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { BillList } from "@/components/bill-row";
+import { AddToCalendar } from "@/components/calendar";
+import { SessionRow } from "@/components/session-row";
+import { Offsite, OnThisPage, PageIntro, sectionClass } from "@/components/shell";
+import { loadCommittee } from "@/lib/legislature/api";
+import { pageHead } from "@/lib/legislature/page-head";
+
+export const Route = createFileRoute("/committee/$code")({
+  loader: async ({ params }) => {
+    const committee = await loadCommittee({ data: params.code });
+    if (!committee) throw notFound();
+    return committee;
+  },
+  head: ({ loaderData }) =>
+    pageHead(
+      loaderData ? `${loaderData.chamber} ${loaderData.name}` : "Committee",
+      loaderData
+        ? `Hearings still ahead for the ${loaderData.chamber} ${loaderData.name} committee, and the bills that have not left it.`
+        : "That committee is not in this record.",
+    ),
+  notFoundComponent: () => (
+    <div>
+      <h1 className="font-serif text-3xl font-medium">That committee is not in this record.</h1>
+      <Link to="/bills" search={{ q: "", topic: "", chamber: "", status: "", year: "2026", committee: "", moving: "moving", sort: "recent", page: 1 }} className="mt-4 inline-block text-accent">
+        Back to bills
+      </Link>
+    </div>
+  ),
+  component: CommitteePage,
+});
+
+function CommitteePage() {
+  const committee = Route.useLoaderData();
+  const hearings = committee.hearings.reduce((sum, day) => sum + day.items.length, 0);
+  return (
+    <div>
+      <PageIntro
+        kicker={`${committee.chamber} committee`}
+        title={committee.name}
+        lede="Hearings you can still attend, then the bills that have not left. Who sits in the chairs is on the state's page."
+      />
+      {committee.officialUrl ? (
+        <p className="mt-4 text-sm font-medium">
+          <Offsite href={committee.officialUrl} className="text-accent">
+            Official committee page
+          </Offsite>
+        </p>
+      ) : null}
+      <OnThisPage
+        links={[
+          { href: "#hearings", label: "Hearings" },
+          { href: "#here", label: "Still here" },
+        ]}
+      />
+      <section id="hearings" className="scroll-mt-6">
+        <h2 className={sectionClass}>Hearings</h2>
+        {hearings === 0 ? (
+          <p className="mt-3 max-w-3xl text-muted">Nothing is dated from today on. The pile below has not gone anywhere.</p>
+        ) : (
+          <div className="mt-4 space-y-8">
+            {committee.hearings.map((day) => (
+              <section key={day.day}>
+                <h3 className="font-medium">{day.label}</h3>
+                <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
+                  {day.items.map((item) => (
+                    <li key={`${item.billId}-${item.start}`}>
+                      <SessionRow
+                        item={{
+                          billId: item.billId,
+                          kind: item.note,
+                          when: item.time,
+                          place: item.place,
+                          number: item.number,
+                          side: item.side,
+                          title: item.title,
+                          plain: item.plain,
+                          topics: item.topics,
+                        }}
+                      />
+                      {item.start ? (
+                        <p className="px-4 pb-3 sm:px-5">
+                          <AddToCalendar
+                            event={{
+                              uid: `hearing-${item.billId}-${item.start}`,
+                              title: `${item.number} hearing`,
+                              start: item.start,
+                              place: item.place,
+                              description: `${item.note} ${item.title}`,
+                            }}
+                          />
+                        </p>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        )}
+      </section>
+      <section id="here" className="mt-10 scroll-mt-6">
+        <h2 className={sectionClass}>
+          Still here
+          {committee.bills.length > 1 ? <span className="ml-2 text-base font-normal text-muted">{committee.bills.length}</span> : null}
+        </h2>
+        <p className="mt-2 max-w-3xl text-sm text-muted">Assigned here, and not yet law or dead.</p>
+        {committee.bills.length === 0 ? (
+          <p className="mt-3 text-muted">Nothing is still in front of this committee.</p>
+        ) : (
+          <div className="mt-3">
+            <BillList bills={committee.bills} />
+          </div>
+        )}
+        {committee.named > committee.bills.length ? (
+          <p className="mt-4 text-sm">
+            <Link
+              to="/bills"
+              search={{ q: "", topic: "", chamber: "", status: "", year: "2026", committee: committee.code, moving: "all", sort: "recent", page: 1 }}
+              className="font-medium text-accent"
+            >
+              {committee.named - committee.bills.length} already left
+            </Link>
+          </p>
+        ) : null}
+      </section>
+    </div>
+  );
+}

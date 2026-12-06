@@ -21,6 +21,7 @@ import { Route as UpcomingRouteImport } from './routes/upcoming'
 import { Route as WatchingRouteImport } from './routes/watching'
 import { Route as WeekRouteImport } from './routes/week'
 import { Route as BillBillIdRouteImport } from './routes/bill.$billId'
+import { Route as CommitteeCodeRouteImport } from './routes/committee.$code'
 import { Route as MemberPersonIdRouteImport } from './routes/member.$personId'
 import { Route as StatuteChapterRouteImport } from './routes/statute.$chapter'
 
@@ -84,6 +85,11 @@ const BillBillIdRoute = BillBillIdRouteImport.update({
   path: '/bill/$billId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CommitteeCodeRoute = CommitteeCodeRouteImport.update({
+  id: '/committee/$code',
+  path: '/committee/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MemberPersonIdRoute = MemberPersonIdRouteImport.update({
   id: '/member/$personId',
   path: '/member/$personId',
@@ -108,6 +114,7 @@ export interface FileRoutesByFullPath {
   '/watching': typeof WatchingRoute
   '/week': typeof WeekRoute
   '/bill/$billId': typeof BillBillIdRoute
+  '/committee/$code': typeof CommitteeCodeRoute
   '/member/$personId': typeof MemberPersonIdRoute
   '/statute/$chapter': typeof StatuteChapterRoute
 }
@@ -124,6 +131,7 @@ export interface FileRoutesByTo {
   '/watching': typeof WatchingRoute
   '/week': typeof WeekRoute
   '/bill/$billId': typeof BillBillIdRoute
+  '/committee/$code': typeof CommitteeCodeRoute
   '/member/$personId': typeof MemberPersonIdRoute
   '/statute/$chapter': typeof StatuteChapterRoute
 }
@@ -141,6 +149,7 @@ export interface FileRoutesById {
   '/watching': typeof WatchingRoute
   '/week': typeof WeekRoute
   '/bill/$billId': typeof BillBillIdRoute
+  '/committee/$code': typeof CommitteeCodeRoute
   '/member/$personId': typeof MemberPersonIdRoute
   '/statute/$chapter': typeof StatuteChapterRoute
 }
@@ -159,6 +168,7 @@ export interface FileRouteTypes {
     | '/watching'
     | '/week'
     | '/bill/$billId'
+    | '/committee/$code'
     | '/member/$personId'
     | '/statute/$chapter'
   fileRoutesByTo: FileRoutesByTo
@@ -175,6 +185,7 @@ export interface FileRouteTypes {
     | '/watching'
     | '/week'
     | '/bill/$billId'
+    | '/committee/$code'
     | '/member/$personId'
     | '/statute/$chapter'
   id:
@@ -191,6 +202,7 @@ export interface FileRouteTypes {
     | '/watching'
     | '/week'
     | '/bill/$billId'
+    | '/committee/$code'
     | '/member/$personId'
     | '/statute/$chapter'
   fileRoutesById: FileRoutesById
@@ -208,6 +220,7 @@ export interface RootRouteChildren {
   WatchingRoute: typeof WatchingRoute
   WeekRoute: typeof WeekRoute
   BillBillIdRoute: typeof BillBillIdRoute
+  CommitteeCodeRoute: typeof CommitteeCodeRoute
   MemberPersonIdRoute: typeof MemberPersonIdRoute
   StatuteChapterRoute: typeof StatuteChapterRoute
 }
@@ -298,6 +311,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BillBillIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/committee/$code': {
+      id: '/committee/$code'
+      path: '/committee/$code'
+      fullPath: '/committee/$code'
+      preLoaderRoute: typeof CommitteeCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/member/$personId': {
       id: '/member/$personId'
       path: '/member/$personId'
@@ -328,6 +348,7 @@ const rootRouteChildren: RootRouteChildren = {
   WatchingRoute: WatchingRoute,
   WeekRoute: WeekRoute,
   BillBillIdRoute: BillBillIdRoute,
+  CommitteeCodeRoute: CommitteeCodeRoute,
   MemberPersonIdRoute: MemberPersonIdRoute,
   StatuteChapterRoute: StatuteChapterRoute,
 }

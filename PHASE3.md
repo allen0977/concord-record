@@ -8,6 +8,8 @@ The site can already be read. What is built from this phase: a bill lists the RS
 
 **On the Governor's desk.** A bill is listed when it has been enrolled and not yet signed, or vetoed and not yet sustained or overridden. A signature, including one posted before a late enrollment line, takes it off. When nothing is waiting, the page says so and shows the newest bills that left. The link is on Bills, next to Watching. The home page names the count only when it is not zero.
 
+**A committee.** The name on a bill opens it. Hearings still ahead, then the bills that have not left. The roster stays on the state's page. It is not in the menu.
+
 ## Not this
 
 The Legislature's Analysis stays inside the wording. Pulling it out was a second copy of text the page already shows.
@@ -16,4 +18,4 @@ A town named in a bill is already a bills search. The search box reads the wordi
 
 ## Still later
 
-Finish the 2026 wording, and re-read a bill whose text changed. A committee page. No model. No mailing list of our own. Wording from 2025 comes after this session is caught up.
+Finish the 2026 wording, and re-read a bill whose text changed. No model. No mailing list of our own. Wording from 2025 comes after this session is caught up.

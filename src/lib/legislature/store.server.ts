@@ -492,6 +492,60 @@ export function getStatute(chapter: string) {
   return { chapter: key, url: statuteUrl(key, rsaTitles[key] ?? ""), bills: listed };
 }
 
+export function getCommittee(code: string) {
+  const key = decodeURIComponent(code).trim().toLowerCase();
+  const found = lookups.committees.find((item) => item.code.toLowerCase() === key);
+  if (!found) return null;
+  const same = (value: string) => value.toLowerCase() === found.code.toLowerCase();
+  const today = todayInConcord();
+  const ahead = hearings.flatMap((hearing) => {
+    const day = (hearing.at || "").slice(0, 10);
+    if (!day || day < today) return [];
+    const bill = billsById.get(hearing.billId);
+    if (!bill || !same(bill.currentCommittee)) return [];
+    return [
+      {
+        billId: bill.id,
+        number: bill.number,
+        title: bill.title || "Title is not in the current bill table",
+        plain: outcomeFor(bill).sentence,
+        topics: bill.topics.slice().sort((a, b) => a.localeCompare(b)),
+        day,
+        time: clock(hearing.at),
+        start: hearing.at,
+        place: roomOnly(hearing.place),
+        note: attendNote(hearing.kind),
+        side: sponsorSide(bill.sponsors.map((sponsor) => sponsor.party)),
+        sort: hearing.at,
+      },
+    ];
+  });
+  ahead.sort((a, b) => a.sort.localeCompare(b.sort) || a.number.localeCompare(b.number));
+  const here = bills
+    .filter((bill) => {
+      if (!bill.titled || bill.year !== 2026 || !same(bill.currentCommittee)) return false;
+      const kind = outcomeFor(bill).kind;
+      return kind === "moving" || kind === "waiting";
+    })
+    .sort((a, b) => (b.lastAction || "").localeCompare(a.lastAction || "") || a.number.localeCompare(b.number))
+    .map(billHit);
+  const named = bills.filter(
+    (bill) => bill.titled && bill.year === 2026 && (same(bill.houseCommittee) || same(bill.senateCommittee) || same(bill.currentCommittee)),
+  ).length;
+  return {
+    code: found.code,
+    name: found.name,
+    chamber: committeeChamber(found.code),
+    officialUrl: committeePage(found.code),
+    hearings: groupByDay(
+      ahead.map(({ sort: _sort, ...item }) => item),
+      "asc",
+    ),
+    bills: here,
+    named,
+  };
+}
+
 export function getBill(id: string) {
   const bill = billsById.get(id);
   if (!bill) return null;
@@ -520,8 +574,10 @@ export function getBill(id: string) {
     houseStatus: bill.houseStatus,
     senateStatus: bill.senateStatus,
     houseCommittee: committee(bill.houseCommittee),
+    houseCommitteeCode: bill.houseCommittee,
     houseCommitteeUrl: committeePage(bill.houseCommittee),
     senateCommittee: committee(bill.senateCommittee),
+    senateCommitteeCode: bill.senateCommittee,
     senateCommitteeUrl: committeePage(bill.senateCommittee),
     currentCommittee: committee(bill.currentCommittee),
     topics: bill.topics,

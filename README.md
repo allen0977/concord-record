@@ -35,7 +35,7 @@ Each public page has its own title and description. A bill's title is the number
 
 | Path | What it is |
 |---|---|
-| `src/routes/` | Pages. File routes: `/`, `/bills`, `/bill/$billId`, `/watching`, `/hearings`, `/upcoming`, `/week`, `/schedule`, `/members`, `/member/$personId`, `/settings`. |
+| `src/routes/` | Pages. File routes: `/`, `/bills`, `/bill/$billId`, `/committee/$code`, `/watching`, `/hearings`, `/upcoming`, `/week`, `/schedule`, `/members`, `/member/$personId`, `/settings`. |
 | `src/components/shell.tsx` | Header, nav, page title, footer. |
 | `src/lib/legislature/store.server.ts` | Loads the JSON and answers every page. |
 | `src/lib/legislature/plain.ts` | The one-sentence status. Change this, and every page changes. |

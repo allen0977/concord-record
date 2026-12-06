@@ -70,6 +70,7 @@ export function llmsTxt(origin) {
     "",
     `- A bill is ${root}/bill/{year-id}, for example ${root}/bill/2026-0001`,
     `- A legislator is ${root}/member/{id}`,
+    `- A committee is ${root}/committee/{code}`,
     `- Every public address is ${root}/sitemap.xml`,
     "",
     "The wording on a bill is the text the state published. It is not a summary.",
@@ -92,6 +93,15 @@ export function sitemapXml(origin, bills, members) {
   for (const member of members) {
     if (!member || typeof member.id !== "string" || !member.id) continue;
     urls.push({ loc: `${root}/member/${encodeURIComponent(member.id)}` });
+  }
+  const committees = new Set();
+  for (const bill of bills) {
+    for (const code of [bill && bill.houseCommittee, bill && bill.senateCommittee, bill && bill.currentCommittee]) {
+      if (typeof code === "string" && code) committees.add(code);
+    }
+  }
+  for (const code of [...committees].sort()) {
+    urls.push({ loc: `${root}/committee/${encodeURIComponent(code)}`, changefreq: "daily" });
   }
   const body = urls
     .map((url) => {

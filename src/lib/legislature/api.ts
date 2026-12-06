@@ -77,6 +77,13 @@ export const loadDesk = createServerFn({ method: "GET" }).handler(async () => {
   return getDesk();
 });
 
+export const loadCommittee = createServerFn({ method: "GET" })
+  .validator((code: string) => code)
+  .handler(async ({ data }) => {
+    const { getCommittee } = await import("./store.server");
+    return getCommittee(data);
+  });
+
 export const loadStatute = createServerFn({ method: "GET" })
   .validator((chapter: string) => chapter)
   .handler(async ({ data }) => {

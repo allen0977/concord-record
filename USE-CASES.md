@@ -14,7 +14,9 @@ They arrive with one question. The home page is the only place that teaches the 
 
 **They want the words.** On a bill, The text is the wording the state published, not a summary. The official copy is linked beside it. A search for a phrase inside that wording finds the bill, and the row quotes the line. The 2026 session is the one in this record. An earlier session still sends you to the state's page.
 
-**They want to show up.** They use **Speak**. A public hearing is where they can testify. An executive session is where the committee votes and they can watch. A hearing still ahead can be added to a calendar, in Concord time. From January through June this is the useful page. In a quiet month it says Concord is quiet, which is not the same as finished, and it still tells them they do not have to be a lawyer and they do have to be brief. The boards listed under the hearings are labeled as not the meeting where the public testifies. A bill they want to keep can be watched on this device. On Bills, under the title, **Bills you're watching** opens the list and shows a count when this browser has any. The same link sits next to the button on a bill, and in the footer. There is no account and no email. How that mark is stored, and how a town is stored the same way, is [THIS-DEVICE.md](THIS-DEVICE.md).
+**They heard which committee, and when.** Someone says "Education, Thursday." The committee name on a bill opens that committee. Hearings still ahead are first. The bills that have not left are under that. Who sits in the chairs is a link to the state's page, not a list copied here. Bills that already left are a count, and that count opens the ordinary bill list. The committee is not in the top menu.
+
+**They want to show up.** They use **Speak**. A public hearing is where they can testify. An executive session is where the committee votes and they can watch. A hearing still ahead can be added to a calendar, in Concord time. From January through June this is the useful page. In a quiet month it says Concord is quiet, which is not the same as finished, and it still tells them they do not have to be a lawyer and they do have to be brief. The boards listed under the hearings are labeled as not the meeting where the public testifies. A bill they want to keep can be watched on this device. On Bills, under the title, **Bills you're watching** opens the list and shows a count when this browser has any. The same link sits next to the button on a bill, and in the footer. There is no account and no email. Next to Watch, **State's email list** is the General Court's own list. It asks for a sign-in over there, and it will not open on the bill. On Bills, under the title, **On the Governor's desk** opens what has passed both chambers and is not yet law. When the desk is clear, the page says so and shows the newest that left. The home page names the count only when it is not zero. How that mark is stored, and how a town is stored the same way, is [THIS-DEVICE.md](THIS-DEVICE.md).
 
 **They want the week in one sitting.** **This week** separates what was signed, vetoed, or ended from everything that only moved. If the last seven days are empty, the page says it is showing the newest week in the record instead, and the home card names those dates.
 
@@ -28,7 +30,7 @@ They already have the official site, a committee clerk, and a calendar email. Th
 
 **They want their own bills.** They search their name on Legislators. Each sponsored bill has the same sentence a constituent would see, and a prime sponsorship is marked apart from a co-sponsor. **Copy link** on that person's page is the address to send.
 
-**They want their committee.** They open Bills, choose House or Senate, then the committee, and leave the list on still moving. That is the pile their committee has not finished. Past hearings is what that committee already took up. Speak is everything still ahead, and it is not filtered to one committee, so they scan it.
+**They want their committee.** The committee name on a bill opens the morning list: hearings still ahead, then bills that have not left. It is the same rows as everywhere else. The Bills filter still narrows to that committee when they want the longer list, including bills that already left. There is no "my committee" saved for them. Speak is everything still ahead, across every committee.
 
 **They want the other chamber.** The sentence is the first read. "Passed the House. The Senate laid it on the table." means the bill is alive and stuck. The House and Senate status lines are there when the sentence is not enough.
 
@@ -43,6 +45,7 @@ They do not come here to find their district, to file a bill, or to read testimo
 | Attend a hearing | Speak |
 | See what changed | This week |
 | Find a bill or a topic | Bills, or the home search |
+| See one committee's morning | The committee name on a bill. Not a menu item. |
 | See a hearing that already happened | Past hearings |
 | See what a named legislator filed | Legislators |
 | Find who represents a town | Who represents you, on the home page. Legislators searches the town. Citizens Count is for wards. |
@@ -59,3 +62,4 @@ Past hearings and the board calendar sound alike and are not. One is the history
 - Give a legislator a different status sentence from the one a neighbor sees.
 - Hide Speak or This week behind Bills. Those are the two visits that are about time, not about search.
 - Add a row of share icons. Copy link belongs on a bill and on a legislator, and nowhere else. On a phone it may open the system share sheet. It is still one control.
+- Put a committee in the top menu, or copy who sits on it. The name on a bill is the door. The state's page keeps the roster.

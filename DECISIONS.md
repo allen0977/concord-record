@@ -4,6 +4,14 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-06 — A committee is a morning list
+
+The committee name on a bill opens that committee. Hearings still ahead come first, then the bills whose current committee is this one and that are not yet law or dead. A hearing counts only when the bill is still assigned here. Bills that already left are a count, and the count opens the ordinary bill list. The rows are the same rows as Speak and Bills.
+
+Who sits on the committee stays on the state's page. We do not copy the roster. The committee is not a menu item. Bills stays underlined, because this is a slice of the bills.
+
+The state's email list is not given a second sentence about searching for the bill after sign-in. Sign-in is the surprise. The search is their form.
+
 ## 2026-12-06 — Watch is not the state's list
 
 Watch stays on this device. Beside it, on the bill, is the General Court's own bill list, labeled as their email. It asks the person to sign in over there. The page cannot open that form on one bill. The bare word Subscribe is gone from the row of official links, so the two are not mistaken for each other.
