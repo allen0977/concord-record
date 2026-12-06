@@ -1,6 +1,6 @@
 # Phase 2
 
-The refresh, the town on a bill, the calendar file, the watch list, and the published wording of a 2026 bill are in the app. The wording job reads 20 new bills a week, and does not go back for one it already has.
+The refresh, the town on a bill, the calendar file, the watch list, and the published wording of a 2026 bill are in the app. Every titled 2026 bill has been read. The wording job still does not go back for one it already has, so an amendment does not replace the text on its own.
 
 Earlier sessions are not quoted yet. The same read, pointed at 2025, is the follow-on. Do not summarize that text either.
 

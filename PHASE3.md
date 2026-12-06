@@ -18,4 +18,4 @@ A town named in a bill is already a bills search. The search box reads the wordi
 
 ## Still later
 
-Finish the 2026 wording, and re-read a bill whose text changed. No model. No mailing list of our own. Wording from 2025 comes after this session is caught up.
+Finish reading a bill again after its text changes. The 2026 wording is already in: 1,387 titled bills, one text each. The page does not yet say whether that text is the introduced bill, an amendment, the chapter, or the final version of a veto. No model. No mailing list of our own. Wording from 2025 comes after a changed bill is read again.

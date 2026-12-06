@@ -12,7 +12,7 @@ They arrive with one question. The home page is the only place that teaches the 
 
 **They care about a subject, not a number.** They choose Education, or Housing, on the home page. On a phone that list comes before the session ring, so they do not have to pass the chart to reach it. The list is bills still moving. They open two or three, read the sentence, and leave. They do not start on Past hearings or on the board calendar.
 
-**They want the words.** On a bill, The text is the wording the state published, not a summary. The official copy is linked beside it. A search for a phrase inside that wording finds the bill, and the row quotes the line. A chapter the bill cites shows its name, and the state's page still has the text. If the wording includes a fiscal note, **The state's estimate** shows cost, revenue, and appropriation as separate lines. A cost is not a check. A bill with no note does not get a zero. The 2026 session is the one in this record. An earlier session still sends you to the state's page.
+**They want the words.** On a bill, The text is the wording the state published, not a summary. Every titled bill from 2026 is in this record. The official copy is linked beside it. The page does not say whether that wording is the introduced bill, an amendment, the chapter, or the final version of a veto. That version is in the first lines of the text. A search for a phrase inside that wording finds the bill, and the row quotes the line. A chapter the bill cites shows its name, and the state's page still has the text. If the wording includes a fiscal note, **The state's estimate** shows cost, revenue, and appropriation as separate lines. A cost is not a check. A bill with no note does not get a zero. An earlier session still sends you to the state's page.
 
 **They heard which committee, and when.** Someone says "Education, Thursday." The committee name on a bill opens that committee. Hearings still ahead are first. The bills that have not left are under that. Who sits in the chairs is a link to the state's page, not a list copied here. Bills that already left are a count, and that count opens the ordinary bill list. The committee is not in the top menu.
 
@@ -63,3 +63,19 @@ Past hearings and the board calendar sound alike and are not. One is the history
 - Hide Speak or This week behind Bills. Those are the two visits that are about time, not about search.
 - Add a row of share icons. Copy link belongs on a bill and on a legislator, and nowhere else. On a phone it may open the system share sheet. It is still one control.
 - Put a committee in the top menu, or copy who sits on it. The name on a bill is the door. The state's page keeps the roster.
+- Relabel the wording from the stored label. It says "Official text." The version is the header inside the wording.
+- Turn "repealed" or "appropriation" into a filter. The words show up where they are not the point of the bill.
+
+## Left on purpose
+
+These are real jobs. They do not have a door yet.
+
+**They want to know which wording they are reading.** The file holds one text per bill. It may be the bill as introduced, the bill as amended, the chaptered law, or the final version of a veto. The page does not name which. A later amendment is not fetched again.
+
+**They want the day it would take effect.** That sentence is in the bill, ahead of any fiscal note. Many bills name more than one date. It is not pulled out.
+
+**They want an earlier session.** 2025 is not in this record. The state's page is the door.
+
+**They want a summary.** There is no model. The Legislature's analysis stays at the top of the wording. The state's estimate is the fiscal note, not a paraphrase of the bill.
+
+**They want an email from this site.** Watch stays on this device. The General Court's own list is the email. This site does not keep a list.

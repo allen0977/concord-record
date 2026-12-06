@@ -4,6 +4,16 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-06 — The 2026 wording is in, and it is four documents
+
+Every titled bill from 2026 has wording. That is 1,387 bills. The file is not one kind of document. 786 are the bill as introduced, 227 are as amended, 344 are the chaptered law, and 25 vetoed bills are the final version. Five headers match none of those. The stored label is still "Official text" on 1,386 of them. We did not relabel this pass. The version is the header inside the wording.
+
+The effective date was not pulled out. Most bills that name one date take effect 60 days after passage. 151 name more than one. A single line would be wrong for those.
+
+A word count of "repealed" or "appropriation" is not a filter. Both words show up where they are not the point of the bill.
+
+What is still not built: reading a bill again after the text changes, wording from 2025, a model, and a mailing list of our own.
+
 ## 2026-12-06 — Two bills were cut mid-word
 
 The wording was stored up to 100,000 characters so one long bill could not swallow the file. HB 186 and SB 651, both the cannabis bills, ran past that and stopped mid-word. The full text of each is under 140,000 characters. The guard is now 200,000. A bill that is still longer stops, and the page says the official copy has the rest.
