@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-05 — Do not commit a skip file that was not written
+
+A wording run that stores text and skips nothing has no `text-skipped.json`. `git add` of a missing path fails the job, which is what happened after the first 20 bills were read. The workflow adds that file only when it exists. Those 20 bills were not pushed, so the next run reads them again.
+
 ## 2026-12-05 — A job rebases before it pushes
 
 Two jobs can finish in the same minute. A plain push then loses, which is what happened to the first wording run. Both workflows fetch the whole branch and rebase onto main before pushing. The wording of a bill is inside `main.bill-text`, not a `div`. The first run treated that as "no text." That note never landed, so those bills are still unread.
