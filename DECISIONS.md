@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-06 — Two bills were cut mid-word
+
+The wording was stored up to 100,000 characters so one long bill could not swallow the file. HB 186 and SB 651, both the cannabis bills, ran past that and stopped mid-word. The full text of each is under 140,000 characters. The guard is now 200,000. A bill that is still longer stops, and the page says the official copy has the rest.
+
 ## 2026-12-06 — The other chamber was not absent
 
 On a bill, the town list shows a vote only for the chamber that took the roll call. A senator is not "missing" from a House vote. They are not in the room. The other chamber appears when that chamber votes. Someone whose own chamber voted, and whose name is not on it, still reads as not on that roll call.
