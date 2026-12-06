@@ -14,7 +14,7 @@ A search engine will not send anyone here while the host sends `noindex`. That h
 
 ## 2026-12-05 — A home town and a list, on this device
 
-Settings holds two facts, both in `localStorage`. A home town is chosen on purpose, and a bill uses it instead of the last town someone searched. Bills in the menu opens on one topic or one chamber. A link to `/bills` stays the public list, so a shared address does not become personal. The home page says what was chosen, under For you. There is still no account. The keys are in [THIS-DEVICE.md](THIS-DEVICE.md).
+Settings holds two facts, both in `localStorage`. A home town is chosen on purpose, and a bill uses it instead of the last town someone searched. Bills in the menu opens on one topic or one chamber. A link to `/bills` stays the public list, so a shared address does not become personal. The home page names the town, and the list Bills opens on. There is still no account. The keys are in [THIS-DEVICE.md](THIS-DEVICE.md).
 
 ## 2026-12-05 — Watching lives with the bills
 

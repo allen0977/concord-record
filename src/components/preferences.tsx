@@ -17,13 +17,13 @@ export function ForYou() {
 
   return (
     <p className="mt-4 max-w-3xl text-sm">
-      For you.{" "}
       {home ? (
         <>
+          Your town is{" "}
           <Link to="/members" search={{ q: home, chamber: "", county: "", party: "", page: 1 }} className="font-medium text-accent">
             {home}
-          </Link>{" "}
-          is your town.{" "}
+          </Link>
+          .{focus ? " " : null}
         </>
       ) : null}
       {focus ? (
@@ -34,9 +34,11 @@ export function ForYou() {
           </Link>
           .{" "}
         </>
-      ) : null}
+      ) : (
+        " "
+      )}
       <Link to="/settings" className="font-medium text-accent">
-        Change
+        Settings
       </Link>
     </p>
   );
