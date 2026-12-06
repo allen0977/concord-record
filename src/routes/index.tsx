@@ -138,7 +138,7 @@ function Home() {
           {data.desk > 0 ? (
             <p className="mt-4 text-sm">
               <Link to="/desk" className="font-medium text-accent">
-                {data.desk} on the governor's desk
+                {data.desk} on the Governor's desk
               </Link>
             </p>
           ) : null}

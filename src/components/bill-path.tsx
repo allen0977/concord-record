@@ -8,7 +8,7 @@ export function BillPath({ entries }: { entries: { when: string; body: string; r
     <section id="path" className="mt-10 scroll-mt-6">
       <h2 className={sectionClass}>The path</h2>
       <p className="mt-2 max-w-3xl text-sm text-muted">
-        A square is the House, on the left. A triangle is the Senate, on the right. A circle is both, or the governor. Time runs down.
+        A square is the House, on the left. A triangle is the Senate, on the right. A circle is both, or the Governor. Time runs down.
       </p>
       <ol className="relative mx-auto mt-6 max-w-3xl">
         <span aria-hidden className="absolute top-1 bottom-1 left-3 w-px -translate-x-1/2 bg-ink sm:left-1/2" />

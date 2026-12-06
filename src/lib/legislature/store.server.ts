@@ -12,7 +12,7 @@ import textsRaw from "../../data/legislature/texts.json?raw";
 import rsaRaw from "../../data/legislature/rsa-chapters.json?raw";
 import { citizensCountUrl } from "./civic";
 import { readBills, readDockets, readHearings, readLookups, readMeetings, readMembers, readMeta, readRollCalls, readTexts, readTowns } from "./corpus";
-import { deskKind } from "./desk";
+import { deskExit, deskExitLabel, deskKind, type DeskExit } from "./desk";
 import { citesIn, statuteUrl } from "./statutes";
 import { addDays, chamberName, formatDay, formatRead, formatSpan, formatWhen, generalLabel, kindLabel, roomOnly, todayInConcord, weekdayLabel } from "./format";
 import { rollCalls } from "./rollcall";
@@ -343,7 +343,7 @@ export function getHome() {
     upcoming: upcoming.slice(0, 6).map(meetingCard),
     upcomingCount: upcoming.length,
     recent,
-    desk: deskList().length,
+    desk: deskRecord().pending,
     week: { span: week.span, usingLatest: week.usingLatest },
   };
 }
@@ -401,6 +401,7 @@ export function searchBills(query: BillSearch) {
       return { ...hit, excerpt: textExcerpt(body, terms, surface) };
     }),
     facets: facets(),
+    desk: deskRecord().pending,
   };
 }
 
@@ -444,24 +445,39 @@ function statuteHits(billId: string, text: string) {
   };
 }
 
-function deskList() {
-  const found: { bill: (typeof bills)[number]; kind: "signature" | "veto"; at: string }[] = [];
+const RECENT_DESK = 12;
+
+function deskRecord() {
+  const pending: { bill: (typeof bills)[number]; kind: "signature" | "veto"; at: string }[] = [];
+  const left: { bill: (typeof bills)[number]; kind: DeskExit; at: string }[] = [];
   for (const bill of bills) {
     if (!bill.titled || bill.year !== 2026) continue;
-    const state = deskKind(bill.generalCode, dockets[bill.id] ?? []);
-    if (!state) continue;
-    found.push({ bill, kind: state.kind, at: state.at });
+    const lines = dockets[bill.id] ?? [];
+    const state = deskKind(bill.generalCode, lines);
+    if (state) {
+      pending.push({ bill, kind: state.kind, at: state.at });
+      continue;
+    }
+    const exit = deskExit(bill.generalCode, lines);
+    if (exit) left.push({ bill, kind: exit.kind, at: exit.at || bill.lastAction });
   }
-  found.sort((a, b) => (b.bill.lastAction || "").localeCompare(a.bill.lastAction || "") || a.bill.number.localeCompare(b.bill.number));
-  return found.map(({ bill, kind, at }) => ({ ...billHit(bill), desk: kind, arrived: at ? formatWhen(at) : "" }));
+  pending.sort((a, b) => (b.bill.lastAction || "").localeCompare(a.bill.lastAction || "") || a.bill.number.localeCompare(b.bill.number));
+  left.sort((a, b) => b.at.localeCompare(a.at) || a.bill.number.localeCompare(b.bill.number));
+  const rows = pending.map(({ bill, kind, at }) => ({ ...billHit(bill), desk: kind, arrived: at ? formatWhen(at) : "" }));
+  return {
+    pending: pending.length,
+    waiting: rows.filter((row) => row.desk === "signature"),
+    vetoes: rows.filter((row) => row.desk === "veto"),
+    recent: left.slice(0, RECENT_DESK).map(({ bill, kind, at }) => ({
+      ...billHit(bill),
+      left: at ? `${deskExitLabel(kind)} ${formatWhen(at)}` : deskExitLabel(kind),
+    })),
+  };
 }
 
 export function getDesk() {
-  const rows = deskList();
-  return {
-    waiting: rows.filter((row) => row.desk === "signature"),
-    vetoes: rows.filter((row) => row.desk === "veto"),
-  };
+  const record = deskRecord();
+  return { waiting: record.waiting, vetoes: record.vetoes, recent: record.recent };
 }
 
 export function getStatute(chapter: string) {

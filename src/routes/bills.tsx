@@ -43,14 +43,18 @@ function BillsPage() {
             : search.moving === "ended"
               ? "Bills that ended."
               : search.moving === "waiting"
-                ? "Bills waiting on the other chamber, or on the governor."
+                ? "Bills waiting on the other chamber, or on the Governor."
                 : search.moving === "live"
                   ? "Bills still moving. Waiting is its own list."
                   : "Bills still moving, one sentence each. The switch will also show the ones that became law, or died."
         }
       >
-        <p className="mt-3 text-sm">
+        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
           <WatchingLink />
+          <Link to="/desk" className="font-medium text-accent">
+            On the Governor's desk
+            {data.desk > 0 ? <span className="font-normal text-muted"> · {data.desk}</span> : null}
+          </Link>
         </p>
       </PageIntro>
       <BillFilters key={JSON.stringify({ ...search, page: 1 })} search={search} facets={data.facets} />

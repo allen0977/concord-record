@@ -4,6 +4,12 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-05 — The desk lives with the bills
+
+Governor is capitalized, the same way House and Senate are. The footer does not get another item. The link sits under the Bills title, next to Watching, and the home page names the count only when a bill is actually waiting.
+
+An empty desk is not a blank page. It says the desk is clear, then lists the newest twelve that left: signed, or the veto was sustained or overridden. It does not become a second list of every law.
+
 ## 2026-12-05 — A cite is a door, and the desk can be empty
 
 A bill lists the RSA chapters in its wording, at most eight, and links each one to the official contents page and to the other bills that cite it. The statute text stays on the state's site. The Analysis stays in the bill. It is not pulled out.

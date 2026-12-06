@@ -165,9 +165,6 @@ export function Shell({
               <Link to="/official" className="font-medium text-accent">
                 The official record
               </Link>
-              <Link to="/desk" className="font-medium text-accent">
-                Governor's desk
-              </Link>
               <Link to="/schedule" className="font-medium text-accent">
                 Meeting schedule
               </Link>

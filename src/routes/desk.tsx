@@ -8,7 +8,7 @@ export const Route = createFileRoute("/desk")({
   loader: () => loadDesk(),
   head: () =>
     pageHead(
-      "On the governor's desk",
+      "On the Governor's desk",
       "Bills that passed both chambers and are not yet law. A veto stays here until the chamber sustains it or overrides it.",
     ),
   component: DeskPage,
@@ -20,12 +20,12 @@ function DeskPage() {
   return (
     <div>
       <PageIntro
-        kicker="The governor"
-        title="On the governor's desk"
-        lede="Passed both chambers. Not signed, and not dead. A veto stays here until the chamber votes on it."
+        kicker="The Governor"
+        title="On the Governor's desk"
+        lede="Both chambers said yes. The Governor has not had the last word. A veto stays here until the chamber votes on it."
       />
       {total === 0 ? (
-        <p className="mt-6 max-w-3xl text-muted">Nothing is waiting on a signature. The bills that got this far were signed, or the veto was sustained.</p>
+        <p className="mt-6 max-w-3xl">The desk is clear. Enjoy the quiet. It does not keep.</p>
       ) : (
         <div className="mt-8 space-y-10">
           {data.waiting.length ? (
@@ -40,7 +40,7 @@ function DeskPage() {
           {data.vetoes.length ? (
             <section>
               <h2 className={sectionClass}>Vetoed, not finished</h2>
-              <p className="mt-2 text-sm text-muted">The governor sent it back. The chamber has not sustained or overridden that veto.</p>
+              <p className="mt-2 text-sm text-muted">The Governor sent it back. The chamber has not sustained that veto, or overridden it.</p>
               <div className="mt-3">
                 <BillList bills={data.vetoes} />
               </div>
@@ -48,6 +48,15 @@ function DeskPage() {
           ) : null}
         </div>
       )}
+      {data.recent.length ? (
+        <section className="mt-10">
+          <h2 className={sectionClass}>What left lately</h2>
+          <p className="mt-2 max-w-3xl text-sm text-muted">The newest twelve. Signed, or the veto was already voted. The rest of the laws are under Bills.</p>
+          <div className="mt-3">
+            <BillList bills={data.recent} roleFor={(bill) => bill.left} />
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }
