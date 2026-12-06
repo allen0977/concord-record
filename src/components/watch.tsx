@@ -39,10 +39,6 @@ export function WatchBill({ id, action, plain }: { id: string; action: string; p
           {on ? "Stop watching" : "Watch this bill"}
         </button>
         {" · "}
-        <Link to="/watching" className="font-medium text-accent">
-          Bills you're watching
-        </Link>
-        {" · "}
         <Offsite href={SUBSCRIBE} className="font-medium text-accent">
           State's email list
         </Offsite>

@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-06 — The bill does not link to the watching list
+
+On a bill, the line is Watch this bill and the state's email list. The list of what this browser is watching stays under the title on Bills, and in the footer. Three links on the bill was the cumbersome one.
+
 ## 2026-12-06 — A committee is a morning list
 
 The committee name on a bill opens that committee. Hearings still ahead come first, then the bills whose current committee is this one and that are not yet law or dead. A hearing counts only when the bill is still assigned here. Bills that already left are a count, and the count opens the ordinary bill list. The rows are the same rows as Speak and Bills.

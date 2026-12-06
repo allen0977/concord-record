@@ -24,7 +24,7 @@ Read this before adding another thing the site should remember. Use this mechani
 | `concord-record-focus` | Settings | `{ kind: "topic", value }` or `{ kind: "chamber", value: "H" or "S" }` | The Bills item in the menu. A shared link to `/bills` does not use it. The home page names the town, and the list, under the doors. |
 | `concord-record-watching` | `WatchBill` in [src/components/watch.tsx](src/components/watch.tsx) | An object keyed by bill id. Each value is `{ action, plain }`, the docket line and the sentence at the moment they marked it. | `/watching`, through `readWatch` in [src/lib/legislature/watch.ts](src/lib/legislature/watch.ts). `loadWatched` looks the ids up. `moved` is true when today's action or sentence differs from the saved one. |
 
-The list of watched bills is a link under the title on Bills, the link next to the button on a bill, and a footer link. Bills stays underlined while that list is open. The home town and the list Bills opens on are set in Settings, linked from the footer. A searched town is not a home town until the person says so.
+The list of watched bills is a link under the title on Bills, and a footer link. It is not repeated on the bill. Bills stays underlined while that list is open. The home town and the list Bills opens on are set in Settings, linked from the footer. A searched town is not a home town until the person says so.
 
 ## Adding another one
 
