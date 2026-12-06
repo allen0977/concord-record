@@ -46,7 +46,7 @@ function BillsPage() {
                 ? "Bills waiting on the other chamber, or on the Governor."
                 : search.moving === "live"
                   ? "Bills still moving. Waiting is its own list."
-                  : "Bills still moving, one sentence each. The switch will also show the ones that became law, or died."
+                  : "Still in play. Not the ones that became law, and not the ones that died."
         }
       >
         <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
