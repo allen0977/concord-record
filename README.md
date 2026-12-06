@@ -6,7 +6,7 @@ It is not an official General Court site. The public copy is [concord-record.gro
 
 ## Read this first if you are changing the app
 
-Humans and agents should read [DECISIONS.md](DECISIONS.md) before changing behavior, [USE-CASES.md](USE-CASES.md) before changing a page or the menu, and [THIS-DEVICE.md](THIS-DEVICE.md) before remembering anything in the browser. [PHASE3.md](PHASE3.md) is the next phase, and it is not built. The decision log is why the data is JSON, why a bill has one status sentence, and why a town search does not mean "who represents this town." The use cases are who the site is for and which door they actually use. The device note is the only place a town or a watched bill is stored, and the pattern for the next thing of that kind.
+Humans and agents should read [DECISIONS.md](DECISIONS.md) before changing behavior, [USE-CASES.md](USE-CASES.md) before changing a page or the menu, and [THIS-DEVICE.md](THIS-DEVICE.md) before remembering anything in the browser. [PHASE3.md](PHASE3.md) is what comes next. The statute list and the governor's desk are in. The rest of that file is not. The decision log is why the data is JSON, why a bill has one status sentence, and why a town search does not mean "who represents this town." The use cases are who the site is for and which door they actually use. The device note is the only place a town or a watched bill is stored, and the pattern for the next thing of that kind.
 
 `AGENTS.md` is the app-builder sandbox contract (ports, preview, what not to delete). It is not the product spec. When the two disagree about the product, `DECISIONS.md` wins. When they disagree about how the sandbox runs, `AGENTS.md` wins.
 

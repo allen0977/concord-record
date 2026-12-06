@@ -72,6 +72,18 @@ export const loadBill = createServerFn({ method: "GET" })
     return getBill(data);
   });
 
+export const loadDesk = createServerFn({ method: "GET" }).handler(async () => {
+  const { getDesk } = await import("./store.server");
+  return getDesk();
+});
+
+export const loadStatute = createServerFn({ method: "GET" })
+  .validator((chapter: string) => chapter)
+  .handler(async ({ data }) => {
+    const { getStatute } = await import("./store.server");
+    return getStatute(data);
+  });
+
 export const loadSchedule = createServerFn({ method: "GET" }).handler(async () => {
   const { getSchedule } = await import("./store.server");
   return getSchedule();

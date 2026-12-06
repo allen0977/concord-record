@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BillsRouteImport } from './routes/bills'
+import { Route as DeskRouteImport } from './routes/desk'
 import { Route as HearingsRouteImport } from './routes/hearings'
 import { Route as MembersRouteImport } from './routes/members'
 import { Route as OfficialRouteImport } from './routes/official'
@@ -21,6 +22,7 @@ import { Route as WatchingRouteImport } from './routes/watching'
 import { Route as WeekRouteImport } from './routes/week'
 import { Route as BillBillIdRouteImport } from './routes/bill.$billId'
 import { Route as MemberPersonIdRouteImport } from './routes/member.$personId'
+import { Route as StatuteChapterRouteImport } from './routes/statute.$chapter'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -30,6 +32,11 @@ const IndexRoute = IndexRouteImport.update({
 const BillsRoute = BillsRouteImport.update({
   id: '/bills',
   path: '/bills',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeskRoute = DeskRouteImport.update({
+  id: '/desk',
+  path: '/desk',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HearingsRoute = HearingsRouteImport.update({
@@ -82,10 +89,16 @@ const MemberPersonIdRoute = MemberPersonIdRouteImport.update({
   path: '/member/$personId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StatuteChapterRoute = StatuteChapterRouteImport.update({
+  id: '/statute/$chapter',
+  path: '/statute/$chapter',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/bills': typeof BillsRoute
+  '/desk': typeof DeskRoute
   '/hearings': typeof HearingsRoute
   '/members': typeof MembersRoute
   '/official': typeof OfficialRoute
@@ -96,10 +109,12 @@ export interface FileRoutesByFullPath {
   '/week': typeof WeekRoute
   '/bill/$billId': typeof BillBillIdRoute
   '/member/$personId': typeof MemberPersonIdRoute
+  '/statute/$chapter': typeof StatuteChapterRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bills': typeof BillsRoute
+  '/desk': typeof DeskRoute
   '/hearings': typeof HearingsRoute
   '/members': typeof MembersRoute
   '/official': typeof OfficialRoute
@@ -110,11 +125,13 @@ export interface FileRoutesByTo {
   '/week': typeof WeekRoute
   '/bill/$billId': typeof BillBillIdRoute
   '/member/$personId': typeof MemberPersonIdRoute
+  '/statute/$chapter': typeof StatuteChapterRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/bills': typeof BillsRoute
+  '/desk': typeof DeskRoute
   '/hearings': typeof HearingsRoute
   '/members': typeof MembersRoute
   '/official': typeof OfficialRoute
@@ -125,12 +142,14 @@ export interface FileRoutesById {
   '/week': typeof WeekRoute
   '/bill/$billId': typeof BillBillIdRoute
   '/member/$personId': typeof MemberPersonIdRoute
+  '/statute/$chapter': typeof StatuteChapterRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/bills'
+    | '/desk'
     | '/hearings'
     | '/members'
     | '/official'
@@ -141,10 +160,12 @@ export interface FileRouteTypes {
     | '/week'
     | '/bill/$billId'
     | '/member/$personId'
+    | '/statute/$chapter'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/bills'
+    | '/desk'
     | '/hearings'
     | '/members'
     | '/official'
@@ -155,10 +176,12 @@ export interface FileRouteTypes {
     | '/week'
     | '/bill/$billId'
     | '/member/$personId'
+    | '/statute/$chapter'
   id:
     | '__root__'
     | '/'
     | '/bills'
+    | '/desk'
     | '/hearings'
     | '/members'
     | '/official'
@@ -169,11 +192,13 @@ export interface FileRouteTypes {
     | '/week'
     | '/bill/$billId'
     | '/member/$personId'
+    | '/statute/$chapter'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BillsRoute: typeof BillsRoute
+  DeskRoute: typeof DeskRoute
   HearingsRoute: typeof HearingsRoute
   MembersRoute: typeof MembersRoute
   OfficialRoute: typeof OfficialRoute
@@ -184,6 +209,7 @@ export interface RootRouteChildren {
   WeekRoute: typeof WeekRoute
   BillBillIdRoute: typeof BillBillIdRoute
   MemberPersonIdRoute: typeof MemberPersonIdRoute
+  StatuteChapterRoute: typeof StatuteChapterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -200,6 +226,13 @@ declare module '@tanstack/react-router' {
       path: '/bills'
       fullPath: '/bills'
       preLoaderRoute: typeof BillsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/desk': {
+      id: '/desk'
+      path: '/desk'
+      fullPath: '/desk'
+      preLoaderRoute: typeof DeskRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hearings': {
@@ -272,12 +305,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MemberPersonIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/statute/$chapter': {
+      id: '/statute/$chapter'
+      path: '/statute/$chapter'
+      fullPath: '/statute/$chapter'
+      preLoaderRoute: typeof StatuteChapterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BillsRoute: BillsRoute,
+  DeskRoute: DeskRoute,
   HearingsRoute: HearingsRoute,
   MembersRoute: MembersRoute,
   OfficialRoute: OfficialRoute,
@@ -288,6 +329,7 @@ const rootRouteChildren: RootRouteChildren = {
   WeekRoute: WeekRoute,
   BillBillIdRoute: BillBillIdRoute,
   MemberPersonIdRoute: MemberPersonIdRoute,
+  StatuteChapterRoute: StatuteChapterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

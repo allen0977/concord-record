@@ -6,6 +6,7 @@ const PAGES = [
   ["/hearings", "weekly"],
   ["/members", "weekly"],
   ["/schedule", "daily"],
+  ["/desk", "daily"],
   ["/official", "monthly"],
 ];
 

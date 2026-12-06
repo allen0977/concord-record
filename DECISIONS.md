@@ -4,6 +4,14 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-05 — A cite is a door, and the desk can be empty
+
+A bill lists the RSA chapters in its wording, at most eight, and links each one to the official contents page and to the other bills that cite it. The statute text stays on the state's site. The Analysis stays in the bill. It is not pulled out.
+
+The governor's desk is enrollment without a signature, or a veto the chamber has not voted on. A signed bill stays off even when the House posts the enrollment line later. House resolutions that merely passed are not on it. The page is allowed to say nothing is waiting.
+
+A town in the wording is the bills search. It does not get a second list.
+
 ## 2026-12-05 — Phase 3 is written down, and not started
 
 The next phase is in [PHASE3.md](PHASE3.md). Finish the 2026 wording and re-read a bill whose text changed. Show the Legislature's Analysis as the short version. Then bills that name a town, the RSA a bill would change, the governor's desk, and a committee page. No model. No mailing list of our own. No second product for members.

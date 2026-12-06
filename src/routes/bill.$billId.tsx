@@ -139,6 +139,7 @@ function BillPage() {
         links={[
           { href: "#text", label: "The text" },
           ...(bill.life === "Became law" || bill.life === "Ended" ? [] : [{ href: "#weigh-in", label: "Weigh in" }]),
+          ...(bill.statutes.shown.length ? [{ href: "#statutes", label: "Statutes" }] : []),
           { href: "#sponsors", label: "Sponsors" },
           { href: "#hearings", label: "Hearings" },
           ...(bill.namedVotes.length || bill.rollCalls.length ? [{ href: "#how-they-voted", label: "How they voted" }] : []),
@@ -177,6 +178,33 @@ function BillPage() {
           </p>
         )}
       </section>
+
+      {bill.statutes.shown.length ? (
+        <section id="statutes" className="mt-8 max-w-3xl scroll-mt-6">
+          <h2 className={sectionClass}>Statutes it cites</h2>
+          <p className="mt-2 text-sm text-muted">Chapters named in the wording. The statute itself is on the state's site.</p>
+          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
+            {bill.statutes.shown.map((statute) => (
+              <li key={statute.chapter} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3">
+                <p>
+                  {statute.url ? (
+                    <Offsite href={statute.url} className="font-medium text-accent">
+                      RSA {statute.chapter}
+                    </Offsite>
+                  ) : (
+                    <span className="font-medium">RSA {statute.chapter}</span>
+                  )}
+                  {statute.sections.length ? <span className="text-muted">:{statute.sections.join(", :")}</span> : null}
+                </p>
+                <Link to="/statute/$chapter" params={{ chapter: statute.chapter }} className="text-sm font-medium text-accent">
+                  {statute.others === 0 ? "Only this bill" : `${statute.others} other ${statute.others === 1 ? "bill" : "bills"}`}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          {bill.statutes.rest ? <p className="mt-2 text-sm text-muted">{bill.statutes.rest} more chapters are in the wording.</p> : null}
+        </section>
+      ) : null}
 
       {bill.life === "Became law" || bill.life === "Ended" ? null : (
       <section id="weigh-in" className="mt-8 max-w-3xl scroll-mt-6">

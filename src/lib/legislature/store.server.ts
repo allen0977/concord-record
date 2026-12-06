@@ -9,8 +9,11 @@ import readStatusRaw from "../../data/legislature/read-status.json?raw";
 import rollcallsRaw from "../../data/legislature/rollcalls.json?raw";
 import townsRaw from "../../data/legislature/towns.json?raw";
 import textsRaw from "../../data/legislature/texts.json?raw";
+import rsaRaw from "../../data/legislature/rsa-chapters.json?raw";
 import { citizensCountUrl } from "./civic";
 import { readBills, readDockets, readHearings, readLookups, readMeetings, readMembers, readMeta, readRollCalls, readTexts, readTowns } from "./corpus";
+import { deskKind } from "./desk";
+import { citesIn, statuteUrl } from "./statutes";
 import { addDays, chamberName, formatDay, formatRead, formatSpan, formatWhen, generalLabel, kindLabel, roomOnly, todayInConcord, weekdayLabel } from "./format";
 import { rollCalls } from "./rollcall";
 import { describeBill, hearingFactLabel, lifeLabel, readDocketLine } from "./plain";
@@ -38,6 +41,7 @@ const lookups = readLookups(lookupsRaw);
 lookups.topics.sort((a, b) => a.localeCompare(b));
 const meta = readMeta(metaRaw);
 const texts = readTexts(textsRaw);
+const rsaTitles = JSON.parse(rsaRaw) as Record<string, string>;
 const readStatus = readStatusFile(readStatusRaw);
 
 function readStatusFile(raw: string): { ok: boolean; error: string; lastSuccess: string } {
@@ -55,6 +59,17 @@ function readStatusFile(raw: string): { ok: boolean; error: string; lastSuccess:
 }
 
 const billsById = new Map(bills.map((bill) => [bill.id, bill]));
+const billsCiting = new Map<string, string[]>();
+for (const bill of bills) {
+  if (bill.year !== 2026) continue;
+  const body = texts[bill.id]?.text;
+  if (!body) continue;
+  for (const chapter of new Set(citesIn(body).map((cite) => cite.chapter))) {
+    const listed = billsCiting.get(chapter);
+    if (listed) listed.push(bill.id);
+    else billsCiting.set(chapter, [bill.id]);
+  }
+}
 const billIdByNumber = new Map<string, string>();
 const ambiguousNumbers = new Set<string>();
 for (const bill of bills) {
@@ -328,6 +343,7 @@ export function getHome() {
     upcoming: upcoming.slice(0, 6).map(meetingCard),
     upcomingCount: upcoming.length,
     recent,
+    desk: deskList().length,
     week: { span: week.span, usingLatest: week.usingLatest },
   };
 }
@@ -409,6 +425,57 @@ function facets() {
   };
 }
 
+function statuteHits(billId: string, text: string) {
+  const grouped = new Map<string, string[]>();
+  for (const cite of citesIn(text)) {
+    const sections = grouped.get(cite.chapter) ?? [];
+    if (cite.section && !sections.includes(cite.section)) sections.push(cite.section);
+    grouped.set(cite.chapter, sections);
+  }
+  const chapters = [...grouped.entries()];
+  return {
+    shown: chapters.slice(0, 8).map(([chapter, sections]) => ({
+      chapter,
+      sections: sections.slice(0, 4),
+      url: statuteUrl(chapter, rsaTitles[chapter] ?? ""),
+      others: (billsCiting.get(chapter) ?? []).filter((id) => id !== billId).length,
+    })),
+    rest: Math.max(0, chapters.length - 8),
+  };
+}
+
+function deskList() {
+  const found: { bill: (typeof bills)[number]; kind: "signature" | "veto"; at: string }[] = [];
+  for (const bill of bills) {
+    if (!bill.titled || bill.year !== 2026) continue;
+    const state = deskKind(bill.generalCode, dockets[bill.id] ?? []);
+    if (!state) continue;
+    found.push({ bill, kind: state.kind, at: state.at });
+  }
+  found.sort((a, b) => (b.bill.lastAction || "").localeCompare(a.bill.lastAction || "") || a.bill.number.localeCompare(b.bill.number));
+  return found.map(({ bill, kind, at }) => ({ ...billHit(bill), desk: kind, arrived: at ? formatWhen(at) : "" }));
+}
+
+export function getDesk() {
+  const rows = deskList();
+  return {
+    waiting: rows.filter((row) => row.desk === "signature"),
+    vetoes: rows.filter((row) => row.desk === "veto"),
+  };
+}
+
+export function getStatute(chapter: string) {
+  const key = decodeURIComponent(chapter).trim();
+  const ids = billsCiting.get(key) ?? [];
+  if (!ids.length && !rsaTitles[key]) return null;
+  const listed = ids
+    .map((id) => billsById.get(id))
+    .filter((bill): bill is NonNullable<typeof bill> => Boolean(bill && bill.titled))
+    .map(billHit)
+    .sort((a, b) => a.number.localeCompare(b.number, undefined, { numeric: true }));
+  return { chapter: key, url: statuteUrl(key, rsaTitles[key] ?? ""), bills: listed };
+}
+
 export function getBill(id: string) {
   const bill = billsById.get(id);
   if (!bill) return null;
@@ -470,6 +537,7 @@ export function getBill(id: string) {
     text: texts[bill.id]
       ? { label: texts[bill.id].label, url: texts[bill.id].url, text: texts[bill.id].text, clipped: texts[bill.id].clipped }
       : null,
+    statutes: texts[bill.id] ? statuteHits(bill.id, texts[bill.id].text) : { shown: [], rest: 0 },
     docket: history.map((entry) => ({
       when: formatWhen(entry.at),
       body: chamberName(entry.body),
