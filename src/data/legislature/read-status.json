@@ -1,6 +1,6 @@
 {
-  "lastAttempt": "2026-12-06T02:42:21Z",
-  "lastSuccess": "2026-12-05T16:18:57Z",
-  "ok": false,
-  "error": "The read did not finish, so the previous record was kept."
+  "lastAttempt": "2026-12-06T02:58:45Z",
+  "lastSuccess": "2026-12-06T02:58:19Z",
+  "ok": true,
+  "error": ""
 }
