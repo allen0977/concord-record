@@ -5,7 +5,8 @@ import { formatRead } from "@/lib/legislature/format";
 const LINKS = [
   { to: "/week", label: "This week", also: [] },
   { to: "/upcoming", label: "Speak", also: [] },
-  { to: "/bills", label: "Bills", also: ["/bill", "/watching"] },
+  { to: "/bills", label: "Bills", also: ["/bill"] },
+  { to: "/watching", label: "Watching", also: [] },
   { to: "/hearings", label: "Past hearings", also: [] },
   { to: "/members", label: "Legislators", also: ["/member"] },
 ] as const;

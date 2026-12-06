@@ -21,14 +21,10 @@ export function WatchBill({ id, action, plain }: { id: string; action: string; p
       <button type="button" onClick={toggle} className="font-medium text-accent">
         {on ? "Stop watching" : "Watch this bill"}
       </button>
-      {on ? (
-        <>
-          {" · "}
-          <Link to="/watching" className="font-medium text-accent">
-            Bills you're watching
-          </Link>
-        </>
-      ) : null}
+      {" · "}
+      <Link to="/watching" className="font-medium text-accent">
+        Bills you're watching
+      </Link>
     </p>
   );
 }

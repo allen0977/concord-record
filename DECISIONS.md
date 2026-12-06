@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-05 — The text stays first, and Watching is a menu item
+
+On a bill, the wording is the first section. "On this page" now lists it first too. Moving the wording down would hide the thing the page is for. A watched bill is stored in this browser's localStorage, under `concord-record-watching`, not in a cookie and not on a server. It survives a refresh on this device and disappears in another browser. The list lives at Watching, in the main menu and next to the button. The footer link stays.
+
 ## 2026-12-05 — One click reads many batches, still one bill at a time
 
 About a thousand 2026 bills have wording, and twenty per click was an evening of button pressing. The pause between bills stays. A hand run now does ten batches of forty, and commits after each batch so a later failure keeps what already landed. Type 25 in the run box for about a thousand. Sunday still does one batch, because a week does not add a thousand bills. The same pause is what keeps the state's site answering.

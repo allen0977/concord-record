@@ -120,13 +120,13 @@ function BillPage() {
       </header>
       <OnThisPage
         links={[
+          { href: "#text", label: "The text" },
           ...(bill.life === "Became law" || bill.life === "Ended" ? [] : [{ href: "#weigh-in", label: "Weigh in" }]),
           { href: "#sponsors", label: "Sponsors" },
           { href: "#hearings", label: "Hearings" },
           ...(bill.namedVotes.length || bill.rollCalls.length ? [{ href: "#how-they-voted", label: "How they voted" }] : []),
           ...(path.length >= 2 ? [{ href: "#path", label: "The path" }] : []),
           ...(bill.docket.length ? [{ href: "#docket", label: "Docket" }] : []),
-          { href: "#text", label: "The text" },
         ]}
       />
 
