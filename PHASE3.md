@@ -4,7 +4,7 @@ The site can already be read. What is built from this phase: a bill lists the RS
 
 ## Done in this phase
 
-**The statute a bill would change.** Cites are read from the wording. Each chapter links to the official contents page, and to the other bills this session that name it. The statutes themselves are not copied.
+**The statute a bill would change.** Cites are read from the wording. Each chapter shows the name from the state's table of contents, links to the official contents page, and lists the other bills this session that name it. The statutes themselves are not copied.
 
 **On the Governor's desk.** A bill is listed when it has been enrolled and not yet signed, or vetoed and not yet sustained or overridden. A signature, including one posted before a late enrollment line, takes it off. When nothing is waiting, the page says so and shows the newest bills that left. The link is on Bills, next to Watching. The home page names the count only when it is not zero.
 

@@ -12,7 +12,7 @@ export const Route = createFileRoute("/statute/$chapter")({
   },
   head: ({ loaderData }) =>
     pageHead(
-      loaderData ? `RSA ${loaderData.chapter}` : "Statute",
+      loaderData ? (loaderData.name ? `RSA ${loaderData.chapter}, ${loaderData.name}` : `RSA ${loaderData.chapter}`) : "Statute",
       loaderData
         ? `Bills in this session that cite RSA ${loaderData.chapter}. The statute itself stays on the state's site.`
         : "That statute is not cited in this session.",
@@ -33,8 +33,8 @@ function StatutePage() {
   return (
     <div>
       <PageIntro
-        kicker="Revised statutes"
-        title={`RSA ${statute.chapter}`}
+        kicker={statute.name ? `RSA ${statute.chapter}` : "Revised statutes"}
+        title={statute.name || `RSA ${statute.chapter}`}
         lede={
           statute.bills.length
             ? `${statute.bills.length} ${statute.bills.length === 1 ? "bill cites" : "bills cite"} this chapter. The statute did not move in with them.`

@@ -136,6 +136,7 @@ function BillPage() {
         links={[
           { href: "#text", label: "The text" },
           ...(bill.life === "Became law" || bill.life === "Ended" ? [] : [{ href: "#weigh-in", label: "Weigh in" }]),
+          ...(bill.fiscal ? [{ href: "#estimate", label: "The estimate" }] : []),
           ...(bill.statutes.shown.length ? [{ href: "#statutes", label: "Statutes cited" }] : []),
           { href: "#sponsors", label: "Sponsors" },
           { href: "#hearings", label: "Hearings" },
@@ -176,6 +177,34 @@ function BillPage() {
         )}
       </section>
 
+      {bill.fiscal ? (
+        <section id="estimate" className="mt-8 max-w-3xl scroll-mt-6">
+          <h2 className={sectionClass}>The state's estimate</h2>
+          <p className="mt-2 text-sm text-muted">
+            {bill.fiscal.version
+              ? `The Legislative Budget Assistant wrote this for the bill ${bill.fiscal.version}.`
+              : "The Legislative Budget Assistant wrote this. The note does not say which version."}{" "}
+            A cost is not a check. A later amendment can change the number.
+          </p>
+          {bill.fiscal.unfunded ? <p className="mt-2 text-sm">This bill does not provide funding.</p> : null}
+          {bill.fiscal.none ? <p className="mt-2 text-sm">The note says this bill has no fiscal impact.</p> : null}
+          {bill.fiscal.lines.length ? (
+            <dl className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
+              {bill.fiscal.lines.map((line) => (
+                <div key={`${line.who}-${line.kind}`} className="grid gap-1 px-4 py-3 sm:grid-cols-[11rem_1fr] sm:gap-4">
+                  <dt className="text-sm text-muted">
+                    {line.who} {line.kind.toLowerCase()}
+                  </dt>
+                  <dd>{line.value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : bill.fiscal.none ? null : (
+            <p className="mt-2 text-sm text-muted">The table did not read cleanly. It is in the wording.</p>
+          )}
+        </section>
+      ) : null}
+
       {bill.statutes.shown.length ? (
         <section id="statutes" className="mt-8 max-w-3xl scroll-mt-6">
           <h2 className={sectionClass}>Statutes cited</h2>
@@ -192,6 +221,7 @@ function BillPage() {
                     <span className="font-medium">RSA {statute.chapter}</span>
                   )}
                   {statute.sections.length ? <span className="text-muted">:{statute.sections.join(", :")}</span> : null}
+                  {statute.name ? <span className="mt-1 block text-sm font-normal text-muted">{statute.name}</span> : null}
                 </p>
                 <Link to="/statute/$chapter" params={{ chapter: statute.chapter }} className="text-sm font-medium text-accent">
                   {statute.others === 0 ? "Only this bill" : `${statute.others} other ${statute.others === 1 ? "bill" : "bills"}`}

@@ -12,7 +12,7 @@ They arrive with one question. The home page is the only place that teaches the 
 
 **They care about a subject, not a number.** They choose Education, or Housing, on the home page. On a phone that list comes before the session ring, so they do not have to pass the chart to reach it. The list is bills still moving. They open two or three, read the sentence, and leave. They do not start on Past hearings or on the board calendar.
 
-**They want the words.** On a bill, The text is the wording the state published, not a summary. The official copy is linked beside it. A search for a phrase inside that wording finds the bill, and the row quotes the line. The 2026 session is the one in this record. An earlier session still sends you to the state's page.
+**They want the words.** On a bill, The text is the wording the state published, not a summary. The official copy is linked beside it. A search for a phrase inside that wording finds the bill, and the row quotes the line. A chapter the bill cites shows its name, and the state's page still has the text. If the wording includes a fiscal note, **The state's estimate** shows cost, revenue, and appropriation as separate lines. A cost is not a check. A bill with no note does not get a zero. The 2026 session is the one in this record. An earlier session still sends you to the state's page.
 
 **They heard which committee, and when.** Someone says "Education, Thursday." The committee name on a bill opens that committee. Hearings still ahead are first. The bills that have not left are under that. Who sits in the chairs is a link to the state's page, not a list copied here. Bills that already left are a count, and that count opens the ordinary bill list. The committee is not in the top menu.
 

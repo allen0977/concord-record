@@ -10,10 +10,12 @@ import rollcallsRaw from "../../data/legislature/rollcalls.json?raw";
 import townsRaw from "../../data/legislature/towns.json?raw";
 import textsRaw from "../../data/legislature/texts.json?raw";
 import rsaRaw from "../../data/legislature/rsa-chapters.json?raw";
+import rsaNamesRaw from "../../data/legislature/rsa-names.json?raw";
 import { citizensCountUrl } from "./civic";
 import { readBills, readDockets, readHearings, readLookups, readMeetings, readMembers, readMeta, readRollCalls, readTexts, readTowns } from "./corpus";
 import { deskExit, deskExitLabel, deskKind, type DeskExit } from "./desk";
 import { citesIn, statuteUrl } from "./statutes";
+import { fiscalNote } from "./fiscal";
 import { addDays, chamberName, formatDay, formatRead, formatSpan, formatWhen, generalLabel, kindLabel, roomOnly, todayInConcord, weekdayLabel } from "./format";
 import { rollCalls } from "./rollcall";
 import { describeBill, hearingFactLabel, lifeLabel, readDocketLine } from "./plain";
@@ -42,6 +44,7 @@ lookups.topics.sort((a, b) => a.localeCompare(b));
 const meta = readMeta(metaRaw);
 const texts = readTexts(textsRaw);
 const rsaTitles = JSON.parse(rsaRaw) as Record<string, string>;
+const rsaNames = JSON.parse(rsaNamesRaw) as Record<string, string>;
 const readStatus = readStatusFile(readStatusRaw);
 
 function readStatusFile(raw: string): { ok: boolean; error: string; lastSuccess: string } {
@@ -437,6 +440,7 @@ function statuteHits(billId: string, text: string) {
   return {
     shown: chapters.slice(0, 8).map(([chapter, sections]) => ({
       chapter,
+      name: rsaNames[chapter] ?? "",
       sections: sections.slice(0, 4),
       url: statuteUrl(chapter, rsaTitles[chapter] ?? ""),
       others: (billsCiting.get(chapter) ?? []).filter((id) => id !== billId).length,
@@ -489,7 +493,7 @@ export function getStatute(chapter: string) {
     .filter((bill): bill is NonNullable<typeof bill> => Boolean(bill && bill.titled))
     .map(billHit)
     .sort((a, b) => a.number.localeCompare(b.number, undefined, { numeric: true }));
-  return { chapter: key, url: statuteUrl(key, rsaTitles[key] ?? ""), bills: listed };
+  return { chapter: key, name: rsaNames[key] ?? "", url: statuteUrl(key, rsaTitles[key] ?? ""), bills: listed };
 }
 
 export function getCommittee(code: string) {
@@ -610,6 +614,7 @@ export function getBill(id: string) {
       ? { label: texts[bill.id].label, url: texts[bill.id].url, text: texts[bill.id].text, clipped: texts[bill.id].clipped }
       : null,
     statutes: texts[bill.id] ? statuteHits(bill.id, texts[bill.id].text) : { shown: [], rest: 0 },
+    fiscal: texts[bill.id] ? fiscalNote(texts[bill.id].text) : null,
     docket: history.map((entry) => ({
       when: formatWhen(entry.at),
       body: chamberName(entry.body),

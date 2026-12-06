@@ -4,6 +4,12 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-06 — A chapter has a name, and a cost is not a check
+
+A cited statute shows the name from the state's table of contents, read on this date. RSA 189 is a number. "School boards, superintendents, teachers, and truant officers" is the chapter. The official page is still the text.
+
+A fiscal note is shown only when the wording contains one. It is the Legislative Budget Assistant's table, not a price we picked out of the bill. Cost, revenue, and appropriation stay on separate lines. Indeterminable stays indeterminable. A note that says there is no impact says that. A table that does not read cleanly is left in the wording, and the page says so. No dollar is put on a bill that has no note.
+
 ## 2026-12-06 — The bill does not link to the watching list
 
 On a bill, the line is Watch this bill and the state's email list. The list of what this browser is watching stays under the title on Bills, and in the footer. Three links on the bill was the cumbersome one.
