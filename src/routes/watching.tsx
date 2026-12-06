@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { BillNumber, PageIntro, lifeClass, sectionClass } from "@/components/shell";
+import { BillNumber, Offsite, PageIntro, lifeClass, sectionClass } from "@/components/shell";
 import { loadWatched } from "@/lib/legislature/api";
+import { SUBSCRIBE } from "@/lib/legislature/civic";
 import { moved, readWatch, writeWatch, type WatchMark } from "@/lib/legislature/watch";
 import { privateHead } from "@/lib/legislature/page-head";
 
@@ -56,6 +57,13 @@ function WatchingPage() {
         title="Bills you're watching."
         lede="Marked on this device. When the docket moves, it shows up here. No account, and no email."
       />
+      <p className="mb-6 max-w-3xl text-sm text-muted">
+        This is not the General Court's list.{" "}
+        <Offsite href={SUBSCRIBE} className="font-medium text-accent">
+          That one emails you
+        </Offsite>
+        , and it asks you to sign in over there.
+      </p>
       {!ready ? (
         <p className="text-muted">Looking up the ones you marked.</p>
       ) : listed.length === 0 ? (

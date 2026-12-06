@@ -7,7 +7,7 @@ import { YourTown } from "@/components/your-town";
 import { AddToCalendar } from "@/components/calendar";
 import { WatchBill } from "@/components/watch";
 import { loadBill } from "@/lib/legislature/api";
-import { CHAPTERED, CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN, SUBSCRIBE, VOTING_RECORDS } from "@/lib/legislature/civic";
+import { CHAPTERED, CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN, VOTING_RECORDS } from "@/lib/legislature/civic";
 import { billPath } from "@/lib/legislature/path";
 import { clipWords, pageHead } from "@/lib/legislature/page-head";
 import { keyFor, splitOfficial, type Code } from "@/lib/legislature/shorthand";
@@ -116,9 +116,6 @@ function BillPage() {
         <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-4 text-sm font-medium">
           <Offsite href={bill.officialUrl} className="text-accent">
             Official bill status
-          </Offsite>
-          <Offsite href={SUBSCRIBE} className="text-accent">
-            Subscribe
           </Offsite>
           <Offsite href={VOTING_RECORDS} className="text-accent">
             Voting records

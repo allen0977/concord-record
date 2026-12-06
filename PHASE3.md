@@ -16,4 +16,4 @@ A town named in a bill is already a bills search. The search box reads the wordi
 
 ## Still later
 
-Finish the 2026 wording, and re-read a bill whose text changed. A committee page. The state's bill-subscription link next to Watch. No model. No mailing list of our own. Wording from 2025 comes after this session is caught up.
+Finish the 2026 wording, and re-read a bill whose text changed. A committee page. No model. No mailing list of our own. Wording from 2025 comes after this session is caught up.

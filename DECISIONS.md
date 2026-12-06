@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-06 — Watch is not the state's list
+
+Watch stays on this device. Beside it, on the bill, is the General Court's own bill list, labeled as their email. It asks the person to sign in over there. The page cannot open that form on one bill. The bare word Subscribe is gone from the row of official links, so the two are not mistaken for each other.
+
 ## 2026-12-05 — The desk lives with the bills
 
 Governor is capitalized, the same way House and Senate are. The footer does not get another item. The link sits under the Bills title, next to Watching, and the home page names the count only when a bill is actually waiting.
