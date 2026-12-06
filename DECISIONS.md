@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-05 — Phase 3 is written down, and not started
+
+The next phase is in [PHASE3.md](PHASE3.md). Finish the 2026 wording and re-read a bill whose text changed. Show the Legislature's Analysis as the short version. Then bills that name a town, the RSA a bill would change, the governor's desk, and a committee page. No model. No mailing list of our own. No second product for members.
+
 ## 2026-12-05 — Crawlers follow the General Court file
 
 `https://gc.nh.gov/robots.txt` turns away AhrefsBot and asks every other crawler to wait 11 seconds. It names no AI crawler. This site does the same. Settings and Watching stay disallowed because they are not public records. The sitemap stays. Public law is left readable.
