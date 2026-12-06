@@ -29,7 +29,7 @@ Google and other crawlers only send people here if the host allows indexing. The
 
 Each public page has its own title and description. A bill's title is the number and the official title. Settings and Watching send `noindex`, because they are empty for a crawler.
 
-`/robots.txt` allows the public pages and points at `/sitemap.xml`. The sitemap lists the section pages, every bill, and every legislator. `/llms.txt` is a short map for an agent: what the site is, and the shape of a bill address. Do not hide the wording of a bill behind a click. The sentence and the text have to be in the first HTML.
+`/robots.txt` follows the General Court file: AhrefsBot is turned away, and every other crawler is asked to wait 11 seconds. Settings and Watching are also left out, because they are empty for a crawler. The file points at `/sitemap.xml`, which lists the section pages, every bill, and every legislator. `/llms.txt` is a short map for an agent: what the site is, and the shape of a bill address. Do not hide the wording of a bill behind a click. The sentence and the text have to be in the first HTML.
 
 ## Where the product code is
 

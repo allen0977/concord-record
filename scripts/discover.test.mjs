@@ -5,6 +5,8 @@ import { discoverBody, llmsTxt, robotsTxt, sitemapXml } from "./discover.mjs";
 describe("discover", () => {
   it("points robots at the sitemap and keeps personal pages out", () => {
     const text = robotsTxt("https://example.test");
+    assert.match(text, /User-agent: AhrefsBot/);
+    assert.match(text, /Crawl-delay: 11/);
     assert.match(text, /Allow: \//);
     assert.match(text, /Disallow: \/settings/);
     assert.match(text, /Disallow: \/watching/);

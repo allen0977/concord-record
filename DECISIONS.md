@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-05 — Crawlers follow the General Court file
+
+`https://gc.nh.gov/robots.txt` turns away AhrefsBot and asks every other crawler to wait 11 seconds. It names no AI crawler. This site does the same. Settings and Watching stay disallowed because they are not public records. The sitemap stays. Public law is left readable.
+
 ## 2026-12-05 — The pages say what they are, and the host decides who may index them
 
 A search engine will not send anyone here while the host sends `noindex`. That header wins over a page that asks to be indexed. The pages still carry a title, a description, and a legislation or person description a crawler can read. `/sitemap.xml` lists the public addresses. `/llms.txt` is the short map for an agent. Settings and Watching stay out of both, because they are empty until this browser has something in them. Training crawlers are allowed. The text is public law.

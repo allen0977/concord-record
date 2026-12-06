@@ -32,10 +32,14 @@ export function originFromHost(host, proto) {
 export function robotsTxt(origin) {
   const sitemap = origin ? `${origin}/sitemap.xml` : "/sitemap.xml";
   return [
+    "User-agent: AhrefsBot",
+    "Disallow: /",
+    "",
     "User-agent: *",
     "Allow: /",
     "Disallow: /settings",
     "Disallow: /watching",
+    "Crawl-delay: 11",
     "",
     `Sitemap: ${sitemap}`,
     "",
