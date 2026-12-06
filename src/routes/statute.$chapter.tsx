@@ -37,7 +37,7 @@ function StatutePage() {
         title={`RSA ${statute.chapter}`}
         lede={
           statute.bills.length
-            ? `${statute.bills.length} ${statute.bills.length === 1 ? "bill cites" : "bills cite"} this chapter. The wording of the statute stays on the state's site.`
+            ? `${statute.bills.length} ${statute.bills.length === 1 ? "bill cites" : "bills cite"} this chapter. The statute did not move in with them.`
             : "No bill in this reading cites this chapter."
         }
       />
