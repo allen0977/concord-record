@@ -14,7 +14,7 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: APP_NAME },
-      { name: "description", content: "A readable archive of New Hampshire House and Senate bills, hearings, and schedules." },
+      { name: "description", content: "A readable archive of the New Hampshire House and Senate. Bills, hearings, and who represents your town. Not an official General Court site." },
       { name: "theme-color", content: "#f3f0e8" },
     ],
     links: [

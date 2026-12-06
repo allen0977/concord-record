@@ -23,6 +23,14 @@ The dev server listens on port 8080. `npm run typecheck` and `npm test` should p
 
 `npm run build` also runs a database migration helper from the app template. This product does not use that database. Do not start storing bills there.
 
+## Finding the site
+
+Google and other crawlers only send people here if the host allows indexing. The current public host sends `X-Robots-Tag: noindex`, which overrides anything in the page. A host that does not send that header can be indexed. The pages are already written for that host.
+
+Each public page has its own title and description. A bill's title is the number and the official title. Settings and Watching send `noindex`, because they are empty for a crawler.
+
+`/robots.txt` allows the public pages and points at `/sitemap.xml`. The sitemap lists the section pages, every bill, and every legislator. `/llms.txt` is a short map for an agent: what the site is, and the shape of a bill address. Do not hide the wording of a bill behind a click. The sentence and the text have to be in the first HTML.
+
 ## Where the product code is
 
 | Path | What it is |

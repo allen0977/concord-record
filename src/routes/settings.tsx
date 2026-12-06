@@ -3,10 +3,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Field, PageIntro, controlClass } from "@/components/shell";
 import { loadPreferences } from "@/lib/legislature/api";
 import { readFocus, readHomeTown, writeFocus, writeHomeTown, type Focus } from "@/lib/legislature/device";
+import { privateHead } from "@/lib/legislature/page-head";
 
 export const Route = createFileRoute("/settings")({
   loader: () => loadPreferences(),
-  head: () => ({ meta: [{ title: "Settings · Concord Record" }] }),
+  head: () => privateHead("Settings"),
   component: SettingsPage,
 });
 

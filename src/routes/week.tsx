@@ -3,10 +3,11 @@ import { BillList } from "@/components/bill-row";
 import { WeekFigure } from "@/components/figures";
 import { OnThisPage, PageIntro, sectionClass } from "@/components/shell";
 import { loadWeek } from "@/lib/legislature/api";
+import { pageHead } from "@/lib/legislature/page-head";
 
 export const Route = createFileRoute("/week")({
   loader: () => loadWeek(),
-  head: () => ({ meta: [{ title: "This week · Concord Record" }] }),
+  head: () => pageHead("This week", "What the New Hampshire House and Senate did in the last seven days. Signed, vetoed, and ended bills are listed first."),
   component: WeekPage,
 });
 

@@ -6,6 +6,7 @@ import { Offsite, Field, MailLink, OnThisPage, PageIntro, PageWord, Pager, Phone
 import { loadMembers } from "@/lib/legislature/api";
 import { CITIZENS_TOWN } from "@/lib/legislature/civic";
 import { asQuery, searchAction, stringifySearch } from "@/lib/legislature/query";
+import { pageHead } from "@/lib/legislature/page-head";
 
 const pageLink = pageLinkClass;
 const pageNext = pageNextClass;
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/members")({
   }),
   loaderDeps: ({ search }) => search,
   loader: ({ deps }) => loadMembers({ data: deps }),
-  head: () => ({ meta: [{ title: "Legislators · Concord Record" }] }),
+  head: () => pageHead("Legislators", "New Hampshire senators and representatives. Search a name, a town, or a district."),
   component: MembersPage,
 });
 

@@ -9,7 +9,9 @@ import { WatchBill } from "@/components/watch";
 import { loadBill } from "@/lib/legislature/api";
 import { CHAPTERED, CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN, SUBSCRIBE, VOTING_RECORDS } from "@/lib/legislature/civic";
 import { billPath } from "@/lib/legislature/path";
+import { clipWords, pageHead } from "@/lib/legislature/page-head";
 import { keyFor, splitOfficial, type Code } from "@/lib/legislature/shorthand";
+import { JsonLd } from "@/components/json-ld";
 
 export const Route = createFileRoute("/bill/$billId")({
   loader: async ({ params }) => {
@@ -17,9 +19,13 @@ export const Route = createFileRoute("/bill/$billId")({
     if (!bill) throw notFound();
     return bill;
   },
-  head: ({ loaderData }) => ({
-    meta: [{ title: loaderData ? `${loaderData.number} · Concord Record` : "Bill · Concord Record" }],
-  }),
+  head: ({ loaderData }) =>
+    loaderData
+      ? pageHead(
+          loaderData.title ? `${loaderData.number}: ${clipWords(loaderData.title, 80)}` : loaderData.number,
+          loaderData.plain || `${loaderData.number}, in the New Hampshire General Court.`,
+        )
+      : pageHead("Bill", "That bill is not in this record."),
   notFoundComponent: () => (
     <div>
       <h1 className="font-serif text-3xl font-medium">That bill is not in the record.</h1>
@@ -37,6 +43,17 @@ function BillPage() {
 
   return (
     <article>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Legislation",
+          legislationIdentifier: bill.number,
+          name: bill.title,
+          abstract: bill.plain,
+          legislationJurisdiction: "US-NH",
+          isPartOf: `New Hampshire General Court, ${bill.year}`,
+        }}
+      />
       <header className="lead rounded-md border-2 border-ink px-4 py-5 sm:px-6">
         <div className="flex items-start justify-between gap-4">
           <p className="text-sm text-muted">

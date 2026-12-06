@@ -19,9 +19,10 @@ import {
   VOTING_RECORDS,
   WHO_IS_MY_SENATOR,
 } from "@/lib/legislature/civic";
+import { pageHead } from "@/lib/legislature/page-head";
 
 export const Route = createFileRoute("/official")({
-  head: () => ({ meta: [{ title: "The official record · Concord Record" }] }),
+  head: () => pageHead("The official record", "Links to the New Hampshire General Court for the calendar, the statutes, the journals, and testimony. This site is not that site."),
   component: OfficialPage,
 });
 

@@ -3,6 +3,7 @@ import { ShareBar } from "@/components/figures";
 import { Field, PageIntro, PageWord, Pager, SearchMark, buttonClass, controlClass, pageLinkClass, pageNextClass } from "@/components/shell";
 import { SessionRow } from "@/components/session-row";
 import { loadHearings } from "@/lib/legislature/api";
+import { pageHead } from "@/lib/legislature/page-head";
 import type { HearingSearch } from "@/lib/legislature/types";
 import { asQuery, searchAction, stringifySearch } from "@/lib/legislature/query";
 
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/hearings")({
   }),
   loaderDeps: ({ search }) => search,
   loader: ({ deps }) => loadHearings({ data: deps }),
-  head: () => ({ meta: [{ title: "Past hearings · Concord Record" }] }),
+  head: () => pageHead("Past hearings", "Hearings that already happened. They stay here after the official calendar moves on."),
   component: HearingsPage,
 });
 

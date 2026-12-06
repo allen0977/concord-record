@@ -3,13 +3,20 @@ import { BillList } from "@/components/bill-row";
 import { AddToCalendar } from "@/components/calendar";
 import { SessionRing } from "@/components/figures";
 import { ExternalMark, Field, OnThisPage, PageIntro, PersonMark, SearchMark, SpeakMark, WeekMark, buttonClass, controlClass, sectionClass } from "@/components/shell";
+import { JsonLd } from "@/components/json-ld";
 import { ForYou } from "@/components/preferences";
 import { loadHome } from "@/lib/legislature/api";
+import { pageHead } from "@/lib/legislature/page-head";
 import { CITIZENS_TOWN } from "@/lib/legislature/civic";
 import { searchAction } from "@/lib/legislature/query";
 
 export const Route = createFileRoute("/")({
   loader: () => loadHome(),
+  head: () =>
+    pageHead(
+      "Concord Record",
+      "What the New Hampshire House and Senate are meeting about. Bills, hearings, and who represents your town. Not an official General Court site.",
+    ),
   component: Home,
 });
 
@@ -18,6 +25,14 @@ function Home() {
 
   return (
     <div>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Concord Record",
+          description: "A readable archive of the New Hampshire House and Senate. Not an official General Court site.",
+        }}
+      />
       <PageIntro
         title="What they are meeting about, without the scavenger hunt."
         lede="The official site keeps about a week, then the scavenger hunt begins. The rest of the session is here."

@@ -2,10 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Offsite, OnThisPage, PageIntro, sectionClass } from "@/components/shell";
 import { AddToCalendar } from "@/components/calendar";
 import { loadSchedule } from "@/lib/legislature/api";
+import { pageHead } from "@/lib/legislature/page-head";
 
 export const Route = createFileRoute("/schedule")({
   loader: () => loadSchedule(),
-  head: () => ({ meta: [{ title: "Schedule · Concord Record" }] }),
+  head: () => pageHead("Meeting schedule", "Boards and commissions on the General Court calendar. Not the hearing where you testify on a bill."),
   component: SchedulePage,
 });
 

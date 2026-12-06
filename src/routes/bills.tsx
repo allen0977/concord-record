@@ -4,6 +4,7 @@ import { BillList } from "@/components/bill-row";
 import { Field, PageIntro, PageWord, Pager, SearchMark, buttonClass, controlClass, pageLinkClass, pageNextClass } from "@/components/shell";
 import { WatchingLink } from "@/components/watch";
 import { loadBills } from "@/lib/legislature/api";
+import { pageHead } from "@/lib/legislature/page-head";
 import type { BillSearch } from "@/lib/legislature/types";
 import { asQuery, searchAction } from "@/lib/legislature/query";
 
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/bills")({
   }),
   loaderDeps: ({ search }) => search,
   loader: ({ deps }) => loadBills({ data: deps }),
-  head: () => ({ meta: [{ title: "Bills · Concord Record" }] }),
+  head: () => pageHead("Bills", "New Hampshire bills still moving, one sentence each. Search a number, a topic, or a sponsor."),
   component: BillsPage,
 });
 

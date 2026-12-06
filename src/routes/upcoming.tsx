@@ -4,11 +4,12 @@ import { AddToCalendar } from "@/components/calendar";
 import { DayStrip } from "@/components/figures";
 import { Offsite, OnThisPage, PageIntro, sectionClass } from "@/components/shell";
 import { loadUpcoming } from "@/lib/legislature/api";
+import { pageHead } from "@/lib/legislature/page-head";
 import { CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN } from "@/lib/legislature/civic";
 
 export const Route = createFileRoute("/upcoming")({
   loader: () => loadUpcoming(),
-  head: () => ({ meta: [{ title: "Speak · Concord Record" }] }),
+  head: () => pageHead("Speak", "Hearings you can still attend. A public hearing is where you testify. An executive session is where the committee votes."),
   component: UpcomingPage,
 });
 

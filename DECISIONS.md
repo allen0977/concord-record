@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-05 — The pages say what they are, and the host decides who may index them
+
+A search engine will not send anyone here while the host sends `noindex`. That header wins over a page that asks to be indexed. The pages still carry a title, a description, and a legislation or person description a crawler can read. `/sitemap.xml` lists the public addresses. `/llms.txt` is the short map for an agent. Settings and Watching stay out of both, because they are empty until this browser has something in them. Training crawlers are allowed. The text is public law.
+
 ## 2026-12-05 — A home town and a list, on this device
 
 Settings holds two facts, both in `localStorage`. A home town is chosen on purpose, and a bill uses it instead of the last town someone searched. Bills in the menu opens on one topic or one chamber. A link to `/bills` stays the public list, so a shared address does not become personal. The home page says what was chosen, under For you. There is still no account. The keys are in [THIS-DEVICE.md](THIS-DEVICE.md).

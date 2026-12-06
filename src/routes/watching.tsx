@@ -3,9 +3,10 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { BillNumber, PageIntro, lifeClass, sectionClass } from "@/components/shell";
 import { loadWatched } from "@/lib/legislature/api";
 import { moved, readWatch, writeWatch, type WatchMark } from "@/lib/legislature/watch";
+import { privateHead } from "@/lib/legislature/page-head";
 
 export const Route = createFileRoute("/watching")({
-  head: () => ({ meta: [{ title: "Watching · Concord Record" }] }),
+  head: () => privateHead("Watching"),
   component: WatchingPage,
 });
 

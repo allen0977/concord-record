@@ -4,7 +4,9 @@ import { MemberVotes } from "@/components/votes";
 import { ShareBar } from "@/components/figures";
 import { CopyLink, MailLink, Offsite, OnThisPage, PhoneLink, SideMark, StaffLine, sectionClass } from "@/components/shell";
 import { loadMember } from "@/lib/legislature/api";
+import { pageHead } from "@/lib/legislature/page-head";
 import { stringifySearch } from "@/lib/legislature/query";
+import { JsonLd } from "@/components/json-ld";
 
 export const Route = createFileRoute("/member/$personId")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -15,9 +17,13 @@ export const Route = createFileRoute("/member/$personId")({
     if (!member) throw notFound();
     return member;
   },
-  head: ({ loaderData }) => ({
-    meta: [{ title: loaderData ? `${loaderData.name} · Concord Record` : "Member · Concord Record" }],
-  }),
+  head: ({ loaderData }) =>
+    loaderData
+      ? pageHead(
+          loaderData.name,
+          `${loaderData.name}, ${loaderData.chamber}${loaderData.district ? `, district ${loaderData.district}` : ""}. Bills they filed, and votes on the record.`,
+        )
+      : pageHead("Legislator", "That person is not on the current roster."),
   notFoundComponent: () => (
     <div>
       <h1 className="font-serif text-3xl font-medium">That member is not on the current roster.</h1>
@@ -55,6 +61,14 @@ function MemberPage() {
 
   return (
     <article>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: member.name,
+          jobTitle: member.chamber === "Senate" ? "New Hampshire State Senator" : "New Hampshire State Representative",
+        }}
+      />
       <header className="lead rounded-md border-2 border-ink px-4 py-5 sm:px-6">
         <div className="flex items-center justify-between gap-4">
           <h1 className="flex flex-wrap items-center gap-x-3 gap-y-2 font-serif text-4xl font-medium tracking-tight">
