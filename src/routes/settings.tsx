@@ -65,7 +65,7 @@ function SettingsPage() {
               ))}
             </select>
           </Field>
-          <p className="-mt-2 text-sm text-muted">A bill uses this instead of the last town you searched. The search on Legislators can set it too.</p>
+          <p className="-mt-2 text-sm text-muted">Shown on a bill, with who represents you. You can also choose it from a town on Legislators.</p>
           <Field label="Bills open on">
             <select
               value={focus}
