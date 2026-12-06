@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-05 — One click reads many batches, still one bill at a time
+
+About a thousand 2026 bills have wording, and twenty per click was an evening of button pressing. The pause between bills stays. A hand run now does ten batches of forty, and commits after each batch so a later failure keeps what already landed. Type 25 in the run box for about a thousand. Sunday still does one batch, because a week does not add a thousand bills. The same pause is what keeps the state's site answering.
+
 ## 2026-12-05 — Do not commit a skip file that was not written
 
 A wording run that stores text and skips nothing has no `text-skipped.json`. `git add` of a missing path fails the job, which is what happened after the first 20 bills were read. The workflow adds that file only when it exists. Those 20 bills were not pushed, so the next run reads them again.

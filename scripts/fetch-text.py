@@ -2,7 +2,8 @@
 """Read the published wording of 2026 bills we do not already have.
 
 One bill at a time. A bill already in texts.json is not asked again.
-A run stops after a small batch, or as soon as the state's site stops answering.
+One call asks for at most 40. The workflow repeats that and commits each batch.
+It stops as soon as the state's site stops answering.
 """
 
 from __future__ import annotations
@@ -21,7 +22,7 @@ OUT = ROOT / "src" / "data" / "legislature" / "texts.json"
 SKIPPED = ROOT / "data" / "raw" / "text-skipped.json"
 BASE = "https://gc.nh.gov/bill_status/legacy/bs2016/"
 LIMIT = 100_000
-BATCH = 20
+BATCH = 40
 PAUSE = 4.0
 GAP = 2.0
 
@@ -117,7 +118,7 @@ def read_one(bill: dict) -> tuple[dict | None, str]:
     return {"label": label, "url": url, "text": text[:LIMIT], "clipped": clipped}, "ok"
 
 
-def main() -> None:
+def main() -> int:
     parser = argparse.ArgumentParser(description="Read new 2026 bill wording, slowly.")
     parser.add_argument("--limit", type=int, default=BATCH, help=f"How many new bills to ask for. Capped at {BATCH}.")
     args = parser.parse_args()
@@ -133,15 +134,19 @@ def main() -> None:
     pending = [bill for bill in bills if bill["id"] not in have and bill["id"] not in skipped]
     batch = pending[:limit]
     print(f"{len(have)} already stored, {len(skipped)} had no text, {len(pending)} new. Asking for {len(batch)}.", flush=True)
+    if not batch:
+        return 3
 
     kept = 0
     misses = 0
+    stopped = False
     for index, bill in enumerate(batch):
         if index:
             time.sleep(PAUSE)
         payload, reason = read_one(bill)
         if reason == "down":
             print(f"{bill.get('number', bill['id'])} did not answer. Stopping so we do not keep asking.", flush=True)
+            stopped = True
             break
         if reason == "miss":
             skipped[bill["id"]] = "no published text"
@@ -155,7 +160,8 @@ def main() -> None:
         print(f"{bill.get('number', bill['id'])} stored ({payload['label']}).", flush=True)
 
     print(f"stored {kept}, skipped {misses}, {len(have)} in the file.", flush=True)
+    return 2 if stopped else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
