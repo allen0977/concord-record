@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import sys
 import time
 import urllib.parse
@@ -26,7 +27,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = Path(os.environ["CONCORD_OUT"]) if os.environ.get("CONCORD_OUT") else ROOT / "src" / "data" / "legislature"
+LIVE = ROOT / "src" / "data" / "legislature"
+OUT = Path(os.environ["CONCORD_OUT"]) if os.environ.get("CONCORD_OUT") else LIVE
 OUT.mkdir(parents=True, exist_ok=True)
 RAW = ROOT / "data" / "raw"
 BASE = "https://gc.nh.gov"
@@ -462,9 +464,25 @@ def fetch_town(town: str, attempts: int = 3) -> dict:
     return parsed
 
 
+def keep_previous_towns(reason: str) -> bool:
+    previous = LIVE / "towns.json"
+    if not previous.exists() or previous.stat().st_size < 1000:
+        return False
+    target = OUT / "towns.json"
+    if previous.resolve() != target.resolve():
+        shutil.copy2(previous, target)
+    print(f"keeping previous towns.json: {reason}")
+    return True
+
+
 def write_towns(members_by_id: dict[str, dict]) -> None:
     index = roster_index(members_by_id)
-    names = town_names()
+    try:
+        names = town_names()
+    except Exception as exc:
+        if keep_previous_towns(str(exc)):
+            return
+        raise
     print(f"fetching {len(names)} town pages")
     found: dict[str, dict] = {}
     with ThreadPoolExecutor(max_workers=3) as pool:
@@ -507,6 +525,9 @@ def write_towns(members_by_id: dict[str, dict]) -> None:
                 "representatives": reps,
             }
         )
+    dropped = sum(1 for row in rows if row["error"] and "did not name" not in row["error"])
+    if rows and dropped > len(rows) // 10 and keep_previous_towns(f"{dropped} town pages did not answer"):
+        return
     payload = {
         "fetchedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": f"{BASE}/senate/members/wml/wmlResults.aspx",

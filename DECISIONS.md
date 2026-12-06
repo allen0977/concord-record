@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-05 — A dropped town list does not throw out the rest
+
+The town list is one page, `wml.aspx`. When that page does not answer, or more than a tenth of the town pages do not, the refresh keeps the previous `towns.json` and still accepts the bills, the docket, and the roll calls. A first read, with no previous town file, still stops. The last good towns stay on the site until a later read replaces them.
+
 ## 2026-12-05 — The wording has its own weekly job
 
 The daily job, Refresh the record, still reads the dumps only. A second workflow, Read new bill wording, runs Sunday morning and can be started by hand. It calls `scripts/fetch-text.py`, asks for at most 20 bills that are not already stored, and commits `texts.json` only when something new arrived. It is not the same button as Refresh the record. Neither job publishes the grok.me site.
