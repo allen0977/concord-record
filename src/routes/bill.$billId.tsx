@@ -139,7 +139,7 @@ function BillPage() {
         links={[
           { href: "#text", label: "The text" },
           ...(bill.life === "Became law" || bill.life === "Ended" ? [] : [{ href: "#weigh-in", label: "Weigh in" }]),
-          ...(bill.statutes.shown.length ? [{ href: "#statutes", label: "Statutes" }] : []),
+          ...(bill.statutes.shown.length ? [{ href: "#statutes", label: "Statutes cited" }] : []),
           { href: "#sponsors", label: "Sponsors" },
           { href: "#hearings", label: "Hearings" },
           ...(bill.namedVotes.length || bill.rollCalls.length ? [{ href: "#how-they-voted", label: "How they voted" }] : []),
@@ -181,8 +181,8 @@ function BillPage() {
 
       {bill.statutes.shown.length ? (
         <section id="statutes" className="mt-8 max-w-3xl scroll-mt-6">
-          <h2 className={sectionClass}>Statutes it cites</h2>
-          <p className="mt-2 text-sm text-muted">Chapters named in the wording. The statute itself is on the state's site.</p>
+          <h2 className={sectionClass}>Statutes cited</h2>
+          <p className="mt-2 text-sm text-muted">Named in this bill. The chapter opens on the state's site.</p>
           <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
             {bill.statutes.shown.map((statute) => (
               <li key={statute.chapter} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3">
