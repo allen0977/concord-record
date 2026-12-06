@@ -38,7 +38,7 @@ function CommitteePage() {
       <PageIntro
         kicker={`${committee.chamber} committee`}
         title={committee.name}
-        lede="Hearings you can still attend, then the bills that have not left. Who sits in the chairs is on the state's page."
+        lede="Hearings you can still attend, then the bills that have not left. The state kept the seating chart."
       />
       {committee.officialUrl ? (
         <p className="mt-4 text-sm font-medium">
