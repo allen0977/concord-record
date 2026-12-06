@@ -41,7 +41,7 @@ export function SessionRing({
     <section id="session" className="mt-10 flex scroll-mt-6 flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <h2 className={sectionClass}>The session, so far</h2>
-        <p className="mt-2 max-w-xl text-sm text-muted">Each bill once. A bill filed under two topics is still one bill here.</p>
+        <p className="mt-2 max-w-xl text-sm text-muted">Every bill in the session, once. The topic list may count one twice.</p>
         <ul className="mt-3 space-y-1 text-sm">
           {parts.map((part) => (
             <li key={part.label}>
