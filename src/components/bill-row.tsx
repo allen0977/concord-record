@@ -13,6 +13,7 @@ export type BillRowBill = {
   subjectName: string;
   committee: string;
   topics: string[];
+  excerpt?: string;
 };
 
 export function BillRow({ bill, role }: { bill: BillRowBill; role?: string }) {
@@ -40,6 +41,7 @@ export function BillRow({ bill, role }: { bill: BillRowBill; role?: string }) {
           {bill.plain}
         </p>
       ) : null}
+      {bill.excerpt ? <p className="mt-2 text-sm text-muted">“{bill.excerpt}”</p> : null}
       {bill.subjectName || bill.committee || bill.topics.length ? (
         <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           {bill.subjectName || bill.committee ? (

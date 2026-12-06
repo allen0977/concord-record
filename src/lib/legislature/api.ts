@@ -34,6 +34,13 @@ function hearingSearch(input: unknown): HearingSearch {
   };
 }
 
+export const loadWatched = createServerFn({ method: "GET" })
+  .validator((ids: unknown) => (Array.isArray(ids) ? ids.filter((id): id is string => typeof id === "string").map((id) => id.slice(0, 40)).slice(0, 40) : []))
+  .handler(async ({ data }) => {
+    const { watchedBills } = await import("./store.server");
+    return watchedBills(data);
+  });
+
 export const loadTown = createServerFn({ method: "GET" })
   .validator((town: string) => (typeof town === "string" ? town.slice(0, 80) : ""))
   .handler(async ({ data }) => {

@@ -5,7 +5,7 @@ import { formatRead } from "@/lib/legislature/format";
 const LINKS = [
   { to: "/week", label: "This week", also: [] },
   { to: "/upcoming", label: "Speak", also: [] },
-  { to: "/bills", label: "Bills", also: ["/bill"] },
+  { to: "/bills", label: "Bills", also: ["/bill", "/watching"] },
   { to: "/hearings", label: "Past hearings", also: [] },
   { to: "/members", label: "Legislators", also: ["/member"] },
 ] as const;
@@ -147,6 +147,9 @@ export function Shell({
               </Link>
               <Link to="/schedule" className="font-medium text-accent">
                 Meeting schedule
+              </Link>
+              <Link to="/watching" className="font-medium text-accent">
+                Watching
               </Link>
             </nav>
             <p>Record read {formatRead(generatedAt)}.</p>
@@ -306,6 +309,15 @@ export function SearchMark() {
     <Mark>
       <circle cx="7" cy="7" r="4.25" />
       <path d="M10.5 10.5 13.5 13.5" />
+    </Mark>
+  );
+}
+
+export function CalendarMark() {
+  return (
+    <Mark>
+      <rect x="2.25" y="3.25" width="11.5" height="10.5" rx="1.25" />
+      <path d="M2.25 6.75h11.5M5.25 2v2.5M10.75 2v2.5" />
     </Mark>
   );
 }

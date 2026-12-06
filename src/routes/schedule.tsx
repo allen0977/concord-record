@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Offsite, OnThisPage, PageIntro, sectionClass } from "@/components/shell";
+import { AddToCalendar } from "@/components/calendar";
 import { loadSchedule } from "@/lib/legislature/api";
 
 export const Route = createFileRoute("/schedule")({
@@ -24,7 +25,7 @@ function SchedulePage() {
           { href: "#past", label: "Already past" },
         ]}
       />
-      <MeetingList id="upcoming" title="Upcoming" meetings={data.upcoming} empty="Nothing on the schedule from today on." />
+      <MeetingList id="upcoming" title="Upcoming" meetings={data.upcoming} empty="Nothing on the schedule from today on." calendar />
       <div className="mt-10">
         <MeetingList id="past" title="Already published, now past" meetings={data.earlier} empty="Nothing earlier was in the last reading." />
       </div>
@@ -37,6 +38,7 @@ function MeetingList({
   title,
   meetings,
   empty,
+  calendar = false,
 }: {
   id: string;
   title: string;
@@ -48,8 +50,11 @@ function MeetingList({
     when: string;
     place: string;
     officialUrl: string;
+    start?: string;
+    end?: string;
   }>;
   empty: string;
+  calendar?: boolean;
 }) {
   return (
     <section id={id} className="scroll-mt-6">
@@ -66,9 +71,23 @@ function MeetingList({
               </p>
               <p className="mt-1 font-medium">{meeting.title}</p>
               {meeting.place ? <p className="text-sm text-muted">{meeting.place}</p> : null}
-              <Offsite href={meeting.officialUrl} className="mt-2 text-sm font-medium text-accent">
-                Official details
-              </Offsite>
+              <p className="mt-2 flex flex-wrap gap-x-4">
+                <Offsite href={meeting.officialUrl} className="text-sm font-medium text-accent">
+                  Official details
+                </Offsite>
+                {calendar && !meeting.cancelled && meeting.start ? (
+                  <AddToCalendar
+                    event={{
+                      uid: `meeting-${meeting.id}-${meeting.start}`,
+                      title: meeting.title,
+                      start: meeting.start,
+                      end: meeting.end,
+                      place: meeting.place,
+                      description: "On the General Court meeting schedule.",
+                    }}
+                  />
+                ) : null}
+              </p>
             </li>
           ))}
         </ul>

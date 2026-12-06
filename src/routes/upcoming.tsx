@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SessionRow } from "@/components/session-row";
+import { AddToCalendar } from "@/components/calendar";
 import { DayStrip } from "@/components/figures";
 import { Offsite, OnThisPage, PageIntro, sectionClass } from "@/components/shell";
 import { loadUpcoming } from "@/lib/legislature/api";
@@ -77,6 +78,19 @@ function UpcomingPage() {
                           topics: item.topics,
                         }}
                       />
+                      {item.start ? (
+                        <p className="px-4 pb-3 sm:px-5">
+                          <AddToCalendar
+                            event={{
+                              uid: `hearing-${item.billId}-${item.start}`,
+                              title: `${item.number} hearing`,
+                              start: item.start,
+                              place: item.place,
+                              description: `${item.note} ${item.title}`,
+                            }}
+                          />
+                        </p>
+                      ) : null}
                     </li>
                   ))}
                 </ul>
@@ -104,9 +118,23 @@ function UpcomingPage() {
                       <p className="text-sm text-muted">{meeting.time}</p>
                       <p className="mt-1 font-medium">{meeting.title}</p>
                       {meeting.place ? <p className="text-sm text-muted">{meeting.place}</p> : null}
-                      <Offsite href={meeting.officialUrl} className="mt-2 text-sm font-medium text-accent">
-                        Official details
-                      </Offsite>
+                      <p className="mt-2 flex flex-wrap gap-x-4">
+                        <Offsite href={meeting.officialUrl} className="text-sm font-medium text-accent">
+                          Official details
+                        </Offsite>
+                        {meeting.start ? (
+                          <AddToCalendar
+                            event={{
+                              uid: `meeting-${meeting.id}-${meeting.start}`,
+                              title: meeting.title,
+                              start: meeting.start,
+                              end: meeting.end,
+                              place: meeting.place,
+                              description: "On the General Court meeting schedule.",
+                            }}
+                          />
+                        ) : null}
+                      </p>
                     </li>
                   ))}
                 </ul>

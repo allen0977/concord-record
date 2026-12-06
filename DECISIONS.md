@@ -4,9 +4,25 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-05 — The wording has its own weekly job
+
+The daily job, Refresh the record, still reads the dumps only. A second workflow, Read new bill wording, runs Sunday morning and can be started by hand. It calls `scripts/fetch-text.py`, asks for at most 20 bills that are not already stored, and commits `texts.json` only when something new arrived. It is not the same button as Refresh the record. Neither job publishes the grok.me site.
+
+## 2026-12-05 — Ask for a bill's wording only once
+
+The published text does not move the way a docket line does. `scripts/fetch-text.py` skips any bill already in `texts.json`. It also skips a bill it already found with no published text (`data/raw/text-skipped.json`). One run asks for at most 20 new bills, one at a time, with a pause between them, and stops at the first silence from the state's site. It does not look again for a later amendment. To reread one bill, delete its entry and run the script.
+
 ## 2026-12-05 — What an accessibility pass can honestly claim
 
 Checked against WCAG 2.2 AA, the bar used by federal sites. Body text, party letters, and the green and red numbers already cleared 4.5 to 1. The pale borders did not, so the line is darker. The sand hearing slice did not, so it is darker too. A link in a sentence is underlined, not colored only. A coming day says in text whether you can speak. The session ring's slices have names, and the picture is not marked as one image with links trapped inside. Focus stays visible in Windows high contrast. This is not a certification. A full pass still wants a screen reader and a keyboard, on the published pages.
+
+## 2026-12-05 — Quote the bill, do not retell it
+
+Search already had the title, the sponsors, and the docket. It now also has the published wording of a 2026 bill. The bill page shows that wording, labeled with the version the state printed, and links the official copy. A search that hits only inside the wording shows a short quote on the row. There is no summary. Earlier sessions are not in this file yet. The read is `scripts/fetch-text.py`, and it waits if the state's site stops answering.
+
+## 2026-12-05 — Leave with the hearing, and keep the bill
+
+A hearing or a meeting still ahead offers one calendar file, in Concord time, with a small calendar mark beside the words. The same control is on Speak, on a bill's hearing list, on the meeting schedule, and on the meetings shown at home. A date that already passed stays a date. A bill can be marked as watched. The mark stays in this browser, with the docket line it had then. The watching page says when that line has moved. No account, and no email. It is not a menu item. The footer link and the bill itself are the doors.
 
 ## 2026-12-05 — A bad read does not replace the record
 

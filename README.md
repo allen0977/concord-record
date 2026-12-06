@@ -87,7 +87,9 @@ Do not joke about a bill, a vote, a member, a party, or the status sentence. Tho
 
 Updating the JSON in this repo does not update [concord-record.grok.me](https://concord-record.grok.me). The published site is a separate snapshot. After a refresh, someone has to publish again.
 
-The daily job, when one is scheduled, updates this project. It cannot publish.
+The daily job, Refresh the record, updates the dumps in this project. It cannot publish.
+
+A second job, Read new bill wording, runs Sunday morning and can be started by hand from Actions. It asks for at most 20 bills whose wording is not already stored. It is a different button from Refresh the record.
 
 ## What not to add without a new decision
 

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BillList } from "@/components/bill-row";
+import { AddToCalendar } from "@/components/calendar";
 import { SessionRing } from "@/components/figures";
 import { ExternalMark, Field, OnThisPage, PageIntro, PersonMark, SearchMark, SpeakMark, WeekMark, buttonClass, controlClass, sectionClass } from "@/components/shell";
 import { loadHome } from "@/lib/legislature/api";
@@ -140,6 +141,20 @@ function Home() {
                   <p className="text-sm text-muted">{meeting.kind} · {meeting.when}</p>
                   <p className="mt-1 font-medium">{meeting.title}</p>
                   {meeting.place ? <p className="text-sm text-muted">{meeting.place}</p> : null}
+                  {meeting.start ? (
+                    <p className="mt-2">
+                      <AddToCalendar
+                        event={{
+                          uid: `meeting-${meeting.id}-${meeting.start}`,
+                          title: meeting.title,
+                          start: meeting.start,
+                          end: meeting.end,
+                          place: meeting.place,
+                          description: "On the General Court meeting schedule.",
+                        }}
+                      />
+                    </p>
+                  ) : null}
                 </li>
               ))}
             </ul>

@@ -4,6 +4,8 @@ import { BillNumber, ChamberWord, CopyLink, MailLink, Offsite, OnThisPage, Phone
 import { BillPath } from "@/components/bill-path";
 import { NamedVotes } from "@/components/votes";
 import { YourTown } from "@/components/your-town";
+import { AddToCalendar } from "@/components/calendar";
+import { WatchBill } from "@/components/watch";
 import { loadBill } from "@/lib/legislature/api";
 import { CHAPTERED, CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN, SUBSCRIBE, VOTING_RECORDS } from "@/lib/legislature/civic";
 import { billPath } from "@/lib/legislature/path";
@@ -55,6 +57,7 @@ function BillPage() {
           <span className={lifeClass(bill.life)}>{bill.life}</span>
           <span className="text-muted"> · {bill.status}</span>
         </p>
+        <WatchBill id={bill.id} action={bill.action} plain={bill.plain} />
         {bill.topics.length ? (
           <ul className="mt-3 flex flex-wrap gap-2">
             {bill.topics.map((topic) => (
@@ -79,6 +82,19 @@ function BillPage() {
               <Fact label={bill.hearingLabel} value={`${bill.nextHearing}${bill.nextPlace ? ` · ${bill.nextPlace}` : ""}`} />
             ) : null}
           </dl>
+        ) : null}
+        {bill.nextHearingAt ? (
+          <p className="mt-3">
+            <AddToCalendar
+              event={{
+                uid: `bill-${bill.id}-${bill.nextHearingAt}`,
+                title: `${bill.number} hearing`,
+                start: bill.nextHearingAt,
+                place: bill.nextPlace,
+                description: bill.title,
+              }}
+            />
+          </p>
         ) : null}
         <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-4 text-sm font-medium">
           <Offsite href={bill.officialUrl} className="text-accent">
@@ -110,10 +126,40 @@ function BillPage() {
           ...(bill.namedVotes.length || bill.rollCalls.length ? [{ href: "#how-they-voted", label: "How they voted" }] : []),
           ...(path.length >= 2 ? [{ href: "#path", label: "The path" }] : []),
           ...(bill.docket.length ? [{ href: "#docket", label: "Docket" }] : []),
+          { href: "#text", label: "The text" },
         ]}
       />
 
       <YourTown votes={bill.namedVotes} />
+
+      <section id="text" className="mt-8 max-w-3xl scroll-mt-6">
+        <h2 className={sectionClass}>The text</h2>
+        {bill.text ? (
+          <>
+            <p className="mt-2 text-sm text-muted">
+              The {bill.text.label.toLowerCase()} wording, as published. Not a summary.{" "}
+              <Offsite href={bill.text.url} className="font-medium text-accent">
+                Official copy
+              </Offsite>
+              .
+            </p>
+            {bill.text.clipped ? <p className="mt-2 text-sm text-muted">This record stops after the first part. The official copy has the rest.</p> : null}
+            <blockquote className="mt-4 max-h-[32rem] overflow-y-auto border border-line bg-paper p-4 font-serif whitespace-pre-wrap text-sm leading-relaxed text-ink">
+              {bill.text.text}
+            </blockquote>
+          </>
+        ) : (
+          <p className="mt-2 text-sm text-muted">
+            {bill.year === 2026
+              ? "The wording is not in this reading yet."
+              : "This record quotes the 2026 wording. Earlier sessions are still on the state's page."}{" "}
+            <Offsite href={bill.officialUrl} className="font-medium text-accent">
+              Official bill status
+            </Offsite>
+            .
+          </p>
+        )}
+      </section>
 
       {bill.life === "Became law" || bill.life === "Ended" ? null : (
       <section id="weigh-in" className="mt-8 max-w-3xl scroll-mt-6">
@@ -182,6 +228,19 @@ function BillPage() {
                   {hearing.kind} · {hearing.when}
                 </p>
                 <p className="mt-1">{hearing.place || hearing.detail}</p>
+                {hearing.start ? (
+                  <p className="mt-2">
+                    <AddToCalendar
+                      event={{
+                        uid: `hearing-${bill.id}-${hearing.start}-${index}`,
+                        title: `${bill.number} ${hearing.kind.toLowerCase()}`,
+                        start: hearing.start,
+                        place: hearing.place,
+                        description: bill.title,
+                      }}
+                    />
+                  </p>
+                ) : null}
               </li>
             ))}
           </ul>

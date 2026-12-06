@@ -97,7 +97,7 @@ function BillFilters({
       <input type="hidden" name="sort" value={search.sort} />
       <div className="sm:col-span-2 lg:col-span-3">
         <Field label="Search">
-          <input name="q" defaultValue={search.q} placeholder="School funding, a bill number, a name" className={controlClass} />
+          <input name="q" defaultValue={search.q} placeholder="A phrase from the bill, a number, a name" className={controlClass} />
         </Field>
       </div>
       <Field label="Topic">

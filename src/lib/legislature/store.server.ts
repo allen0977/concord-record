@@ -8,8 +8,9 @@ import metaRaw from "../../data/legislature/meta.json?raw";
 import readStatusRaw from "../../data/legislature/read-status.json?raw";
 import rollcallsRaw from "../../data/legislature/rollcalls.json?raw";
 import townsRaw from "../../data/legislature/towns.json?raw";
+import textsRaw from "../../data/legislature/texts.json?raw";
 import { citizensCountUrl } from "./civic";
-import { readBills, readDockets, readHearings, readLookups, readMeetings, readMembers, readMeta, readRollCalls, readTowns } from "./corpus";
+import { readBills, readDockets, readHearings, readLookups, readMeetings, readMembers, readMeta, readRollCalls, readTexts, readTowns } from "./corpus";
 import { addDays, chamberName, formatDay, formatRead, formatSpan, formatWhen, generalLabel, kindLabel, roomOnly, todayInConcord, weekdayLabel } from "./format";
 import { rollCalls } from "./rollcall";
 import { describeBill, hearingFactLabel, lifeLabel, readDocketLine } from "./plain";
@@ -18,6 +19,7 @@ import { formatPerson } from "./name";
 import { countsDisagree, findTown } from "./votes";
 import { memberMatches, memberTerms } from "./member-query";
 import { committeePage } from "./committees";
+import { textExcerpt } from "./text";
 import { compareBills } from "./sort";
 import type { Outcome } from "./plain";
 import type {
@@ -35,6 +37,7 @@ const members = readMembers(membersRaw);
 const lookups = readLookups(lookupsRaw);
 lookups.topics.sort((a, b) => a.localeCompare(b));
 const meta = readMeta(metaRaw);
+const texts = readTexts(textsRaw);
 const readStatus = readStatusFile(readStatusRaw);
 
 function readStatusFile(raw: string): { ok: boolean; error: string; lastSuccess: string } {
@@ -201,6 +204,7 @@ function haystack(bill: Bill): string {
     committee(bill.senateCommittee),
     committee(bill.currentCommittee),
     ...(dockets[bill.id] ?? []).map((entry) => entry.text),
+    texts[bill.id]?.text ?? "",
   ]
     .join(" ")
     .toLowerCase();
@@ -353,6 +357,8 @@ function meetingCard(meeting: Meeting) {
     place,
     officialUrl: meeting.officialUrl,
     agenda: meeting.agenda,
+    start: meeting.start,
+    end: meeting.end,
   };
 }
 
@@ -372,7 +378,12 @@ export function searchBills(query: BillSearch) {
     total: matched.length,
     page,
     pages,
-    items: matched.slice(start, start + PAGE).map(billHit),
+    items: matched.slice(start, start + PAGE).map((bill) => {
+      const hit = billHit(bill);
+      const body = texts[bill.id]?.text ?? "";
+      const surface = `${hit.title} ${hit.plain} ${hit.subjectName} ${hit.committee}`.toLowerCase();
+      return { ...hit, excerpt: textExcerpt(body, terms, surface) };
+    }),
     facets: facets(),
   };
 }
@@ -450,10 +461,15 @@ export function getBill(id: string) {
       };
     }),
     officialUrl: bill.officialUrl,
+    action: bill.lastAction,
     citizensUrl: citizensCountUrl(bill.number, chronological, bill.year),
     hearingLabel: bill.nextHearing ? hearingFactLabel(bill.nextHearing, today) : "",
     nextHearing: bill.nextHearing ? formatWhen(bill.nextHearing) : "",
+    nextHearingAt: bill.nextHearing && bill.nextHearing.slice(0, 10) >= today ? bill.nextHearing : "",
     nextPlace: bill.nextPlace,
+    text: texts[bill.id]
+      ? { label: texts[bill.id].label, url: texts[bill.id].url, text: texts[bill.id].text, clipped: texts[bill.id].clipped }
+      : null,
     docket: history.map((entry) => ({
       when: formatWhen(entry.at),
       body: chamberName(entry.body),
@@ -464,8 +480,9 @@ export function getBill(id: string) {
     namedVotes: (callsByNumber.get(`${bill.year}|${bill.numberKey}`) ?? []).map(namedVote).sort((a, b) => b.id.localeCompare(a.id)),
     hearings: related.map((hearing) => ({
       when: hearing.at ? formatWhen(hearing.at) : "Date not parsed",
+      start: hearing.at && hearing.at.slice(0, 10) >= today ? hearing.at : "",
       kind: kindLabel(hearing.kind),
-      place: hearing.place,
+      place: roomOnly(hearing.place) || hearing.place,
       detail: hearing.detail,
       source: hearing.source,
     })),
@@ -651,6 +668,24 @@ function groupByDay<T extends { day: string }>(items: T[], direction: "asc" | "d
     .map(([day, grouped]) => ({ day, label: weekdayLabel(day), items: grouped }));
 }
 
+export function watchedBills(ids: string[]) {
+  return ids.slice(0, 40).map((id) => {
+    const bill = billsById.get(id);
+    if (!bill) return { id, missing: true as const };
+    const outcome = outcomeFor(bill);
+    return {
+      id,
+      missing: false as const,
+      number: bill.number,
+      title: bill.title || "Title is not in the current bill table",
+      plain: outcome.sentence,
+      life: lifeLabel(outcome.kind),
+      action: bill.lastAction,
+      when: formatWhen(bill.lastAction),
+    };
+  });
+}
+
 export function getUpcoming() {
   const today = todayInConcord();
   let newest = "";
@@ -670,6 +705,7 @@ export function getUpcoming() {
         topics: bill.topics.slice().sort((a, b) => a.localeCompare(b)),
         day,
         time: clock(hearing.at),
+        start: hearing.at,
         place: roomOnly(hearing.place),
         note: attendNote(hearing.kind),
         side: sponsorSide(bill.sponsors.map((sponsor) => sponsor.party)),

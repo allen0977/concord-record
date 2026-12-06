@@ -1,11 +1,5 @@
-# Phase 2, not this pass
+# Phase 2
 
-The record refresh and the town remembered on a bill are in the app. These two are next. Do not start them until a read can fail without replacing the record.
+The refresh, the town on a bill, the calendar file, the watch list, and the published wording of a 2026 bill are in the app. The wording job reads 20 new bills a week, and does not go back for one it already has.
 
-## Leave with the thing
-
-A hearing offers a calendar file, so showing up does not depend on remembering the date. A bill can be marked as one you are watching. The list lives on this device, not in an account. A short page shows what changed on those bills since the last read. No email unless that is asked for later. No row of share icons.
-
-## The words of the bill
-
-Search covers the title, the sponsors, and the docket. It does not cover the statutory text. Put the official text on the bill, and let a search hit a phrase inside it. Quote the text. Link the official copy. Do not summarize it. Older sessions are the same kind of work, and they come after this session's text is trustworthy.
+Earlier sessions are not quoted yet. The same read, pointed at 2025, is the follow-on. Do not summarize that text either.

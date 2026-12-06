@@ -125,6 +125,19 @@ export function readMeta(raw: string): Meta {
   return parsed as Meta;
 }
 
+export function readTexts(raw: string): Record<string, { label: string; url: string; text: string; clipped: boolean }> {
+  const parsed = parse(raw, "texts.json");
+  if (!isRecord(parsed)) throw new CorpusError("texts.json must be an object.");
+  for (const [id, row] of Object.entries(parsed)) {
+    if (!isRecord(row)) throw new CorpusError(`texts.json ${id} is not an object.`);
+    textField(row, "url", id);
+    textField(row, "text", id);
+    stringField(row, "label", id);
+    if (typeof row.clipped !== "boolean") row.clipped = false;
+  }
+  return parsed as Record<string, { label: string; url: string; text: string; clipped: boolean }>;
+}
+
 const ROSTER_NOTES = new Set(["matched", "missing", "ambiguous"]);
 
 function readTownPerson(row: Record<string, unknown>, where: string, senator: boolean): void {
