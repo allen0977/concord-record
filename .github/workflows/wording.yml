@@ -42,7 +42,7 @@ jobs:
             python3 scripts/fetch-text.py --limit 40
             code=$?
             set -e
-            git add src/data/legislature/texts.json
+            git add src/data/legislature/texts
             if [ -f data/raw/text-skipped.json ]; then git add data/raw/text-skipped.json; fi
             if ! git diff --staged --quiet; then
               git commit -m "Read new bill wording"

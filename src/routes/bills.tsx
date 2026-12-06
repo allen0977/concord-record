@@ -7,6 +7,7 @@ import { loadBills } from "@/lib/legislature/api";
 import { pageHead } from "@/lib/legislature/page-head";
 import type { BillSearch } from "@/lib/legislature/types";
 import { asQuery, searchAction } from "@/lib/legislature/query";
+import { normalizeYear } from "@/lib/legislature/session";
 
 const pageLink = pageLinkClass;
 const pageNext = pageNextClass;
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/bills")({
     topic: typeof search.topic === "string" ? search.topic : "",
     chamber: search.chamber === "H" || search.chamber === "S" ? search.chamber : "",
     status: typeof search.status === "string" ? search.status : "",
-    year: search.year === "2025" || search.year === 2025 ? "2025" : search.year === "all" ? "all" : "2026",
+    year: normalizeYear(search.year),
     committee: typeof search.committee === "string" ? search.committee : "",
     moving: search.moving === "all" || search.moving === "law" || search.moving === "waiting" || search.moving === "ended" || search.moving === "live" ? search.moving : "moving",
     sort: search.sort === "number" ? "number" : "recent",
@@ -57,7 +58,7 @@ function BillsPage() {
           </Link>
         </p>
       </PageIntro>
-      <BillFilters key={JSON.stringify({ ...search, page: 1 })} search={search} facets={data.facets} />
+      <BillFilters key={JSON.stringify({ ...search, year: data.year, page: 1 })} search={{ ...search, year: data.year }} facets={data.facets} />
 
       <div className="mt-6">
         <BillsPager search={search} page={data.page} pages={data.pages} total={data.total} showSort />
@@ -67,7 +68,7 @@ function BillsPage() {
         <p className="mt-8 text-muted">
           {search.moving === "moving"
             ? "Nothing still moving matched. Set Which bills to everything, or try a broader word."
-            : "Nothing matched. Try a broader word, or both session years."}
+            : "Nothing matched. Try a broader word, or every session."}
         </p>
       ) : (
         <div className="mt-4">
@@ -91,6 +92,8 @@ function BillFilters({
     topics: string[];
     statuses: { code: string; name: string }[];
     committees: { code: string; name: string; chamber: string }[];
+    sessions: number[];
+    docket: boolean;
   };
 }) {
   const [chamber, setChamber] = useState(search.chamber);
@@ -149,9 +152,13 @@ function BillFilters({
       </Field>
       <Field label="Session year">
         <select name="year" defaultValue={search.year} className={controlClass}>
-          <option value="2026">2026, with titles</option>
-          <option value="2025">2025, docket only</option>
-          <option value="all">Both years</option>
+          {facets.sessions.map((year) => (
+            <option key={year} value={String(year)}>
+              {year}
+            </option>
+          ))}
+          {facets.docket ? <option value="2025">2025, docket only</option> : null}
+          <option value="all">Every session</option>
         </select>
       </Field>
       <Field label="Committee">

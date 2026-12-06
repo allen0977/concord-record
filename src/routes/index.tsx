@@ -111,7 +111,7 @@ function Home() {
         <section id="topics" className="order-1 mt-10 scroll-mt-6 lg:order-2">
         <div className="mb-4 flex items-end justify-between gap-3">
           <h2 className={sectionClass}>Bills by topic</h2>
-          <Link to="/bills" search={{ q: "", topic: "", chamber: "", status: "", year: "2026", committee: "", moving: "moving", sort: "recent", page: 1 }} className="text-sm font-medium text-accent">
+          <Link to="/bills" search={{ q: "", topic: "", chamber: "", status: "", year: "current", committee: "", moving: "moving", sort: "recent", page: 1 }} className="text-sm font-medium text-accent">
             All bills
           </Link>
         </div>
@@ -123,7 +123,7 @@ function Home() {
             <li key={topic.name}>
               <Link
                 to="/bills"
-                search={{ q: "", topic: topic.name, chamber: "", status: "", year: "2026", committee: "", moving: "moving", sort: "recent", page: 1 }}
+                search={{ q: "", topic: topic.name, chamber: "", status: "", year: "current", committee: "", moving: "moving", sort: "recent", page: 1 }}
                 className="flex h-full items-center justify-between rounded-md border border-line px-4 py-4 hover:border-accent"
               >
                 <span className="font-medium">{topic.name}</span>

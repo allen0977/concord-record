@@ -1,12 +1,13 @@
 import { createServerFn } from "@tanstack/react-start";
 import { asQuery } from "./query";
+import { normalizeYear } from "./session";
 import type { BillSearch, HearingSearch } from "./types";
 
 function billSearch(input: unknown): BillSearch {
   const search = (input ?? {}) as Partial<BillSearch>;
   const chamber = search.chamber === "H" || search.chamber === "S" ? search.chamber : "";
   const page = Number(search.page);
-  const year = search.year === "2025" || search.year === "all" ? search.year : "2026";
+  const year = normalizeYear(search.year);
   const token = search.moving;
   const moving = token === "all" || token === "law" || token === "waiting" || token === "ended" || token === "live" ? token : "moving";
   return {

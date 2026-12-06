@@ -4,6 +4,16 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-06 — Wording is filed by session, from 2026 on
+
+A fiscal year is not the cut. One bill's note already names several of them. The cut is the legislative session, which is already the first half of the bill id.
+
+Wording for 2026 lives in `src/data/legislature/texts/2026.json`. A 2027 bill is written to `texts/2027.json` and does not rewrite 2026. The server reads every file from the floor year forward as one map. The floor is `session.json`, and it is 2026. 2025 stays docket-only. A year before the floor is not asked for wording.
+
+The lists open on the newest session that has bills. 2026 stays in the year menu after 2027 arrives. A shared link that names a year stays on that year. The Governor's desk still shows a bill from an earlier kept session if it is actually waiting. The morning list for a committee is the newest session only.
+
+The wording job still does not read a bill twice. An amendment still does not replace the stored text on its own.
+
 ## 2026-12-06 — The 2026 wording is in, and it is four documents
 
 Every titled bill from 2026 has wording. That is 1,387 bills. The file is not one kind of document. 786 are the bill as introduced, 227 are as amended, 344 are the chaptered law, and 25 vetoed bills are the final version. Five headers match none of those. The stored label is still "Official text" on 1,386 of them. We did not relabel this pass. The version is the header inside the wording.

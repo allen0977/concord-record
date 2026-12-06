@@ -44,7 +44,7 @@ Each public page has its own title and description. A bill's title is the number
 | `src/lib/legislature/format.ts` | Dates, rooms, chamber names. Times are America/New_York. |
 | `src/styles.css` | The only color and type tokens. |
 | `scripts/ingest-gc.py` | Downloads the public General Court dumps and rewrites the JSON. |
-| `src/data/legislature/` | The corpus the site actually serves. |
+| `src/data/legislature/` | The corpus the site actually serves. Wording is one file per session, `texts/2026.json` and then `texts/2027.json`. `session.json` is the first year whose wording we keep. |
 | `data/raw/` | The dumps, kept so a refresh can be checked. |
 
 `.grok/` is builder tooling. It is not part of the legislative product. Do not put product rules there.

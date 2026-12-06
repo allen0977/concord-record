@@ -50,7 +50,7 @@ export type BillSearch = {
   topic: string;
   chamber: "" | "H" | "S";
   status: string;
-  year: "2025" | "2026" | "all";
+  year: string;
   committee: string;
   moving: "moving" | "all" | "law" | "waiting" | "ended" | "live";
   sort: "recent" | "number";

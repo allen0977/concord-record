@@ -22,7 +22,7 @@ export const Route = createFileRoute("/committee/$code")({
   notFoundComponent: () => (
     <div>
       <h1 className="font-serif text-3xl font-medium">That committee is not in this record.</h1>
-      <Link to="/bills" search={{ q: "", topic: "", chamber: "", status: "", year: "2026", committee: "", moving: "moving", sort: "recent", page: 1 }} className="mt-4 inline-block text-accent">
+      <Link to="/bills" search={{ q: "", topic: "", chamber: "", status: "", year: "current", committee: "", moving: "moving", sort: "recent", page: 1 }} className="mt-4 inline-block text-accent">
         Back to bills
       </Link>
     </div>
@@ -116,7 +116,7 @@ function CommitteePage() {
           <p className="mt-4 text-sm">
             <Link
               to="/bills"
-              search={{ q: "", topic: "", chamber: "", status: "", year: "2026", committee: committee.code, moving: "all", sort: "recent", page: 1 }}
+              search={{ q: "", topic: "", chamber: "", status: "", year: String(committee.session), committee: committee.code, moving: "all", sort: "recent", page: 1 }}
               className="font-medium text-accent"
             >
               {committee.named - committee.bills.length} already left

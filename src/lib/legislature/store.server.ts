@@ -8,11 +8,11 @@ import metaRaw from "../../data/legislature/meta.json?raw";
 import readStatusRaw from "../../data/legislature/read-status.json?raw";
 import rollcallsRaw from "../../data/legislature/rollcalls.json?raw";
 import townsRaw from "../../data/legislature/towns.json?raw";
-import textsRaw from "../../data/legislature/texts.json?raw";
 import rsaRaw from "../../data/legislature/rsa-chapters.json?raw";
 import rsaNamesRaw from "../../data/legislature/rsa-names.json?raw";
 import { citizensCountUrl } from "./civic";
 import { readBills, readDockets, readHearings, readLookups, readMeetings, readMembers, readMeta, readRollCalls, readTexts, readTowns } from "./corpus";
+import { currentSession, keptSession } from "./session";
 import { deskExit, deskExitLabel, deskKind, type DeskExit } from "./desk";
 import { citesIn, statuteUrl } from "./statutes";
 import { fiscalNote } from "./fiscal";
@@ -42,7 +42,21 @@ const members = readMembers(membersRaw);
 const lookups = readLookups(lookupsRaw);
 lookups.topics.sort((a, b) => a.localeCompare(b));
 const meta = readMeta(metaRaw);
-const texts = readTexts(textsRaw);
+const textFiles = import.meta.glob("../../data/legislature/texts/*.json", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+}) as Record<string, string>;
+
+const texts = readTexts(
+  JSON.stringify(
+    Object.entries(textFiles).reduce<Record<string, unknown>>((merged, [path, raw]) => {
+      const year = Number(path.match(/(\d{4})\.json$/)?.[1] ?? 0);
+      if (!keptSession(year)) return merged;
+      return { ...merged, ...JSON.parse(raw) };
+    }, {}),
+  ),
+);
 const rsaTitles = JSON.parse(rsaRaw) as Record<string, string>;
 const rsaNames = JSON.parse(rsaNamesRaw) as Record<string, string>;
 const readStatus = readStatusFile(readStatusRaw);
@@ -64,7 +78,7 @@ function readStatusFile(raw: string): { ok: boolean; error: string; lastSuccess:
 const billsById = new Map(bills.map((bill) => [bill.id, bill]));
 const billsCiting = new Map<string, string[]>();
 for (const bill of bills) {
-  if (bill.year !== 2026) continue;
+  if (!keptSession(bill.year)) continue;
   const body = texts[bill.id]?.text;
   if (!body) continue;
   for (const chapter of new Set(citesIn(body).map((cite) => cite.chapter))) {
@@ -275,9 +289,13 @@ function billHit(bill: Bill) {
   };
 }
 
+function liveYear(): number {
+  return currentSession(bills.map((bill) => bill.year));
+}
+
 function matchesBill(bill: Bill, query: BillSearch, terms: string[], compact: string): boolean {
-  if (query.year === "2026" && bill.year !== 2026) return false;
   if (query.year === "2025" && bill.year !== 2025) return false;
+  if (query.year !== "all" && query.year !== "2025" && bill.year !== Number(query.year)) return false;
   if (query.topic && !bill.topics.includes(query.topic)) return false;
   if (query.chamber && bill.origin !== query.chamber) return false;
   if (query.status && bill.generalCode !== query.status) return false;
@@ -320,11 +338,11 @@ export function getHome() {
   const upcoming = meetings.filter((meeting) => !meeting.cancelled && meeting.start.slice(0, 10) >= today);
   const topicCounts = lookups.topics.map((topic) => ({
     name: topic,
-    count: bills.filter((bill) => bill.year === 2026 && bill.titled && bill.topics.includes(topic) && outcomeFor(bill).moving).length,
+    count: bills.filter((bill) => bill.year === liveYear() && bill.titled && bill.topics.includes(topic) && outcomeFor(bill).moving).length,
   }));
-  const session = { law: 0, moving: 0, waiting: 0, ended: 0 };
+  const session = { year: liveYear(), law: 0, moving: 0, waiting: 0, ended: 0 };
   for (const bill of bills) {
-    if (!bill.titled || bill.year !== 2026) continue;
+    if (!bill.titled || bill.year !== session.year) continue;
     const kind = outcomeFor(bill).kind;
     if (kind === "law") session.law += 1;
     else if (kind === "dead") session.ended += 1;
@@ -382,16 +400,18 @@ function meetingCard(meeting: Meeting) {
 }
 
 export function searchBills(query: BillSearch) {
-  const terms = query.q
+  const year = query.year === "current" ? String(liveYear()) : query.year;
+  const resolved = { ...query, year };
+  const terms = resolved.q
     .toLowerCase()
     .split(/\s+/)
     .map((term) => term.trim())
     .filter(Boolean);
   const compact = query.q.toLowerCase().replace(/[^a-z0-9]/g, "");
-  const matched = bills.filter((bill) => matchesBill(bill, query, terms, compact));
-  matched.sort((a, b) => compareBills(a, b, query.sort === "number" ? "number" : "recent", compact));
+  const matched = bills.filter((bill) => matchesBill(bill, resolved, terms, compact));
+  matched.sort((a, b) => compareBills(a, b, resolved.sort === "number" ? "number" : "recent", compact));
   const pages = Math.max(1, Math.ceil(matched.length / PAGE));
-  const page = Math.min(query.page, pages);
+  const page = Math.min(resolved.page, pages);
   const start = (page - 1) * PAGE;
   return {
     total: matched.length,
@@ -405,6 +425,7 @@ export function searchBills(query: BillSearch) {
     }),
     facets: facets(),
     desk: deskRecord().pending,
+    year,
   };
 }
 
@@ -426,6 +447,8 @@ function facets() {
     committees: [...committees.entries()]
       .map(([code, name]) => ({ code, name, chamber: committeeChamber(code) }))
       .sort((a, b) => a.chamber.localeCompare(b.chamber) || a.name.localeCompare(b.name)),
+    sessions: [...new Set(bills.map((bill) => bill.year).filter((year) => keptSession(year)))].sort((a, b) => b - a),
+    docket: bills.some((bill) => bill.year === 2025),
   };
 }
 
@@ -455,7 +478,7 @@ function deskRecord() {
   const pending: { bill: (typeof bills)[number]; kind: "signature" | "veto"; at: string }[] = [];
   const left: { bill: (typeof bills)[number]; kind: DeskExit; at: string }[] = [];
   for (const bill of bills) {
-    if (!bill.titled || bill.year !== 2026) continue;
+    if (!bill.titled || !keptSession(bill.year)) continue;
     const lines = dockets[bill.id] ?? [];
     const state = deskKind(bill.generalCode, lines);
     if (state) {
@@ -527,14 +550,14 @@ export function getCommittee(code: string) {
   ahead.sort((a, b) => a.sort.localeCompare(b.sort) || a.number.localeCompare(b.number));
   const here = bills
     .filter((bill) => {
-      if (!bill.titled || bill.year !== 2026 || !same(bill.currentCommittee)) return false;
+      if (!bill.titled || bill.year !== liveYear() || !same(bill.currentCommittee)) return false;
       const kind = outcomeFor(bill).kind;
       return kind === "moving" || kind === "waiting";
     })
     .sort((a, b) => (b.lastAction || "").localeCompare(a.lastAction || "") || a.number.localeCompare(b.number))
     .map(billHit);
   const named = bills.filter(
-    (bill) => bill.titled && bill.year === 2026 && (same(bill.houseCommittee) || same(bill.senateCommittee) || same(bill.currentCommittee)),
+    (bill) => bill.titled && bill.year === liveYear() && (same(bill.houseCommittee) || same(bill.senateCommittee) || same(bill.currentCommittee)),
   ).length;
   return {
     code: found.code,
@@ -547,6 +570,7 @@ export function getCommittee(code: string) {
     ),
     bills: here,
     named,
+    session: liveYear(),
   };
 }
 

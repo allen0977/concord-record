@@ -10,6 +10,7 @@ import { loadBill } from "@/lib/legislature/api";
 import { CHAPTERED, CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN, VOTING_RECORDS } from "@/lib/legislature/civic";
 import { billPath } from "@/lib/legislature/path";
 import { clipWords, pageHead } from "@/lib/legislature/page-head";
+import { keptSession } from "@/lib/legislature/session";
 import { keyFor, splitOfficial, type Code } from "@/lib/legislature/shorthand";
 import { JsonLd } from "@/components/json-ld";
 
@@ -29,7 +30,7 @@ export const Route = createFileRoute("/bill/$billId")({
   notFoundComponent: () => (
     <div>
       <h1 className="font-serif text-3xl font-medium">That bill is not in the record.</h1>
-      <Link to="/bills" search={{ q: "", topic: "", chamber: "", status: "", year: "2026", committee: "", moving: "moving", sort: "recent", page: 1 }} className="mt-4 inline-flex h-11 items-center text-accent">
+      <Link to="/bills" search={{ q: "", topic: "", chamber: "", status: "", year: "current", committee: "", moving: "moving", sort: "recent", page: 1 }} className="mt-4 inline-flex h-11 items-center text-accent">
         Back to bills
       </Link>
     </div>
@@ -81,7 +82,7 @@ function BillPage() {
               <li key={topic}>
                 <Link
                   to="/bills"
-                  search={{ q: "", topic, chamber: "", status: "", year: "2026", committee: "", moving: "moving", sort: "recent", page: 1 }}
+                  search={{ q: "", topic, chamber: "", status: "", year: "current", committee: "", moving: "moving", sort: "recent", page: 1 }}
                   className={`inline-flex hover:bg-accent hover:text-accent-fg ${chipClass}`}
                 >
                   {topic}
@@ -166,9 +167,9 @@ function BillPage() {
           </>
         ) : (
           <p className="mt-2 text-sm text-muted">
-            {bill.year === 2026
+            {keptSession(bill.year)
               ? "The wording is not in this reading yet."
-              : "This record quotes the 2026 wording. Earlier sessions are still on the state's page."}{" "}
+              : "This record keeps the wording from 2026 on. Earlier sessions are still on the state's page."}{" "}
             <Offsite href={bill.officialUrl} className="font-medium text-accent">
               Official bill status
             </Offsite>

@@ -9,18 +9,19 @@ const billSearch = {
   topic: "",
   chamber: "",
   status: "",
-  year: "2026" as const,
   committee: "",
   sort: "recent" as const,
   page: 1,
 };
 
 export function SessionRing({
+  year,
   law,
   moving,
   waiting,
   ended,
 }: {
+  year: number;
   law: number;
   moving: number;
   waiting: number;
@@ -40,11 +41,11 @@ export function SessionRing({
   return (
     <section id="session" className="mt-10 flex scroll-mt-6 flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <h2 className={sectionClass}>The session, so far</h2>
+        <h2 className={sectionClass}>The {year} session, so far</h2>
         <ul className="mt-3 space-y-1 text-sm">
           {parts.map((part) => (
             <li key={part.label}>
-              <Link to="/bills" search={{ ...billSearch, moving: part.moving }} className="inline-flex items-baseline gap-2 hover:text-accent">
+              <Link to="/bills" search={{ ...billSearch, year: String(year), moving: part.moving }} className="inline-flex items-baseline gap-2 hover:text-accent">
                 <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: part.stroke }} />
                 <span className="tabular-nums">{part.count.toLocaleString("en-US")}</span>
                 <span>{part.label}</span>
@@ -62,7 +63,7 @@ export function SessionRing({
           const offset = -cursor;
           cursor += length;
           return (
-            <a key={part.label} href={`/bills?moving=${part.moving}`} aria-label={`${part.count} ${part.label}`}>
+            <a key={part.label} href={`/bills?year=${year}&moving=${part.moving}`} aria-label={`${part.count} ${part.label}`}>
               <circle
                 cx="50"
                 cy="50"

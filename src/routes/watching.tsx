@@ -69,7 +69,7 @@ function WatchingPage() {
       ) : listed.length === 0 ? (
         <p className="max-w-3xl text-muted">
           None yet. Open a bill and mark it. The list stays in this browser.{" "}
-          <Link to="/bills" search={{ q: "", topic: "", chamber: "", status: "", year: "2026", committee: "", moving: "moving", sort: "recent", page: 1 }} className="font-medium text-accent">
+          <Link to="/bills" search={{ q: "", topic: "", chamber: "", status: "", year: "current", committee: "", moving: "moving", sort: "recent", page: 1 }} className="font-medium text-accent">
             Browse bills
           </Link>
           .

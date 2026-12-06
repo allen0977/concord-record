@@ -4,7 +4,7 @@ export function asQuery(value: unknown, max: number): string {
 }
 
 const SEARCH_DEFAULTS: Record<string, string> = {
-  year: "2026",
+  year: "current",
   moving: "moving",
   sort: "recent",
   page: "1",

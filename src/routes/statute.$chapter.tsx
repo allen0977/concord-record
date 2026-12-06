@@ -14,13 +14,13 @@ export const Route = createFileRoute("/statute/$chapter")({
     pageHead(
       loaderData ? (loaderData.name ? `RSA ${loaderData.chapter}, ${loaderData.name}` : `RSA ${loaderData.chapter}`) : "Statute",
       loaderData
-        ? `Bills in this session that cite RSA ${loaderData.chapter}. The statute itself stays on the state's site.`
+        ? `Bills from 2026 on that cite RSA ${loaderData.chapter}. The statute itself stays on the state's site.`
         : "That statute is not cited in this session.",
     ),
   notFoundComponent: () => (
     <div>
       <h1 className="font-serif text-3xl font-medium">That statute is not in this session.</h1>
-      <Link to="/bills" search={{ q: "", topic: "", chamber: "", status: "", year: "2026", committee: "", moving: "moving", sort: "recent", page: 1 }} className="mt-4 inline-block text-accent">
+      <Link to="/bills" search={{ q: "", topic: "", chamber: "", status: "", year: "current", committee: "", moving: "moving", sort: "recent", page: 1 }} className="mt-4 inline-block text-accent">
         Back to bills
       </Link>
     </div>

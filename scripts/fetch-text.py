@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Read the published wording of 2026 bills we do not already have.
+"""Read the published wording of bills from the session floor on.
 
-One bill at a time. A bill already in texts.json is not asked again.
+One bill at a time. A bill already stored for its session is not asked again.
+Each session is its own file: src/data/legislature/texts/2026.json, then 2027.json.
 One call asks for at most 40. The workflow repeats that and commits each batch.
 It stops as soon as the state's site stops answering.
 """
@@ -18,7 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BILLS = ROOT / "src" / "data" / "legislature" / "bills.json"
-OUT = ROOT / "src" / "data" / "legislature" / "texts.json"
+TEXT_DIR = ROOT / "src" / "data" / "legislature" / "texts"
+SESSION = ROOT / "src" / "data" / "legislature" / "session.json"
 SKIPPED = ROOT / "data" / "raw" / "text-skipped.json"
 BASE = "https://gc.nh.gov/bill_status/legacy/bs2016/"
 LIMIT = 200_000
@@ -72,6 +74,36 @@ def fetch(url: str) -> str:
         return response.read().decode("utf-8", "replace")
 
 
+def floor() -> int:
+    try:
+        raw = json.loads(SESSION.read_text(encoding="utf-8"))
+        year = int(raw.get("floor", 2026))
+    except (OSError, ValueError, json.JSONDecodeError):
+        year = 2026
+    return year
+
+
+def year_path(year: int) -> Path:
+    return TEXT_DIR / f"{year}.json"
+
+
+def load_stored() -> tuple[dict, dict[int, dict]]:
+    have: dict = {}
+    files: dict[int, dict] = {}
+    if not TEXT_DIR.exists():
+        return have, files
+    for path in TEXT_DIR.glob("*.json"):
+        if not path.stem.isdigit():
+            continue
+        year = int(path.stem)
+        if year < floor():
+            continue
+        data = load_json(path)
+        files[year] = data
+        have.update(data)
+    return have, files
+
+
 def load_json(path: Path) -> dict:
     if not path.exists():
         return {}
@@ -119,17 +151,18 @@ def read_one(bill: dict) -> tuple[dict | None, str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Read new 2026 bill wording, slowly.")
+    parser = argparse.ArgumentParser(description="Read wording for sessions from the floor year on.")
     parser.add_argument("--limit", type=int, default=BATCH, help=f"How many new bills to ask for. Capped at {BATCH}.")
     args = parser.parse_args()
     limit = max(0, min(args.limit, BATCH))
+    oldest = floor()
 
     bills = [
         bill
         for bill in json.loads(BILLS.read_text(encoding="utf-8"))
-        if bill.get("year") == 2026 and bill.get("titled") and bill.get("officialUrl")
+        if isinstance(bill.get("year"), int) and bill["year"] >= oldest and bill.get("titled") and bill.get("officialUrl")
     ]
-    have = load_json(OUT)
+    have, files = load_stored()
     skipped = load_json(SKIPPED)
     pending = [bill for bill in bills if bill["id"] not in have and bill["id"] not in skipped]
     batch = pending[:limit]
@@ -154,12 +187,15 @@ def main() -> int:
             misses += 1
             print(f"{bill.get('number', bill['id'])} has no wording to store.", flush=True)
             continue
+        year = int(bill["year"])
+        slot = files.setdefault(year, {})
+        slot[bill["id"]] = payload
         have[bill["id"]] = payload
-        save(OUT, have)
+        save(year_path(year), slot)
         kept += 1
         print(f"{bill.get('number', bill['id'])} stored ({payload['label']}).", flush=True)
 
-    print(f"stored {kept}, skipped {misses}, {len(have)} in the file.", flush=True)
+    print(f"stored {kept}, skipped {misses}, {len(have)} on file.", flush=True)
     return 2 if stopped else 0
 
 

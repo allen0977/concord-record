@@ -59,7 +59,7 @@ export function billsSearchFor(focus: Focus | null): BillSearch {
     topic: "",
     chamber: "",
     status: "",
-    year: "2026",
+    year: "current",
     committee: "",
     moving: "moving",
     sort: "recent",

@@ -12,7 +12,7 @@ They arrive with one question. The home page is the only place that teaches the 
 
 **They care about a subject, not a number.** They choose Education, or Housing, on the home page. On a phone that list comes before the session ring, so they do not have to pass the chart to reach it. The list is bills still moving. They open two or three, read the sentence, and leave. They do not start on Past hearings or on the board calendar.
 
-**They want the words.** On a bill, The text is the wording the state published, not a summary. Every titled bill from 2026 is in this record. The official copy is linked beside it. The page does not say whether that wording is the introduced bill, an amendment, the chapter, or the final version of a veto. That version is in the first lines of the text. A search for a phrase inside that wording finds the bill, and the row quotes the line. A chapter the bill cites shows its name, and the state's page still has the text. If the wording includes a fiscal note, **The state's estimate** shows cost, revenue, and appropriation as separate lines. A cost is not a check. A bill with no note does not get a zero. An earlier session still sends you to the state's page.
+**They want the words.** On a bill, The text is the wording the state published, not a summary. Every titled bill from 2026 is in this record. A later session is filed beside it, and the lists open on the newest one. The official copy is linked beside the wording. The page does not say whether that wording is the introduced bill, an amendment, the chapter, or the final version of a veto. That version is in the first lines of the text. A search for a phrase inside that wording finds the bill, and the row quotes the line. A chapter the bill cites shows its name, and the state's page still has the text. If the wording includes a fiscal note, **The state's estimate** shows cost, revenue, and appropriation as separate lines. A cost is not a check. A bill with no note does not get a zero. An earlier session still sends you to the state's page.
 
 **They heard which committee, and when.** Someone says "Education, Thursday." The committee name on a bill opens that committee. Hearings still ahead are first. The bills that have not left are under that. Who sits in the chairs is a link to the state's page, not a list copied here. Bills that already left are a count, and that count opens the ordinary bill list. The committee is not in the top menu.
 
@@ -74,7 +74,7 @@ These are real jobs. They do not have a door yet.
 
 **They want the day it would take effect.** That sentence is in the bill, ahead of any fiscal note. Many bills name more than one date. It is not pulled out.
 
-**They want an earlier session.** 2025 is not in this record. The state's page is the door.
+**They want an earlier session.** 2025 is the docket only. The wording we keep starts with 2026. A new session is filed beside it, and the lists open on the newest one once its bills are in the record. The state's page is still the door for anything older.
 
 **They want a summary.** There is no model. The Legislature's analysis stays at the top of the wording. The state's estimate is the fiscal note, not a paraphrase of the bill.
 
