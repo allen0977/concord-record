@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BillList } from "@/components/bill-row";
+import { WeekFigure } from "@/components/figures";
 import { OnThisPage, PageIntro, sectionClass } from "@/components/shell";
 import { loadWeek } from "@/lib/legislature/api";
 
@@ -18,10 +19,11 @@ function WeekPage() {
         title="What happened this week."
         lede={
           data.usingLatest
-            ? `Nothing is dated in the last seven days. The paper trail stops at ${data.newestAction}, so this page shows ${data.span} instead.`
-            : `Bills touched ${data.span}. What was signed, vetoed, or ended is listed first. Motion is not the same as a result.`
+            ? `Nothing is dated in the last seven days. The paper trail stops at ${data.newestAction}, so here is ${data.span}.`
+            : `Signed, vetoed, or ended comes first. The rest only moved, which is not the same as finished.`
         }
       />
+      <WeekFigure signed={data.signedCount} stopped={data.stoppedCount} moved={data.movedCount} />
       <OnThisPage
         links={[
           { href: "#ended", label: "Signed, vetoed, or ended" },
@@ -42,7 +44,7 @@ function WeekPage() {
           title="Still in motion"
           count={data.movedCount}
           days={data.moved}
-          empty={`No other bill was touched ${data.span}.`}
+          empty={`Nothing else moved ${data.span}.`}
         />
       </div>
     </div>

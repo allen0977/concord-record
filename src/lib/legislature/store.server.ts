@@ -5,6 +5,7 @@ import lookupsRaw from "../../data/legislature/lookups.json?raw";
 import meetingsRaw from "../../data/legislature/meetings.json?raw";
 import membersRaw from "../../data/legislature/members.json?raw";
 import metaRaw from "../../data/legislature/meta.json?raw";
+import readStatusRaw from "../../data/legislature/read-status.json?raw";
 import rollcallsRaw from "../../data/legislature/rollcalls.json?raw";
 import townsRaw from "../../data/legislature/towns.json?raw";
 import { citizensCountUrl } from "./civic";
@@ -16,6 +17,7 @@ import { partyMark, sponsorSide } from "./side";
 import { formatPerson } from "./name";
 import { countsDisagree, findTown } from "./votes";
 import { memberMatches, memberTerms } from "./member-query";
+import { committeePage } from "./committees";
 import { compareBills } from "./sort";
 import type { Outcome } from "./plain";
 import type {
@@ -33,6 +35,21 @@ const members = readMembers(membersRaw);
 const lookups = readLookups(lookupsRaw);
 lookups.topics.sort((a, b) => a.localeCompare(b));
 const meta = readMeta(metaRaw);
+const readStatus = readStatusFile(readStatusRaw);
+
+function readStatusFile(raw: string): { ok: boolean; error: string; lastSuccess: string } {
+  try {
+    const parsed = JSON.parse(raw) as { ok?: unknown; error?: unknown; lastSuccess?: unknown };
+    if (typeof parsed.ok !== "boolean") return { ok: true, error: "", lastSuccess: "" };
+    return {
+      ok: parsed.ok,
+      error: typeof parsed.error === "string" ? parsed.error : "",
+      lastSuccess: typeof parsed.lastSuccess === "string" ? parsed.lastSuccess : "",
+    };
+  } catch {
+    return { ok: true, error: "", lastSuccess: "" };
+  }
+}
 
 const billsById = new Map(bills.map((bill) => [bill.id, bill]));
 const billIdByNumber = new Map<string, string>();
@@ -246,7 +263,16 @@ function matchesBill(bill: Bill, query: BillSearch, terms: string[], compact: st
     const codes = [bill.houseCommittee, bill.senateCommittee, bill.currentCommittee];
     if (!codes.includes(query.committee)) return false;
   }
-  if (query.moving !== "all" && !numberQuery(query.q) && !outcomeFor(bill).moving) return false;
+  const outcome = outcomeFor(bill);
+  if (query.moving === "law" || query.moving === "waiting" || query.moving === "ended" || query.moving === "live") {
+    const kind = outcome.kind;
+    const hit =
+      (query.moving === "law" && kind === "law") ||
+      (query.moving === "ended" && kind === "dead") ||
+      (query.moving === "waiting" && kind === "waiting") ||
+      (query.moving === "live" && kind !== "law" && kind !== "dead" && kind !== "waiting");
+    if (!hit) return false;
+  } else if (query.moving !== "all" && !numberQuery(query.q) && !outcome.moving) return false;
   if (!terms.length && !compact) return true;
   const hay = haystack(bill);
   const termsHit = terms.every((term) => hay.includes(term));
@@ -255,7 +281,16 @@ function matchesBill(bill: Bill, query: BillSearch, terms: string[], compact: st
 }
 
 export function getMeta() {
-  return meta;
+  return {
+    ...meta,
+    readOk: readStatus.ok,
+    readError: readStatus.error,
+    lastSuccess: readStatus.lastSuccess,
+  };
+}
+
+export function lookupTown(q: string) {
+  return townView(q);
 }
 
 export function getHome() {
@@ -265,19 +300,31 @@ export function getHome() {
     name: topic,
     count: bills.filter((bill) => bill.year === 2026 && bill.titled && bill.topics.includes(topic) && outcomeFor(bill).moving).length,
   }));
+  const session = { law: 0, moving: 0, waiting: 0, ended: 0 };
+  for (const bill of bills) {
+    if (!bill.titled || bill.year !== 2026) continue;
+    const kind = outcomeFor(bill).kind;
+    if (kind === "law") session.law += 1;
+    else if (kind === "dead") session.ended += 1;
+    else if (kind === "waiting") session.waiting += 1;
+    else session.moving += 1;
+  }
   const recent = bills
     .filter((bill) => bill.titled)
     .slice()
     .sort((a, b) => (b.lastAction || "").localeCompare(a.lastAction || ""))
     .slice(0, 5)
     .map(billHit);
+  const week = getWeek();
   return {
     meta,
     today,
     topicCounts,
+    session,
     upcoming: upcoming.slice(0, 6).map(meetingCard),
     upcomingCount: upcoming.length,
     recent,
+    week: { span: week.span, usingLatest: week.usingLatest },
   };
 }
 
@@ -379,18 +426,29 @@ export function getBill(id: string) {
     houseStatus: bill.houseStatus,
     senateStatus: bill.senateStatus,
     houseCommittee: committee(bill.houseCommittee),
+    houseCommitteeUrl: committeePage(bill.houseCommittee),
     senateCommittee: committee(bill.senateCommittee),
+    senateCommitteeUrl: committeePage(bill.senateCommittee),
     currentCommittee: committee(bill.currentCommittee),
     topics: bill.topics,
     side: sponsorSide(bill.sponsors.map((sponsor) => sponsor.party)),
-    sponsors: bill.sponsors.map((sponsor) => ({
-      id: sponsor.id,
-      name: sponsor.name ? formatPerson(sponsor.name) : "Not on the current roster",
-      party: partyMark(sponsor.party),
-      email: membersById.get(sponsor.id)?.email ?? "",
-      prime: sponsor.prime,
-      linked: Boolean(sponsor.name),
-    })),
+    sponsors: bill.sponsors.map((sponsor) => {
+      const person = membersById.get(sponsor.id);
+      const contact = person ? memberContact(sponsor.id) : { phone: "", staff: "", staffEmail: "" };
+      return {
+        id: sponsor.id,
+        name: sponsor.name ? formatPerson(sponsor.name) : "Not on the current roster",
+        party: partyMark(sponsor.party),
+        email: person?.email ?? "",
+        phone: contact.phone,
+        staff: contact.staff,
+        chamber: person ? chamberName(person.chamber) : "",
+        district: person?.district ?? "",
+        county: person?.county ?? "",
+        prime: sponsor.prime,
+        linked: Boolean(sponsor.name && person),
+      };
+    }),
     officialUrl: bill.officialUrl,
     citizensUrl: citizensCountUrl(bill.number, chronological, bill.year),
     hearingLabel: bill.nextHearing ? hearingFactLabel(bill.nextHearing, today) : "",
@@ -431,24 +489,29 @@ export function searchHearings(query: HearingSearch) {
     .split(/\s+/)
     .map((term) => term.trim())
     .filter(Boolean);
-  const matched = hearings.filter((hearing) => {
+  const base = hearings.filter((hearing) => {
     const bill = billsById.get(hearing.billId);
     if (!bill) return false;
     if (query.topic && !bill.topics.includes(query.topic)) return false;
-    if (query.kind && hearing.kind !== query.kind) return false;
     if (!terms.length) return true;
     const hay = `${bill.number} ${bill.title} ${hearing.detail} ${hearing.place} ${hearing.kind}`.toLowerCase();
     return terms.every((term) => hay.includes(term));
   });
+  const matched = query.kind ? base.filter((hearing) => hearing.kind === query.kind) : base;
   matched.sort((a, b) => (b.at || "").localeCompare(a.at || ""));
   const pages = Math.max(1, Math.ceil(matched.length / PAGE));
   const page = Math.min(query.page, pages);
   const start = (page - 1) * PAGE;
+  const kinds = { hearing: 0, executive: 0, work: 0 };
+  for (const hearing of base) {
+    if (hearing.kind === "hearing" || hearing.kind === "executive" || hearing.kind === "work") kinds[hearing.kind] += 1;
+  }
   return {
     total: matched.length,
     page,
     pages,
     topics: lookups.topics.slice().sort((a, b) => a.localeCompare(b)),
+    kinds,
     items: matched.slice(start, start + PAGE).map((hearing) => {
       const bill = billsById.get(hearing.billId)!;
       return {
@@ -465,11 +528,12 @@ export function searchHearings(query: HearingSearch) {
   };
 }
 
-export function searchMembers(query: { q: string; chamber: string; county: string; page: number }) {
+export function searchMembers(query: { q: string; chamber: string; county: string; party: string; page: number }) {
   const terms = memberTerms(query.q);
   const county = query.county.toLowerCase();
   const matched = members.filter((member) => {
     if (query.chamber && member.chamber !== query.chamber) return false;
+    if (query.party && partyMark(member.party) !== query.party) return false;
     if (county && member.county.toLowerCase() !== county) return false;
     return memberMatches(member, terms, formatPerson(member.name));
   });
@@ -497,7 +561,23 @@ export function searchMembers(query: { q: string; chamber: string; county: strin
       billCount: member.billCount,
     })),
     town: townView(query.q),
+    body: {
+      house: partyTally("H"),
+      senate: partyTally("S"),
+    },
   };
+}
+
+function partyTally(chamber: "H" | "S") {
+  const tally = { r: 0, d: 0, i: 0 };
+  for (const member of members) {
+    if (member.chamber !== chamber) continue;
+    const code = partyMark(member.party);
+    if (code === "R") tally.r += 1;
+    else if (code === "D") tally.d += 1;
+    else if (code === "I") tally.i += 1;
+  }
+  return tally;
 }
 
 function memberContact(id: string) {
@@ -633,13 +713,20 @@ export function getWeek() {
   const start = addDays(end, -6);
   const ended: ReturnType<typeof weekHit>[] = [];
   const moved: ReturnType<typeof weekHit>[] = [];
+  let signedCount = 0;
+  let stoppedCount = 0;
   for (const bill of bills) {
     const day = (bill.lastAction || "").slice(0, 10);
     if (!day || day < start || day > end) continue;
     const outcome = outcomeFor(bill);
     const hit = weekHit(bill, day);
-    if (outcome.kind === "law" || outcome.kind === "dead") ended.push(hit);
-    else moved.push(hit);
+    if (outcome.kind === "law") {
+      ended.push(hit);
+      signedCount += 1;
+    } else if (outcome.kind === "dead") {
+      ended.push(hit);
+      stoppedCount += 1;
+    } else moved.push(hit);
   }
   ended.sort((a, b) => b.day.localeCompare(a.day) || a.number.localeCompare(b.number));
   moved.sort((a, b) => b.day.localeCompare(a.day) || a.number.localeCompare(b.number));
@@ -653,6 +740,8 @@ export function getWeek() {
     ended: groupByDay(ended, "desc"),
     moved: groupByDay(moved, "desc"),
     endedCount: ended.length,
+    signedCount,
+    stoppedCount,
     movedCount: moved.length,
   };
 }

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { formatRead } from "@/lib/legislature/format";
 
@@ -33,28 +33,51 @@ export function lifeClass(life: string): string {
 
 export function CopyLink() {
   const [copied, setCopied] = useState(false);
+  const [share, setShare] = useState(false);
+
+  useEffect(() => {
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    setShare(coarse && typeof navigator.share === "function");
+  }, []);
+
+  function copy() {
+    void navigator.clipboard.writeText(window.location.href).then(() => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    });
+  }
 
   return (
     <button
       type="button"
       className="text-sm font-medium text-accent"
       onClick={() => {
-        void navigator.clipboard.writeText(window.location.href).then(() => {
-          setCopied(true);
-          window.setTimeout(() => setCopied(false), 2000);
+        if (!share) {
+          copy();
+          return;
+        }
+        void navigator.share({ title: document.title, url: window.location.href }).catch((error: unknown) => {
+          if (error instanceof DOMException && error.name === "AbortError") return;
+          copy();
         });
       }}
     >
-      <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>
+      <span aria-live="polite">{copied ? "Link copied" : share ? "Share" : "Copy link"}</span>
     </button>
   );
 }
 
 export function Shell({
   generatedAt,
+  readOk = true,
+  readError = "",
+  lastSuccess = "",
   children,
 }: {
   generatedAt: string;
+  readOk?: boolean;
+  readError?: string;
+  lastSuccess?: string;
   children: React.ReactNode;
 }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
@@ -75,7 +98,10 @@ export function Shell({
           </Link>
           <div className="mt-3 h-0.5 bg-ink" />
           <div className="mt-0.5 h-px bg-ink" />
-          <nav className="flex flex-wrap" aria-label="Primary">
+        </div>
+      </header>
+      <nav className="sticky top-0 z-20 bg-paper" aria-label="Primary">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap px-4">
             {LINKS.map((link) => {
               const active =
                 pathname === link.to ||
@@ -96,17 +122,23 @@ export function Shell({
                 </Link>
               );
             })}
-          </nav>
         </div>
-      </header>
+      </nav>
+      {readOk ? null : (
+        <p className="border-b border-line bg-paper" role="status">
+          <span className="mx-auto block w-full max-w-6xl px-4 py-3 text-sm text-ink">
+            The last read failed. This is the previous record{lastSuccess ? `, from ${formatRead(lastSuccess)}` : ""}. {readError}
+          </span>
+        </p>
+      )}
       <main id="content" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
         {children}
       </main>
       <footer className="border-t border-line">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-6 text-sm text-muted sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-xl">
-            <p>Public legislative data, rearranged. Not an official General Court site.</p>
-            <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+        <div className="mx-auto w-full max-w-6xl px-4 py-6 text-sm text-muted">
+          <p>Public legislative data, rearranged. Not an official General Court site.</p>
+          <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between">
+            <nav aria-label="Also on the record" className="flex flex-wrap gap-x-4 gap-y-1">
               <Offsite href="https://gc.nh.gov" className="font-medium text-accent">
                 General Court
               </Offsite>
@@ -114,11 +146,11 @@ export function Shell({
                 The official record
               </Link>
               <Link to="/schedule" className="font-medium text-accent">
-                Boards and commissions
+                Meeting schedule
               </Link>
-            </p>
+            </nav>
+            <p>Record read {formatRead(generatedAt)}.</p>
           </div>
-          <p>Record read {formatRead(generatedAt)}.</p>
         </div>
       </footer>
     </div>
@@ -152,7 +184,7 @@ export function Field({ label, children }: { label: string; children: React.Reac
   );
 }
 
-export const sectionClass = "border-t-2 border-ink pt-2 font-serif text-2xl font-medium tracking-tight scroll-mt-6";
+export const sectionClass = "w-fit border-t-2 border-ink pt-2 font-serif text-2xl font-medium tracking-tight scroll-mt-6";
 
 export function OnThisPage({ links }: { links: { href: string; label: string }[] }) {
   if (links.length < 2) return null;
@@ -357,7 +389,7 @@ export function PageWord({ direction, children }: { direction: "back" | "forward
 
 export function Offsite({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
   return (
-    <a href={href} className={["inline-flex items-center gap-1", className].filter(Boolean).join(" ")} target="_blank" rel="noreferrer">
+    <a href={href} className={["inline-flex items-center gap-1 underline decoration-line underline-offset-4", className].filter(Boolean).join(" ")} target="_blank" rel="noreferrer">
       {children}
       <ExternalMark />
       <span className="sr-only"> (opens another site)</span>
@@ -367,7 +399,7 @@ export function Offsite({ href, className, children }: { href: string; className
 
 export function MailLink({ email, className }: { email: string; className?: string }) {
   return (
-    <a href={`mailto:${email}`} className={["inline-flex items-center gap-1.5", className].filter(Boolean).join(" ")}>
+    <a href={`mailto:${email}`} className={["inline-flex items-center gap-1.5 underline decoration-line underline-offset-4", className].filter(Boolean).join(" ")}>
       <MailMark />
       {email}
     </a>
@@ -376,7 +408,7 @@ export function MailLink({ email, className }: { email: string; className?: stri
 
 export function PhoneLink({ phone, className }: { phone: string; className?: string }) {
   return (
-    <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className={["inline-flex items-center gap-1.5", className].filter(Boolean).join(" ")}>
+    <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className={["inline-flex items-center gap-1.5 underline decoration-line underline-offset-4", className].filter(Boolean).join(" ")}>
       <PhoneMark />
       {phone}
     </a>

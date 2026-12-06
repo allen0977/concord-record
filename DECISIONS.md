@@ -4,6 +4,114 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-05 — What an accessibility pass can honestly claim
+
+Checked against WCAG 2.2 AA, the bar used by federal sites. Body text, party letters, and the green and red numbers already cleared 4.5 to 1. The pale borders did not, so the line is darker. The sand hearing slice did not, so it is darker too. A link in a sentence is underlined, not colored only. A coming day says in text whether you can speak. The session ring's slices have names, and the picture is not marked as one image with links trapped inside. Focus stays visible in Windows high contrast. This is not a certification. A full pass still wants a screen reader and a keyboard, on the published pages.
+
+## 2026-12-05 — A bad read does not replace the record
+
+The refresh writes into a staging folder. It replaces the live files only if the new read is about the size of the last good one, and still has the towns. A failed read leaves the bills alone and says so at the top of the page. A daily job runs the refresh. A town looked up on Legislators is remembered on the device, and a bill shows those people and their yea or nay. It is not an account. Calendar files, a watched list, and the statutory text are written down in PHASE2.md and are not built yet.
+
+## 2026-12-05 — Borrow the source, not the paint
+
+The General Court site uses color without a meaning. This site does not take that palette, or the seal, because both would make it look official. Their names stay on their things: docket, LSR, journal, meeting schedule. The footer link is the way back. The timestamp does not repeat it.
+
+## 2026-12-05 — A slice opens the list
+
+A bar is clickable when the slice is a list. The address is the filter. House Republicans stay on Legislators. A hearing kind stays on Past hearings and keeps the rest of the search. A legislator's bills stay on that person. Clicking the same slice again clears it. Yea or nay on one roll call opens the names and does not leave the vote.
+
+## 2026-12-05 — Legislators gets a menu
+
+The page grew a roster and a picture of both chambers. The menu names them. When a town is on the page, that card is the first jump. The list is headed The roster, so the menu word is on the page.
+
+## 2026-12-05 — The job comes before the picture
+
+On a phone, bills by topic come before the session ring. On Legislators, the search comes before the party bars, and the bars sit under the list. The home card for the week names the dates when the record is older than seven days. A vote says to look up the town if you do not know the name. The five menu words stick. The masthead does not. On a phone, Copy link opens the system share sheet when the phone has one.
+
+## 2026-12-05 — A vote is not a party
+
+Yea and nay were a black bar and a gray bar. That does not say which side is which. They now use the same bar as the rest of the site: a gap, a stripe on the second color, and the counts underneath. Yea is green, the same green as a bill that was signed, because both are the yes and the word says which. Nay is brown. It is not the Republican red, and not the red of a bill that ended.
+
+## 2026-12-05 — A sliver is allowed to be a little wide
+
+One independent is too thin to see if the bar is exact. The sliver is drawn a little wider than the count, so it can be seen. The numbers underneath stay exact. Red against blue is still the shape of the chamber.
+
+## 2026-12-05 — A seat too thin to draw
+
+The party bar was three dark colors. The Democrat side is a lighter blue with a stripe, so the difference is not hue alone. A gap sits between the sides.
+
+## 2026-12-05 — Color only means one thing
+
+Green is a bill that was signed. Red is a bill that was vetoed or ended. This week no longer paints the mixed count red. A hearing bar is black, blue, and sand, because the old black, navy, and gray sat too close. The caption names the public hearing. It does not narrate which slice is dark.
+
+## 2026-12-05 — A picture only where the page has a number
+
+The session ring and the bill path stay the only ones of their kind. Legislators get the party split of each chamber, for the whole roster. This week gets two figures, finished and still moving. Speak gets the days you can still show up, black if you can speak and gray if you can only watch. A person's bills, and the past-hearings search, get a bar in the colors of what they are counting. Bills, the schedule, and the official record stay words. A chart there would only repeat a list.
+
+## 2026-12-05 — Don't announce a sort you can't change
+
+The legislator list said "by last name." There is no other order. The line now says how many, and which page.
+
+## 2026-12-05 — A number gets a noun
+
+The roster showed 56 and never said 56 of what. A screen reader was told. A person looking at the page was not. It now says 56 bills. A roll call says 192 yea and 164 nay, not 192–164. The list of legislators says it is sorted by last name, not just "last name."
+
+## 2026-12-05 — A menu word is a heading
+
+Speak listed Hearings in the menu and never printed the word. The dates started immediately. The heading is there now, including when the list is empty. An empty section stays linked. The sentence under it is the thing the menu is for. Greying it would hide the only explanation on the page.
+
+## 2026-12-05 — A heading rule is as wide as the title
+
+The black rule over a section was the width of whatever box the heading sat in. Still in motion stretched across the page. Bills by topic stopped at the words. Every section heading now uses one rule, and that rule stops at the end of the title. The menu rule over On this page stays the width of the page. It is a menu, not a heading.
+
+## 2026-12-05 — The ring is a door
+
+The session picture sits under On this page, with the words on the left and the ring on the right. Each color opens the bills it counts. Became law, waiting, and ended are their own lists. Still moving on the ring leaves waiting out, because waiting is its own slice. The older Still moving switch on Bills still includes waiting.
+
+## 2026-12-05 — A square is the House
+
+There is no mark a reader already knows for the House against the Senate. The state seal is one picture for both. On the path, a square is the House and a triangle is the Senate. The circle stays for a step that belongs to both, or to the governor. The sentence above the line says so. The shapes matter on a phone, where left and right collapse.
+
+## 2026-12-05 — Two pictures, and no pie of topics
+
+A bill can sit in two topics, so a pie of topics would count it twice. The session ring counts each bill once: became law, still moving, waiting, or ended. The number in the middle is the share that became law. A roll call is a bar, not a circle. Ink is yea. The gray is nay. A legislator's bar is the same, and it is how they voted, not whether the bill passed.
+
+## 2026-12-05 — The path is the story, not every docket line
+
+A bill page draws the lines we already translate, oldest first. The House sits on the left of one rule, the Senate on the right. The governor, enrollment, and a conference sit on the rule. The last step is the filled dot. A bill with fewer than two such lines gets no drawing. The docket underneath is still every official line.
+
+## 2026-12-05 — A committee name opens the committee
+
+The code in the dump is not the id in the address. House Commerce is H43 in the file and id=29 on the site. The link is matched by chamber and name. A special committee, a conference, or a renamed committee such as the old Education committee stays plain text. The name in a bill row stays plain too, because that whole row already opens the bill.
+
+## 2026-12-05 — One official page, on the legislator
+
+A House member links to member.aspx?pid= with the roster id. A senator links to the district biography, district08.aspx, which is the page the town search already calls a biography. The link sits on that person's page. A name in a list still opens our page, not the state's, because a row of sponsors should not grow a second destination.
+
+## 2026-12-05 — Say what the page is, in a person's voice
+
+The introductions were describing the files: a published window, a roster file, a session table, a snapshot. A page now says what you are looking at. A dry line stays where it earns it: the scavenger hunt, you do not have to be a lawyer, the calendar forgets, the paper trail stops, useful and rarely why you came. A warning stays plain. No joke on a date, a bill number, or a sign-in form.
+
+## 2026-12-05 — A vote heading is not a side
+
+"The count is the tally" repeated itself, and "open a side" named nothing on the page. The line now says the number is the published count, a heading opens the names, and the journal is the official record of that day.
+
+## 2026-12-05 — A sponsor row is a seat, not only a name
+
+The bill lists the seat under the name: chamber, district, and county. Phone and email share the next line. Staff is there when the town page named one. Prime or co-sponsor stays on the right. The city is left off, because that line is often the State House.
+
+## 2026-12-05 — A bill row leads with the sentence
+
+Still moving beside "interim study did not recommend bringing it back" said two different things. The sentence is the status. Still moving is left off, because it only means the bill is not a law and has not ended. Became law, Ended, and Waiting stay, and they keep their color. The official subject and the committee stay, on the same line as the topic chip, so the right side of the row is not empty. The chip is our word. The gray text is Concord's.
+
+## 2026-12-05 — The meeting schedule keeps its name
+
+The General Court calls the list the House Meeting Schedule and the Senate Meeting Schedule. Boards and commissions was our description. This snapshot is 20 commissions, 7 boards, 6 councils, and 11 committees, so that name left part of the list out. The heading is Meeting schedule. One sentence still says most of it is not a hearing on a bill.
+
+## 2026-12-05 — Bills by topic says what the number is
+
+The home grid is a door, and it is not the loud one. Speak stays that. Each box is bills still moving this session, under a word we chose, such as Education. The number is how many. A bill can be in more than one. The official subject on the bill can be narrower. The link beside the heading is All bills, not Still moving, because the grid is already only those.
+
 ## 2026-12-05 — A committee tally is not a link
 
 `(Vote 11-0; )` is the committee's count on that report. The blank after the semicolon is where `RC` would sit. Even a committee line marked `RC` is skipped, because those names are not in the floor roll-call file. There is no 11–0, and nothing dated that day, in the file. Linking it to How they voted would open a different vote, or nothing. The plain sentence says the outcome. The count stays in the gray official wording.

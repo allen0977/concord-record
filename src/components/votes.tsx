@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { ShareBar } from "@/components/figures";
 import { SideMark, controlClass, sectionClass, Offsite } from "@/components/shell";
 import { VOTE_ORDER, voteWord } from "@/lib/legislature/votes";
 
@@ -58,9 +59,9 @@ export function NamedVotes({
     <section id="how-they-voted" className="mt-10 scroll-mt-6">
       <h2 className={sectionClass}>How they voted</h2>
       {votes.length ? (
-        <p className="mt-2 max-w-3xl text-sm text-muted">The count is the tally. Open a side for the names. The journal is the official narrative of that day.</p>
+        <p className="mt-2 max-w-3xl text-sm text-muted">Open a heading for the names. The journal is the official record of that day.</p>
       ) : (
-        <p className="mt-2 max-w-3xl text-sm text-muted">The docket records the count. The journal is the official narrative of that day.</p>
+        <p className="mt-2 max-w-3xl text-sm text-muted">The docket records the count. The journal is the official record of that day.</p>
       )}
       {votes.length ? (
         <div className="mt-4 space-y-4">
@@ -78,7 +79,7 @@ export function NamedVotes({
                   {call.result ? ` · ${call.result}` : ""}
                 </p>
                 <p className="font-medium tabular-nums">
-                  {call.yeas}–{call.nays}
+                  {call.yeas} yea · {call.nays} nay
                 </p>
               </div>
               <p className="mt-1">{call.motion}</p>
@@ -102,8 +103,36 @@ export function NamedVotes({
   );
 }
 
+const nayStripe = { backgroundImage: "repeating-linear-gradient(135deg, transparent 0 3px, rgba(255,255,255,0.45) 3px 4px)" };
+
+function VoteBar({
+  yea,
+  nay,
+  other = 0,
+  onPick,
+  open,
+}: {
+  yea: number;
+  nay: number;
+  other?: number;
+  onPick?: (vote: string) => void;
+  open?: string | null;
+}) {
+  return (
+    <ShareBar
+      allowSingle
+      parts={[
+        { label: "yea", count: yea, className: "bg-law", onSelect: onPick ? () => onPick("Yea") : undefined, current: open === "Yea" },
+        { label: "nay", count: nay, className: "bg-nay", style: nayStripe, onSelect: onPick ? () => onPick("Nay") : undefined, current: open === "Nay" },
+        { label: "other", count: other, className: "bg-faint" },
+      ]}
+    />
+  );
+}
+
 function VoteCard({ vote }: { vote: NamedVote }) {
   const [q, setQ] = useState("");
+  const [openVote, setOpenVote] = useState<string | null>(null);
   const query = q.trim().toLowerCase();
   const groups = [...vote.groups].sort((a, b) => VOTE_ORDER.indexOf(a.vote as (typeof VOTE_ORDER)[number]) - VOTE_ORDER.indexOf(b.vote as (typeof VOTE_ORDER)[number]));
   const found = query
@@ -116,10 +145,16 @@ function VoteCard({ vote }: { vote: NamedVote }) {
           {vote.chamber}
           {vote.when ? ` · ${vote.when}` : ""}
         </p>
-        <p className="font-medium tabular-nums">
-          {vote.yea}–{vote.nay}
-        </p>
       </div>
+      <VoteBar
+        yea={vote.yea}
+        nay={vote.nay}
+        open={openVote}
+        onPick={(key) => {
+          setQ("");
+          setOpenVote((current) => (current === key ? null : key));
+        }}
+      />
       <p className="mt-1">{vote.motion}</p>
       {vote.question ? <p className="mt-1 text-sm text-muted">{vote.question}</p> : null}
       {vote.disagree ? (
@@ -127,10 +162,16 @@ function VoteCard({ vote }: { vote: NamedVote }) {
           The published count is {vote.yea}–{vote.nay}. The names add up to {vote.namedYea}–{vote.namedNay}. Both are shown. The names are what the file lists.
         </p>
       ) : null}
-      <label className="mt-3 block max-w-sm">
-        <span className="sr-only">Find a legislator on this vote</span>
-        <input value={q} onChange={(event) => setQ(event.target.value)} placeholder="Find a name" className={controlClass} />
+      <label className="mt-3 block max-w-sm text-sm font-medium">
+        Find a legislator on this vote
+        <input value={q} onChange={(event) => setQ(event.target.value)} placeholder="A name" className={`${controlClass} mt-1`} />
       </label>
+      <p className="mt-2 text-sm text-muted">
+        Don't know the name?{" "}
+        <Link to="/members" search={{ q: "", chamber: "", county: "", party: "", page: 1 }} className="font-medium text-accent">
+          See who represents your town.
+        </Link>
+      </p>
       {query ? (
         found.length ? (
           <ul className="mt-3 divide-y divide-line">
@@ -147,7 +188,13 @@ function VoteCard({ vote }: { vote: NamedVote }) {
       ) : (
         <div className="mt-3 space-y-2">
           {groups.map((group) => (
-            <details key={group.vote} className="rounded-md border border-line px-3 py-2">
+            <details
+              key={group.vote}
+              id={`names-${vote.id}-${group.vote}`}
+              className="rounded-md border border-line px-3 py-2"
+              open={openVote === group.vote}
+              onToggle={(event) => setOpenVote(event.currentTarget.open ? group.vote : null)}
+            >
               <summary className="cursor-pointer text-sm font-medium">
                 {voteWord(group.vote)} <span className="tabular-nums text-muted">{group.people.length}</span>
               </summary>
@@ -168,6 +215,9 @@ function VoteCard({ vote }: { vote: NamedVote }) {
 
 export function MemberVotes({ votes }: { votes: MemberVote[] }) {
   if (!votes.length) return null;
+  const yea = votes.filter((vote) => vote.vote === "Yea").length;
+  const nay = votes.filter((vote) => vote.vote === "Nay").length;
+  const other = votes.length - yea - nay;
   const preview = votes.slice(0, 8);
   const rest = votes.slice(8);
   return (
@@ -176,7 +226,8 @@ export function MemberVotes({ votes }: { votes: MemberVote[] }) {
         How they voted
         <span className="ml-2 text-lg text-muted tabular-nums">{votes.length}</span>
       </h2>
-      <p className="mt-2 max-w-3xl text-sm text-muted">Yea or nay is their vote on that motion, not whether the bill passed.</p>
+      <p className="mt-2 max-w-3xl text-sm text-muted">Yea or nay is how they voted on that motion. It is not whether the bill passed.</p>
+      <VoteBar yea={yea} nay={nay} other={other} />
       <VoteRows votes={preview} />
       {rest.length ? (
         <details className="mt-3">

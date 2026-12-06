@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { BillNumber, ChamberWord, CopyLink, MailLink, Offsite, OnThisPage, SideMark, chipClass, lifeClass, sectionClass } from "@/components/shell";
+import { BillNumber, ChamberWord, CopyLink, MailLink, Offsite, OnThisPage, PhoneLink, SideMark, StaffLine, chipClass, lifeClass, sectionClass } from "@/components/shell";
+import { BillPath } from "@/components/bill-path";
 import { NamedVotes } from "@/components/votes";
+import { YourTown } from "@/components/your-town";
 import { loadBill } from "@/lib/legislature/api";
 import { CHAPTERED, CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN, SUBSCRIBE, VOTING_RECORDS } from "@/lib/legislature/civic";
+import { billPath } from "@/lib/legislature/path";
 import { keyFor, splitOfficial, type Code } from "@/lib/legislature/shorthand";
 
 export const Route = createFileRoute("/bill/$billId")({
@@ -28,6 +31,7 @@ export const Route = createFileRoute("/bill/$billId")({
 
 function BillPage() {
   const bill = Route.useLoaderData();
+  const path = billPath(bill.docket);
 
   return (
     <article>
@@ -68,8 +72,8 @@ function BillPage() {
         ) : null}
         {bill.houseCommittee || bill.senateCommittee || bill.chapter || bill.nextHearing ? (
           <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 border-t border-line pt-4 sm:grid-cols-2">
-            {bill.houseCommittee ? <Fact label="House committee" value={bill.houseCommittee} /> : null}
-            {bill.senateCommittee ? <Fact label="Senate committee" value={bill.senateCommittee} /> : null}
+            {bill.houseCommittee ? <Fact label="House committee" value={bill.houseCommittee} href={bill.houseCommitteeUrl} /> : null}
+            {bill.senateCommittee ? <Fact label="Senate committee" value={bill.senateCommittee} href={bill.senateCommitteeUrl} /> : null}
             {bill.chapter ? <Fact label="Chapter" value={bill.chapter} /> : null}
             {bill.nextHearing ? (
               <Fact label={bill.hearingLabel} value={`${bill.nextHearing}${bill.nextPlace ? ` · ${bill.nextPlace}` : ""}`} />
@@ -104,15 +108,18 @@ function BillPage() {
           { href: "#sponsors", label: "Sponsors" },
           { href: "#hearings", label: "Hearings" },
           ...(bill.namedVotes.length || bill.rollCalls.length ? [{ href: "#how-they-voted", label: "How they voted" }] : []),
+          ...(path.length >= 2 ? [{ href: "#path", label: "The path" }] : []),
           ...(bill.docket.length ? [{ href: "#docket", label: "Docket" }] : []),
         ]}
       />
+
+      <YourTown votes={bill.namedVotes} />
 
       {bill.life === "Became law" || bill.life === "Ended" ? null : (
       <section id="weigh-in" className="mt-8 max-w-3xl scroll-mt-6">
         <h2 className={sectionClass}>Weigh in</h2>
         <p className="mt-2 text-sm text-muted">
-          The forms cannot open on {bill.number}. Pick the hearing date, then the bill. The House form asks for an account first. Citizens Count writes the staff summary.
+          The sign-in form will not open on {bill.number}. Pick the day, then the bill. The House asks you to make an account first. Citizens Count writes the plain-language summary.
         </p>
         <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
           <Offsite href={HOUSE_SIGN_IN} className="text-accent">House sign-in</Offsite>
@@ -126,27 +133,39 @@ function BillPage() {
       <section id="sponsors" className="mt-10 scroll-mt-6">
         <h2 className={sectionClass}>Sponsors</h2>
         {bill.sponsors.length === 0 ? (
-          <p className="mt-3 text-muted">No sponsors in the current roster file.</p>
+          <p className="mt-3 text-muted">No sponsors on the current roster.</p>
         ) : (
           <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
-            {bill.sponsors.map((sponsor) => (
-              <li key={`${sponsor.id}-${sponsor.name}`} className="px-4 py-3">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="flex min-w-0 flex-wrap items-center gap-2">
-                    {sponsor.linked ? (
-                      <Link to="/member/$personId" params={{ personId: sponsor.id }} className="font-medium text-accent">
-                        {sponsor.name}
-                      </Link>
-                    ) : (
-                      <span>{sponsor.name}</span>
-                    )}
-                    <SideMark side={sponsor.party} />
-                  </span>
-                  <span className="shrink-0 text-sm text-muted">{sponsor.prime ? "Prime" : "Co-sponsor"}</span>
-                </div>
-                {sponsor.email ? <MailLink email={sponsor.email} className="text-sm font-medium text-accent" /> : null}
-              </li>
-            ))}
+            {bill.sponsors.map((sponsor) => {
+              const seat = [sponsor.chamber, sponsor.district ? `District ${sponsor.district}` : "", sponsor.county].filter(Boolean).join(" · ");
+              return (
+                <li key={`${sponsor.id}-${sponsor.name}`} className="px-4 py-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="flex flex-wrap items-center gap-2">
+                        {sponsor.linked ? (
+                          <Link to="/member/$personId" params={{ personId: sponsor.id }} className="font-medium text-accent">
+                            {sponsor.name}
+                          </Link>
+                        ) : (
+                          <span className="font-medium">{sponsor.name}</span>
+                        )}
+                        <SideMark side={sponsor.party} />
+                      </p>
+                      {seat ? <p className="mt-1 text-sm text-muted">{seat}</p> : null}
+                      {sponsor.phone || sponsor.email ? (
+                        <p className="mt-2 flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5">
+                          {sponsor.phone ? <PhoneLink phone={sponsor.phone} className="text-sm font-medium text-accent" /> : null}
+                          {sponsor.email ? <MailLink email={sponsor.email} className="text-sm font-medium text-accent" /> : null}
+                        </p>
+                      ) : null}
+                      {sponsor.staff ? <StaffLine name={sponsor.staff} className="mt-1" /> : null}
+                    </div>
+                    <span className="shrink-0 text-sm text-muted">{sponsor.prime ? "Prime" : "Co-sponsor"}</span>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         )}
       </section>
@@ -154,7 +173,7 @@ function BillPage() {
       <section id="hearings" className="mt-10 scroll-mt-6">
         <h2 className={sectionClass}>Hearings</h2>
         {bill.hearings.length === 0 ? (
-          <p className="mt-3 text-muted">No hearing, executive session, or work session line was found.</p>
+          <p className="mt-3 text-muted">No hearing on the record.</p>
         ) : (
           <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
             {bill.hearings.map((hearing, index) => (
@@ -171,6 +190,8 @@ function BillPage() {
 
       <NamedVotes votes={bill.namedVotes} journals={bill.rollCalls} />
 
+      <BillPath entries={bill.docket} />
+
       <section id="docket" className="mt-10 scroll-mt-6">
         {bill.docket.length === 0 ? (
           <p className="text-muted">No docket lines for this bill.</p>
@@ -178,7 +199,7 @@ function BillPage() {
           <details>
             <summary className={`cursor-pointer ${sectionClass}`}>Docket</summary>
             <p className="mt-3 max-w-3xl text-sm text-muted">
-              Newest action first. The sentence is a reading of that line. The gray text is the wording Concord used. Dotted words are codes. Hover one on a computer, or tap it.
+              Newest first. The sentence is ours. The gray line is Concord's. A dotted word is a code. Hover it, or tap it.
             </p>
             <ol className="mt-4 space-y-4">
               {bill.docket.map((entry, index) => (
@@ -247,7 +268,7 @@ function Shorthand({ texts }: { texts: string[] }) {
   return (
     <section className="mt-8 rounded-md border border-line px-4 py-4 sm:px-5">
       <h3 className="font-serif text-xl font-medium">Shorthand on this bill</h3>
-      <p className="mt-1 text-sm text-muted">The codes and phrases that appear in the official lines above.</p>
+      <p className="mt-1 text-sm text-muted">The dotted words, spelled out.</p>
       {key.phrases.length ? (
         <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {key.phrases.map((phrase) => (
@@ -275,11 +296,19 @@ function Shorthand({ texts }: { texts: string[] }) {
   );
 }
 
-function Fact({ label, value }: { label: string; value: string }) {
+function Fact({ label, value, href }: { label: string; value: string; href?: string }) {
   return (
     <div>
       <dt className="text-sm text-muted">{label}</dt>
-      <dd className="font-medium">{value}</dd>
+      <dd className="font-medium">
+        {href ? (
+          <Offsite href={href} className="text-accent">
+            {value}
+          </Offsite>
+        ) : (
+          value
+        )}
+      </dd>
     </div>
   );
 }

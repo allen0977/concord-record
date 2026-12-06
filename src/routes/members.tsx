@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Offsite, Field, MailLink, PageIntro, PageWord, Pager, PhoneLink, SearchMark, SideMark, StaffLine, buttonClass, controlClass, pageLinkClass, pageNextClass, sectionClass } from "@/components/shell";
+import { ShareBar } from "@/components/figures";
+import { RememberTown } from "@/components/your-town";
+import { Offsite, Field, MailLink, OnThisPage, PageIntro, PageWord, Pager, PhoneLink, SearchMark, SideMark, StaffLine, buttonClass, controlClass, pageLinkClass, pageNextClass, sectionClass } from "@/components/shell";
 import { loadMembers } from "@/lib/legislature/api";
 import { CITIZENS_TOWN } from "@/lib/legislature/civic";
-import { asQuery, searchAction } from "@/lib/legislature/query";
+import { asQuery, searchAction, stringifySearch } from "@/lib/legislature/query";
 
 const pageLink = pageLinkClass;
 const pageNext = pageNextClass;
@@ -12,6 +14,7 @@ export const Route = createFileRoute("/members")({
     q: asQuery(search.q, 120),
     chamber: search.chamber === "H" || search.chamber === "S" ? search.chamber : "",
     county: typeof search.county === "string" ? search.county : "",
+    party: search.party === "R" || search.party === "D" || search.party === "I" ? search.party : "",
     page: Math.max(1, Math.floor(Number(search.page)) || 1),
   }),
   loaderDeps: ({ search }) => search,
@@ -31,14 +34,14 @@ function MembersPage() {
         lede="Search a town for the senator, the representatives, and the phone. Search a name for the bills they filed."
       />
       <p className="mb-6 max-w-3xl text-sm text-muted">
-        House district numbers start over in each county, so district 6 is a different seat in Belknap than in Cheshire. Choose the county, then search the number. Cities split into wards are still clearest on{" "}
+        House districts start over in every county. District 6 in Belknap is not district 6 in Cheshire. Pick the county, then the number. A city split into wards is still easier on{" "}
         <Offsite href={CITIZENS_TOWN} className="font-medium text-accent">
           Citizens Count
         </Offsite>
         .
       </p>
       <form
-        key={`${search.q}|${search.chamber}|${search.county}`}
+        key={`${search.q}|${search.chamber}|${search.county}|${search.party}`}
         action="/members"
         method="get"
         className="grid grid-cols-1 gap-3 rounded-md border border-line p-4 sm:grid-cols-2 lg:grid-cols-3"
@@ -59,6 +62,14 @@ function MembersPage() {
             <option value="S">Senate</option>
           </select>
         </Field>
+        <Field label="Party">
+          <select name="party" defaultValue={search.party} className={controlClass}>
+            <option value="">Any party</option>
+            <option value="R">Republican</option>
+            <option value="D">Democrat</option>
+            <option value="I">Independent</option>
+          </select>
+        </Field>
         <Field label="County">
           <select name="county" defaultValue={search.county} className={controlClass}>
             <option value="">Any county</option>
@@ -77,15 +88,26 @@ function MembersPage() {
         </div>
       </form>
 
+      <OnThisPage
+        links={[
+          ...(data.town ? [{ href: "#town", label: `Who represents ${data.town.town}` }] : []),
+          { href: "#roster", label: "The roster" },
+          { href: "#sits", label: "Who sits there" },
+        ]}
+      />
+
+      {data.town ? <RememberTown town={data.town.town} /> : null}
       {data.town ? <TownCard town={data.town} /> : null}
 
-      <div className="mt-6">
-        <MembersPager search={search} page={data.page} pages={data.pages} total={data.total} />
-      </div>
+      <section id="roster" className="scroll-mt-6">
+        <h2 className={`mt-8 ${sectionClass}`}>The roster</h2>
+        <div className="mt-4">
+          <MembersPager search={search} page={data.page} pages={data.pages} total={data.total} />
+        </div>
 
       {data.items.length === 0 ? (
         <p className="mt-8 text-muted">
-          {data.town ? "No one on the roster has this as a mailing address. The card above is who represents the town." : "No legislator matched. Try a last name, a town, or set the chamber back to either."}
+          {data.town ? "No one on the roster uses this as a mailing address. The card above is who represents the town." : "No legislator matched. Try a last name, a town, or set the chamber back to either."}
         </p>
       ) : (
         <ul className="mt-4 divide-y divide-line overflow-hidden rounded-md border border-line">
@@ -103,8 +125,7 @@ function MembersPage() {
                   </span>
                   <span className="shrink-0 text-right">
                     <span className="block text-sm tabular-nums text-muted">
-                      {member.billCount}
-                      <span className="sr-only"> bills</span>
+                      {member.billCount} {member.billCount === 1 ? "bill" : "bills"}
                     </span>
                     <span className="mt-1 block text-sm text-muted">{member.chamber}</span>
                   </span>
@@ -120,6 +141,49 @@ function MembersPage() {
           <MembersPager search={search} page={data.page} pages={data.pages} total={data.total} />
         </div>
       ) : null}
+      </section>
+      <section id="sits" className="mt-10 scroll-mt-6">
+        <h2 className={sectionClass}>Who sits there</h2>
+        <p className="mt-2 max-w-xl text-sm text-muted">The whole roster, not this search. An empty seat is not in the file.</p>
+        <ChamberBalance name="House" chamber="H" tally={data.body.house} search={search} />
+        <ChamberBalance name="Senate" chamber="S" tally={data.body.senate} search={search} />
+      </section>
+    </div>
+  );
+}
+
+function ChamberBalance({
+  name,
+  chamber,
+  tally,
+  search,
+}: {
+  name: string;
+  chamber: "H" | "S";
+  tally: { r: number; d: number; i: number };
+  search: { chamber: string; party: string };
+}) {
+  const href = (party: "R" | "D" | "I") => {
+    const on = search.chamber === chamber && search.party === party;
+    return `/members${stringifySearch({ chamber, party: on ? "" : party })}`;
+  };
+  return (
+    <div className="mt-4">
+      <p className="text-sm font-medium">{name}</p>
+      <ShareBar
+        parts={[
+          { label: "Republican", count: tally.r, className: "bg-gop", href: href("R"), current: search.chamber === chamber && search.party === "R" },
+          {
+            label: "Democrat",
+            count: tally.d,
+            className: "bg-[#3e7eb5]",
+            style: { backgroundImage: "repeating-linear-gradient(135deg, transparent 0 3px, rgba(255,255,255,0.45) 3px 4px)" },
+            href: href("D"),
+            current: search.chamber === chamber && search.party === "D",
+          },
+          { label: "Independent", count: tally.i, className: "bg-mix", href: href("I"), current: search.chamber === chamber && search.party === "I" },
+        ]}
+      />
     </div>
   );
 }
@@ -130,7 +194,7 @@ function MembersPager({
   pages,
   total,
 }: {
-  search: { q: string; chamber: string; county: string; page: number };
+  search: { q: string; chamber: string; county: string; party: string; page: number };
   page: number;
   pages: number;
   total: number;
@@ -141,17 +205,16 @@ function MembersPager({
       pages={pages}
       total={total}
       unit="members"
-      note="last name"
       previous={
         page > 1 ? (
-          <Link to="/members" search={{ q: search.q, chamber: search.chamber, county: search.county, page: page - 1 }} aria-label="Previous page" className={pageLink}>
+          <Link to="/members" search={{ q: search.q, chamber: search.chamber, county: search.county, party: search.party, page: page - 1 }} aria-label="Previous page" className={pageLink}>
             <PageWord direction="back">Previous</PageWord>
           </Link>
         ) : undefined
       }
       next={
         page < pages ? (
-          <Link to="/members" search={{ q: search.q, chamber: search.chamber, county: search.county, page: page + 1 }} aria-label="Next page" className={pageNext}>
+          <Link to="/members" search={{ q: search.q, chamber: search.chamber, county: search.county, party: search.party, page: page + 1 }} aria-label="Next page" className={pageNext}>
             <PageWord direction="forward">Next</PageWord>
           </Link>
         ) : undefined
@@ -188,17 +251,17 @@ function TownCard({
   };
 }) {
   return (
-    <section className="mt-6 rounded-md border border-line p-4 sm:p-5">
+    <section id="town" className="mt-6 scroll-mt-6 rounded-md border border-line p-4 sm:p-5">
       <h2 className={sectionClass}>Who represents {town.town}</h2>
       <p className="mt-2 max-w-3xl text-sm text-muted">
-        From the General Court's town page, read {town.read}. The phone is published there. A street address is not copied here.{" "}
+        From the state's town page, as of {town.read}. The phone is theirs. A street address is not copied.{" "}
         <Offsite href={town.url} className="font-medium text-accent">
           Official town page
         </Offsite>
         .
       </p>
       {town.unread ? (
-        <p className="mt-3 max-w-3xl text-sm text-muted">This town was not read on the last import. Use the official page until the next one.</p>
+        <p className="mt-3 max-w-3xl text-sm text-muted">This town was not in the last reading. Use the official page until the next one.</p>
       ) : town.disagree ? (
         <p className="mt-3 max-w-3xl text-sm text-muted">
           {town.error
@@ -206,7 +269,7 @@ function TownCard({
             : "A name below is on the town page and not confirmed by the roster. The roster is who holds the seat. Use the official page before you rely on the unconfirmed name."}
         </p>
       ) : (
-        <p className="mt-3 max-w-3xl text-sm text-muted">The roster confirms these names.</p>
+        <p className="mt-3 max-w-3xl text-sm text-muted">The roster agrees.</p>
       )}
       {town.senator ? <TownPersonRow person={town.senator} role="Senator" /> : null}
       {town.representatives.length ? (

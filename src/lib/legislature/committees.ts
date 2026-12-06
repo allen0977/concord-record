@@ -1,0 +1,47 @@
+// Official page ids are not the codes in Committees.txt. Matched by chamber and name
+// against the House and Senate committee lists on 2026-12-05. A special committee,
+// a conference, or a renamed committee stays unlinked.
+const COMMITTEE_PAGES: Record<string, string> = {
+  S02: "https://gc.nh.gov/senate/committees/committee_details.aspx?cc=30",
+  H37: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=24",
+  S41: "https://gc.nh.gov/senate/committees/committee_details.aspx?cc=1712",
+  S37: "https://gc.nh.gov/senate/committees/committee_details.aspx?cc=40",
+  H43: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=29",
+  H26: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=17",
+  S05: "https://gc.nh.gov/senate/committees/committee_details.aspx?cc=45",
+  s42: "https://gc.nh.gov/senate/committees/committee_details.aspx?cc=1715",
+  H63: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=1714",
+  H62: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=1713",
+  H36: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=23",
+  S92: "https://gc.nh.gov/senate/committees/committee_details.aspx?cc=1421",
+  S38: "https://gc.nh.gov/senate/committees/committee_details.aspx?cc=41",
+  H06: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=2",
+  H07: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=3",
+  S06: "https://gc.nh.gov/senate/committees/committee_details.aspx?cc=31",
+  H34: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=22",
+  S07: "https://gc.nh.gov/senate/committees/committee_details.aspx?cc=32",
+  H42: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=28",
+  S26: "https://gc.nh.gov/senate/committees/committee_details.aspx?cc=46",
+  H09: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=4",
+  H64: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=1711",
+  H10: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=5",
+  S10: "https://gc.nh.gov/senate/committees/committee_details.aspx?cc=33",
+  H11: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=6",
+  H12: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=7",
+  H18: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=11",
+  H20: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=12",
+  H22: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=13",
+  H23: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=14",
+  S45: "https://gc.nh.gov/senate/committees/committee_details.aspx?cc=1328",
+  H24: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=15",
+  H60: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=1675",
+  H25: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=16",
+  H27: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=18",
+  S16: "https://gc.nh.gov/senate/committees/committee_details.aspx?cc=34",
+  H28: "https://gc.nh.gov/house/committees/committeedetails.aspx?id=19",
+  S17: "https://gc.nh.gov/senate/committees/committee_details.aspx?cc=35",
+};
+
+export function committeePage(code: string): string {
+  return COMMITTEE_PAGES[code] ?? "";
+}

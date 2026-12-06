@@ -17,7 +17,7 @@ export const Route = createFileRoute("/bills")({
     status: typeof search.status === "string" ? search.status : "",
     year: search.year === "2025" || search.year === 2025 ? "2025" : search.year === "all" ? "all" : "2026",
     committee: typeof search.committee === "string" ? search.committee : "",
-    moving: search.moving === "all" ? "all" : "moving",
+    moving: search.moving === "all" || search.moving === "law" || search.moving === "waiting" || search.moving === "ended" || search.moving === "live" ? search.moving : "moving",
     sort: search.sort === "number" ? "number" : "recent",
     page: Math.max(1, Math.floor(Number(search.page)) || 1),
   }),
@@ -35,7 +35,17 @@ function BillsPage() {
     <div>
       <PageIntro
         title="One page for the bill, not six."
-        lede="The list opens on bills that are still moving. Each row is one sentence about where that bill stands. A switch shows laws and bills that already died."
+        lede={
+          search.moving === "law"
+            ? "Bills that became law."
+            : search.moving === "ended"
+              ? "Bills that ended."
+              : search.moving === "waiting"
+                ? "Bills waiting on the other chamber, or on the governor."
+                : search.moving === "live"
+                  ? "Bills still moving. Waiting is its own list."
+                  : "Bills still moving, one sentence each. The switch will also show the ones that became law, or died."
+        }
       />
       <BillFilters key={JSON.stringify({ ...search, page: 1 })} search={search} facets={data.facets} />
 
@@ -46,8 +56,8 @@ function BillsPage() {
       {data.items.length === 0 ? (
         <p className="mt-8 text-muted">
           {search.moving === "moving"
-            ? "Nothing matched among bills still moving. Switch “Which bills” to everything on the record, or try a broader topic."
-            : "Nothing matched. Try a broader topic, or switch the session year to both."}
+            ? "Nothing still moving matched. Set Which bills to everything, or try a broader word."
+            : "Nothing matched. Try a broader word, or both session years."}
         </p>
       ) : (
         <div className="mt-4">
@@ -120,6 +130,10 @@ function BillFilters({
       <Field label="Which bills">
         <select name="moving" defaultValue={search.moving} className={controlClass}>
           <option value="moving">Still moving</option>
+          <option value="live">Still moving, not waiting</option>
+          <option value="waiting">Waiting</option>
+          <option value="law">Became law</option>
+          <option value="ended">Ended</option>
           <option value="all">Everything on the record</option>
         </select>
       </Field>

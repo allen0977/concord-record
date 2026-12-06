@@ -7,7 +7,8 @@ function billSearch(input: unknown): BillSearch {
   const chamber = search.chamber === "H" || search.chamber === "S" ? search.chamber : "";
   const page = Number(search.page);
   const year = search.year === "2025" || search.year === "all" ? search.year : "2026";
-  const moving = search.moving === "all" ? "all" : "moving";
+  const token = search.moving;
+  const moving = token === "all" || token === "law" || token === "waiting" || token === "ended" || token === "live" ? token : "moving";
   return {
     q: asQuery(search.q, 200),
     topic: typeof search.topic === "string" ? search.topic.slice(0, 80) : "",
@@ -32,6 +33,13 @@ function hearingSearch(input: unknown): HearingSearch {
     page: Number.isFinite(page) && page > 0 ? Math.floor(page) : 1,
   };
 }
+
+export const loadTown = createServerFn({ method: "GET" })
+  .validator((town: string) => (typeof town === "string" ? town.slice(0, 80) : ""))
+  .handler(async ({ data }) => {
+    const { lookupTown } = await import("./store.server");
+    return lookupTown(data);
+  });
 
 export const loadMeta = createServerFn({ method: "GET" }).handler(async () => {
   const { getMeta } = await import("./store.server");
@@ -81,12 +89,14 @@ export const loadWeek = createServerFn({ method: "GET" }).handler(async () => {
 
 export const loadMembers = createServerFn({ method: "GET" })
   .validator((input: unknown) => {
-    const search = (input ?? {}) as { q?: unknown; chamber?: unknown; county?: unknown; page?: unknown };
+    const search = (input ?? {}) as { q?: unknown; chamber?: unknown; county?: unknown; party?: unknown; page?: unknown };
     const page = Number(search.page);
+    const party = search.party === "R" || search.party === "D" || search.party === "I" ? search.party : "";
     return {
       q: asQuery(search.q, 120),
       chamber: search.chamber === "H" || search.chamber === "S" ? search.chamber : "",
       county: typeof search.county === "string" ? search.county.slice(0, 40) : "",
+      party,
       page: Number.isFinite(page) && page > 0 ? Math.floor(page) : 1,
     };
   })

@@ -1,0 +1,111 @@
+import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { SideMark, sectionClass } from "@/components/shell";
+import { loadTown } from "@/lib/legislature/api";
+import { voteWord } from "@/lib/legislature/votes";
+
+const KEY = "concord-record-town";
+
+export function RememberTown({ town }: { town: string }) {
+  useEffect(() => {
+    localStorage.setItem(KEY, town);
+  }, [town]);
+  return null;
+}
+
+type Person = { name: string; party: string; memberId: string; roster: string };
+type Town = {
+  town: string;
+  disagree: boolean;
+  senator: Person | null;
+  representatives: Person[];
+};
+type Vote = { when: string; motion: string; groups: { vote: string; people: { id: string }[] }[] };
+
+function latest(memberId: string, votes: Vote[]) {
+  if (!memberId) return null;
+  for (const vote of votes) {
+    for (const group of vote.groups) {
+      if (group.people.some((person) => person.id === memberId)) {
+        return { word: voteWord(group.vote), when: vote.when, motion: vote.motion };
+      }
+    }
+  }
+  return null;
+}
+
+export function YourTown({ votes }: { votes: Vote[] }) {
+  const [town, setTown] = useState<string | null>(null);
+  const [record, setRecord] = useState<Town | null | undefined>(undefined);
+
+  useEffect(() => {
+    const saved = localStorage.getItem(KEY);
+    if (!saved) return;
+    setTown(saved);
+    void loadTown({ data: saved }).then((found) => setRecord(found));
+  }, []);
+
+  if (!town || record === undefined) return null;
+
+  function forget() {
+    localStorage.removeItem(KEY);
+    setTown(null);
+    setRecord(undefined);
+  }
+
+  const people = record ? [record.senator ? { ...record.senator, role: "Senator" } : null, ...record.representatives.map((person) => ({ ...person, role: "Representative" }))].filter((person) => person !== null) : [];
+
+  return (
+    <section className="mt-8 max-w-3xl" id="your-town">
+      <h2 className={sectionClass}>For {town}</h2>
+      <p className="mt-2 max-w-3xl text-sm text-muted">
+        Saved on this device when you looked the town up. It is a guess, not an account.{" "}
+        <button type="button" onClick={forget} className="font-medium text-accent">
+          Forget it
+        </button>
+        {" · "}
+        <Link to="/members" search={{ q: "", chamber: "", county: "", party: "", page: 1 }} className="font-medium text-accent">
+          Change town
+        </Link>
+        .
+      </p>
+      {!record ? (
+        <p className="mt-3 text-muted">That town is not in this record anymore.</p>
+      ) : (
+        <>
+          {record.disagree ? <p className="mt-3 text-sm text-muted">A name here may not match the roster. Use the town page on Legislators before you rely on it.</p> : null}
+          <ul className="mt-3 divide-y divide-line border-y border-line">
+            {people.map((person) => {
+              const hit = latest(person.memberId, votes);
+              return (
+                <li key={`${person.role}-${person.name}`} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2">
+                  <span className="flex flex-wrap items-center gap-2">
+                    {person.memberId ? (
+                      <Link to="/member/$personId" params={{ personId: person.memberId }} className="font-medium text-ink hover:text-accent">
+                        {person.name}
+                      </Link>
+                    ) : (
+                      <span className="font-medium">{person.name}</span>
+                    )}
+                    {person.party ? <SideMark side={person.party} /> : null}
+                    <span className="text-sm text-muted">{person.role}</span>
+                  </span>
+                  <span className="text-sm text-muted">
+                    {hit ? (
+                      <>
+                        <span className="font-medium text-ink">{hit.word}</span>
+                        {hit.when ? ` · ${hit.when}` : ""}
+                      </>
+                    ) : (
+                      "Not on a roll call for this bill"
+                    )}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+    </section>
+  );
+}

@@ -13,6 +13,7 @@ HouseDistricts.txt is not used. It has disagreed with the town page and the rost
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import time
@@ -25,7 +26,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "src" / "data" / "legislature"
+OUT = Path(os.environ["CONCORD_OUT"]) if os.environ.get("CONCORD_OUT") else ROOT / "src" / "data" / "legislature"
+OUT.mkdir(parents=True, exist_ok=True)
 RAW = ROOT / "data" / "raw"
 BASE = "https://gc.nh.gov"
 UA = "ConcordRecord/0.1 (civic research; local legislative archive)"

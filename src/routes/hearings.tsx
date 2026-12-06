@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ShareBar } from "@/components/figures";
 import { Field, PageIntro, PageWord, Pager, SearchMark, buttonClass, controlClass, pageLinkClass, pageNextClass } from "@/components/shell";
 import { SessionRow } from "@/components/session-row";
 import { loadHearings } from "@/lib/legislature/api";
 import type { HearingSearch } from "@/lib/legislature/types";
-import { asQuery, searchAction } from "@/lib/legislature/query";
+import { asQuery, searchAction, stringifySearch } from "@/lib/legislature/query";
 
 export const Route = createFileRoute("/hearings")({
   validateSearch: (search: Record<string, unknown>): HearingSearch => ({
@@ -17,6 +18,10 @@ export const Route = createFileRoute("/hearings")({
   head: () => ({ meta: [{ title: "Past hearings · Concord Record" }] }),
   component: HearingsPage,
 });
+
+function kindHref(search: HearingSearch, kind: HearingSearch["kind"]) {
+  return `/hearings${stringifySearch({ q: search.q, topic: search.topic, kind: search.kind === kind ? "" : kind })}`;
+}
 
 function HearingsPage() {
   const search = Route.useSearch();
@@ -68,6 +73,14 @@ function HearingsPage() {
           </button>
         </div>
       </form>
+      <ShareBar
+        caption="Choose a kind to narrow the list. A public hearing is the one where you could have spoken."
+        parts={[
+          { label: "public hearings", count: data.kinds.hearing, className: "bg-ink", href: kindHref(search, "hearing"), current: search.kind === "hearing" },
+          { label: "executive sessions", count: data.kinds.executive, className: "bg-exec", href: kindHref(search, "executive"), current: search.kind === "executive" },
+          { label: "work sessions", count: data.kinds.work, className: "bg-work", href: kindHref(search, "work"), current: search.kind === "work" },
+        ]}
+      />
 
       <div className="mt-6">
         <Pager

@@ -9,21 +9,25 @@
   --color-ink: #1c1916;
   --color-muted: #5e584f;
   --color-faint: #8a8378;
-  --color-line: #c9bfb0;
+  --color-line: #85796a;
   --color-chip: #e7e1d6;
   --color-accent: #1f3d4c;
   --color-accent-fg: #f6f3ec;
   --color-law: #1d5c3a;
   --color-ended: #7a332c;
+  --color-nay: #6b5340;
   --color-gop: #7a3038;
   --color-dem: #1e4468;
   --color-mix: #64388a;
+  --color-exec: #3d6f8c;
+  --color-work: #8a6a48;
 }
 
 @layer base {
   html {
     background: var(--color-paper);
     color: var(--color-ink);
+    scroll-padding-top: 3.5rem;
   }
 
   body {
@@ -39,9 +43,24 @@
 
   a:focus-visible,
   button:focus-visible,
-  summary:focus-visible {
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
+  }
+
+  ::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+
+  main p a,
+  main dd a,
+  footer a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
   }
 
   ::selection {
@@ -62,5 +81,16 @@
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid CanvasText;
   }
 }

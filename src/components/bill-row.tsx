@@ -17,7 +17,7 @@ export type BillRowBill = {
 
 export function BillRow({ bill, role }: { bill: BillRowBill; role?: string }) {
   return (
-    <Link to="/bill/$billId" params={{ billId: bill.id }} className="block px-4 py-4 hover:bg-paper sm:px-5">
+    <Link to="/bill/$billId" params={{ billId: bill.id }} className="block px-4 py-3 hover:bg-chip/70 sm:px-5">
       <div className="flex items-center justify-between gap-3">
         <p className="flex min-w-0 flex-wrap items-center gap-2">
           <BillNumber number={bill.number} label={false} className="font-medium tracking-wide" />
@@ -26,25 +26,34 @@ export function BillRow({ bill, role }: { bill: BillRowBill; role?: string }) {
         <ChamberWord number={bill.number} />
       </div>
       <p className="mt-1 text-lg leading-snug">{bill.title}</p>
-      {role ? <p className="mt-2 text-sm font-medium text-ink">{role}</p> : null}
+      {role ? <p className="mt-1 text-sm font-medium text-ink">{role}</p> : null}
       {bill.leads.length ? (
-        <p className="mt-2 text-sm font-medium text-ink">
+        <p className="mt-1 text-sm font-medium text-ink">
           {bill.leads.map((sponsor) => sponsor.name).join(", ")}
           {bill.extra > 0 ? ` and ${bill.extra} more` : ""}
         </p>
       ) : null}
-      <p className="mt-2 text-sm text-ink">
-        <span className={`font-medium ${lifeClass(bill.life)}`}>{bill.life}</span>
-        {bill.plain ? ` · ${bill.plain}` : ""}
-      </p>
-      {bill.subjectName || bill.committee ? (
-        <p className="mt-2 text-sm text-muted">
-          {bill.subjectName ? <span className="block sm:inline">{bill.subjectName}</span> : null}
-          {bill.subjectName && bill.committee ? <span className="hidden sm:inline"> · </span> : null}
-          {bill.committee ? <span className="mt-0.5 block sm:mt-0 sm:inline">{bill.committee}</span> : null}
+      {bill.plain || bill.life !== "Still moving" ? (
+        <p className="mt-1 text-sm text-ink">
+          {bill.life !== "Still moving" ? <span className={`font-medium ${lifeClass(bill.life)}`}>{bill.life}</span> : null}
+          {bill.life !== "Still moving" && bill.plain ? " · " : null}
+          {bill.plain}
         </p>
       ) : null}
-      <TopicChips topics={bill.topics} />
+      {bill.subjectName || bill.committee || bill.topics.length ? (
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          {bill.subjectName || bill.committee ? (
+            <p className="text-sm text-muted">
+              {bill.subjectName ? <span className="block sm:inline">{bill.subjectName}</span> : null}
+              {bill.subjectName && bill.committee ? <span className="hidden sm:inline"> · </span> : null}
+              {bill.committee ? <span className="mt-0.5 block sm:mt-0 sm:inline">{bill.committee}</span> : null}
+            </p>
+          ) : (
+            <span />
+          )}
+          <TopicChips topics={bill.topics} />
+        </div>
+      ) : null}
     </Link>
   );
 }
@@ -52,7 +61,7 @@ export function BillRow({ bill, role }: { bill: BillRowBill; role?: string }) {
 export function TopicChips({ topics }: { topics: string[] }) {
   if (!topics.length) return null;
   return (
-    <p className="mt-2 flex flex-wrap gap-2">
+    <p className="flex flex-wrap justify-end gap-2">
       {topics.map((topic) => (
         <span key={topic} className={chipClass}>
           {topic}

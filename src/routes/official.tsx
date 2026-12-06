@@ -29,7 +29,7 @@ const GROUPS: { id: string; title: string; note: string; links: { href: string; 
   {
     id: "senator",
     title: "Your senator, and the vote",
-    note: "A town picks the senator. The same names are on Legislators. This is the state's own page, if the two ever disagree.",
+    note: "The state's own town search, in case you want to check the names on Legislators.",
     links: [
       { href: WHO_IS_MY_SENATOR, label: "Who's my senator" },
       { href: VOTING_RECORDS, label: "Voting records" },
@@ -79,7 +79,7 @@ function OfficialPage() {
       <PageIntro
         kicker="The official site"
         title="What stayed over there."
-        lede="The statute, the floor calendar, and the forms stayed over there. Who represents a town, and how they voted, are here."
+        lede="The statute, the floor calendar, and the forms stayed on the state's site. Who represents a town, and how they voted, are here."
       />
       <OnThisPage
         links={[

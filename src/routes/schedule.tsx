@@ -14,9 +14,9 @@ function SchedulePage() {
   return (
     <div>
       <PageIntro
-        kicker="Boards and commissions"
+        kicker="Meeting schedule"
         title="The short official calendar."
-        lede="Most of what is published here is a board or a commission, not a hearing on a bill. Useful, and rarely the reason you came."
+        lede="The House and Senate call this the meeting schedule. Most of it is a board, a commission, or a council. Useful, and rarely the reason you came."
       />
       <OnThisPage
         links={[
@@ -24,9 +24,9 @@ function SchedulePage() {
           { href: "#past", label: "Already past" },
         ]}
       />
-      <MeetingList id="upcoming" title="Upcoming" meetings={data.upcoming} empty="Nothing dated today or later in the published window." />
+      <MeetingList id="upcoming" title="Upcoming" meetings={data.upcoming} empty="Nothing on the schedule from today on." />
       <div className="mt-10">
-        <MeetingList id="past" title="Already published, now past" meetings={data.earlier} empty="No earlier entries were in this snapshot." />
+        <MeetingList id="past" title="Already published, now past" meetings={data.earlier} empty="Nothing earlier was in the last reading." />
       </div>
     </div>
   );

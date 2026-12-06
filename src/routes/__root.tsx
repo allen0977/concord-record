@@ -41,7 +41,7 @@ function Root() {
       <body>
         <PreviewHostBridge />
         <AuthProvider>
-          <Shell generatedAt={meta.generatedAt}>
+          <Shell generatedAt={meta.generatedAt} readOk={meta.readOk} readError={meta.readError} lastSuccess={meta.lastSuccess}>
             <Outlet />
           </Shell>
         </AuthProvider>

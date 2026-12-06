@@ -44,3 +44,22 @@ export type RollCallFile = {
   }[];
   ballots: [string, string, string][];
 };
+
+export type BillSearch = {
+  q: string;
+  topic: string;
+  chamber: "" | "H" | "S";
+  status: string;
+  year: "2025" | "2026" | "all";
+  committee: string;
+  moving: "moving" | "all" | "law" | "waiting" | "ended" | "live";
+  sort: "recent" | "number";
+  page: number;
+};
+
+export type HearingSearch = {
+  q: string;
+  topic: string;
+  kind: "" | "hearing" | "executive" | "work";
+  page: number;
+};

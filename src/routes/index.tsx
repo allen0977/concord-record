@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BillList } from "@/components/bill-row";
+import { SessionRing } from "@/components/figures";
 import { ExternalMark, Field, OnThisPage, PageIntro, PersonMark, SearchMark, SpeakMark, WeekMark, buttonClass, controlClass, sectionClass } from "@/components/shell";
 import { loadHome } from "@/lib/legislature/api";
 import { CITIZENS_TOWN } from "@/lib/legislature/civic";
@@ -17,7 +18,7 @@ function Home() {
     <div>
       <PageIntro
         title="What they are meeting about, without the scavenger hunt."
-        lede="Bills, hearings, and what changed, in one place. The official site keeps about a week of the calendar and puts the rest behind another click."
+        lede="The official site keeps about a week, then the scavenger hunt begins. The rest of the session is here."
       />
 
       <form
@@ -50,25 +51,27 @@ function Home() {
             <SpeakMark />
             Where you can still speak
           </p>
-          <p className="mt-1 text-sm text-muted">Hearings from today forward. Public hearings are marked as the place to testify.</p>
+          <p className="mt-1 text-sm text-muted">Hearings you can still make. A public hearing is where you testify.</p>
         </Link>
         <Link to="/week" className="rounded-md border border-line px-4 py-4 hover:border-accent">
           <p className="flex items-center gap-2 text-muted">
             <WeekMark />
             What happened this week
           </p>
-          <p className="mt-1 text-sm text-muted">The last seven days of bill actions. If none are recorded, it shows the newest week instead.</p>
+          <p className="mt-1 text-sm text-muted">
+            {data.week.usingLatest ? `Nothing in the last seven days. This is ${data.week.span}.` : "The last seven days."}
+          </p>
         </Link>
-        <Link to="/members" search={{ q: "", chamber: "", county: "", page: 1 }} className="rounded-md border border-line px-4 py-4 hover:border-accent sm:col-span-2">
+        <Link to="/members" search={{ q: "", chamber: "", county: "", party: "", page: 1 }} className="rounded-md border border-line px-4 py-4 hover:border-accent sm:col-span-2">
           <p className="flex items-center gap-2 text-muted">
             <PersonMark />
             Who represents you
           </p>
-          <p className="mt-1 text-sm text-muted">Search a town for the senator, the representatives, and the phone.</p>
+          <p className="mt-1 text-sm text-muted">A town, then the senator, the representatives, and a phone.</p>
         </Link>
       </div>
       <p className="mt-3 text-sm text-muted">
-        Cities split into wards are still clearest on{" "}
+        A city split into wards is still easier on{" "}
         <a href={CITIZENS_TOWN} className="font-medium text-accent" target="_blank" rel="noreferrer">
           Citizens Count
           <ExternalMark />
@@ -79,19 +82,24 @@ function Home() {
 
       <OnThisPage
         links={[
-          { href: "#topics", label: "Topics" },
-          { href: "#boards", label: "Boards" },
+          { href: "#topics", label: "Bills by topic" },
+          { href: "#session", label: "The session" },
+          { href: "#boards", label: "Meeting schedule" },
           { href: "#recent", label: "Latest action" },
         ]}
       />
 
-      <section id="topics" className="mt-10 scroll-mt-6">
+      <div className="flex flex-col">
+        <section id="topics" className="order-1 mt-10 scroll-mt-6 lg:order-2">
         <div className="mb-4 flex items-end justify-between gap-3">
-          <h2 className={sectionClass}>Browse by topic</h2>
+          <h2 className={sectionClass}>Bills by topic</h2>
           <Link to="/bills" search={{ q: "", topic: "", chamber: "", status: "", year: "2026", committee: "", moving: "moving", sort: "recent", page: 1 }} className="text-sm font-medium text-accent">
-            Still moving
+            All bills
           </Link>
         </div>
+        <p className="mb-4 max-w-3xl text-sm text-muted">
+          Bills still moving, under a plain word. The number is how many. One bill can sit in two, and Concord's own subject can be narrower.
+        </p>
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {data.topicCounts.map((topic) => (
             <li key={topic.name}>
@@ -106,19 +114,25 @@ function Home() {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-sm text-muted">Counts are bills still moving. A bill can be in more than one topic.</p>
-      </section>
+        </section>
+        <div className="order-2 lg:order-1">
+          <SessionRing {...data.session} />
+        </div>
+      </div>
 
       <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
         <section id="boards" className="scroll-mt-6">
           <div className="mb-4 flex items-end justify-between">
-            <h2 className={sectionClass}>Boards and commissions</h2>
+            <h2 className={sectionClass}>Meeting schedule</h2>
             <Link to="/schedule" className="text-sm font-medium text-accent">
               Full list
             </Link>
           </div>
+          <p className="mb-4 max-w-3xl text-sm text-muted">
+            The House and Senate call this the meeting schedule. Mostly boards, commissions, and councils. Not where you testify on a bill.
+          </p>
           {data.upcoming.length === 0 ? (
-            <p className="text-muted">Nothing upcoming in the published window.</p>
+            <p className="text-muted">Nothing on the schedule from today on.</p>
           ) : (
             <ul className="divide-y divide-line overflow-hidden rounded-md border border-line">
               {data.upcoming.map((meeting) => (
@@ -138,6 +152,7 @@ function Home() {
               This week
             </Link>
           </div>
+          <p className="mb-4 text-sm text-muted">The five bills with the newest line on the docket.</p>
           <BillList bills={data.recent} />
         </section>
       </div>

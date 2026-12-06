@@ -1,10 +1,15 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { BillList } from "@/components/bill-row";
 import { MemberVotes } from "@/components/votes";
-import { CopyLink, MailLink, OnThisPage, PhoneLink, SideMark, StaffLine, sectionClass } from "@/components/shell";
+import { ShareBar } from "@/components/figures";
+import { CopyLink, MailLink, Offsite, OnThisPage, PhoneLink, SideMark, StaffLine, sectionClass } from "@/components/shell";
 import { loadMember } from "@/lib/legislature/api";
+import { stringifySearch } from "@/lib/legislature/query";
 
 export const Route = createFileRoute("/member/$personId")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    life: search.life === "law" || search.life === "live" || search.life === "waiting" || search.life === "ended" ? search.life : "",
+  }),
   loader: async ({ params }) => {
     const member = await loadMember({ data: params.personId });
     if (!member) throw notFound();
@@ -16,7 +21,7 @@ export const Route = createFileRoute("/member/$personId")({
   notFoundComponent: () => (
     <div>
       <h1 className="font-serif text-3xl font-medium">That member is not on the current roster.</h1>
-      <Link to="/members" search={{ q: "", chamber: "", county: "", page: 1 }} className="mt-4 inline-block text-accent">
+      <Link to="/members" search={{ q: "", chamber: "", county: "", party: "", page: 1 }} className="mt-4 inline-block text-accent">
         Back to legislators
       </Link>
     </div>
@@ -24,11 +29,29 @@ export const Route = createFileRoute("/member/$personId")({
   component: MemberPage,
 });
 
+const LIFE = [
+  { key: "law", life: "Became law", label: "became law", className: "bg-law" },
+  { key: "live", life: "Still moving", label: "still moving", className: "bg-accent" },
+  { key: "waiting", life: "Waiting", label: "waiting", className: "bg-faint" },
+  { key: "ended", life: "Ended", label: "ended", className: "bg-ended" },
+] as const;
+
+function lifeKey(life: string) {
+  return LIFE.find((part) => part.life === life)?.key ?? "";
+}
+
 function MemberPage() {
   const member = Route.useLoaderData();
+  const { life } = Route.useSearch();
+  const bills = life ? member.bills.filter((bill) => lifeKey(bill.life) === life) : member.bills;
   const place = [member.city, member.county].filter(Boolean).join(", ");
   const seat = [member.district ? `District ${member.district}` : "", place].filter(Boolean).join(" · ");
   const hasContact = Boolean(member.phone || member.email || member.staff);
+  const officialPage = member.chamber === "Senate" && member.district
+    ? `https://gc.nh.gov/senate/members/webpages/district${member.district.padStart(2, "0")}.aspx`
+    : member.chamber === "House"
+      ? `https://gc.nh.gov/house/members/member.aspx?pid=${member.id}`
+      : "";
 
   return (
     <article>
@@ -46,6 +69,13 @@ function MemberPage() {
           </div>
         </div>
         {seat ? <p className="mt-3 text-muted">{seat}</p> : null}
+        {officialPage ? (
+          <p className="mt-3 text-sm font-medium">
+            <Offsite href={officialPage} className="text-accent">
+              Official page
+            </Offsite>
+          </p>
+        ) : null}
         {hasContact ? (
           <div className="mt-4 flex flex-col gap-2 border-t border-line pt-4">
             {member.phone || member.email ? (
@@ -67,13 +97,25 @@ function MemberPage() {
       <MemberVotes votes={member.votes} />
       <h2 id="sponsored-bills" className={`mt-10 scroll-mt-6 ${sectionClass}`}>
         Sponsored bills
-        {member.bills.length ? <span className="ml-2 text-lg text-muted tabular-nums">{member.bills.length}</span> : null}
+        {member.bills.length ? <span className="ml-2 text-lg text-muted tabular-nums">{life ? bills.length : member.bills.length}</span> : null}
       </h2>
+      <ShareBar
+        caption="Bills with their name on them, including the ones they only co-sponsored."
+        parts={LIFE.map((part) => ({
+          label: part.label,
+          count: member.bills.filter((bill) => bill.life === part.life).length,
+          className: part.className,
+          href: `/member/${member.id}${stringifySearch({ life: life === part.key ? "" : part.key })}`,
+          current: life === part.key,
+        }))}
+      />
       {member.bills.length === 0 ? (
-        <p className="mt-3 text-muted">No sponsored bills in this session table.</p>
+        <p className="mt-3 text-muted">No bills sponsored this session.</p>
+      ) : bills.length === 0 ? (
+        <p className="mt-3 text-muted">None of their bills are in that slice.</p>
       ) : (
         <div className="mt-3">
-          <BillList bills={member.bills} roleFor={(bill) => (bill.prime ? "Prime sponsor" : "Co-sponsor")} />
+          <BillList bills={bills} roleFor={(bill) => (bill.prime ? "Prime sponsor" : "Co-sponsor")} />
         </div>
       )}
     </article>

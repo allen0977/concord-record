@@ -8,17 +8,17 @@ The person in mind is a neighbor, not a lawyer and not a staffer. A legislator i
 
 They arrive with one question. The home page is the only place that teaches the doors. The menu is for the second visit, and its words have to match the cards.
 
-**They heard a bill number.** Someone says "HB 112." They type it into the search. The bill page gives the title, one sentence on where it stands, and the docket under that. **Copy link** copies the address of that bill. **Weigh in** sends them to the House or Senate sign-in form and says the form will not open on that bill. They pick the hearing date, then the number. Citizens Count is there when they want a staff summary.
+**They heard a bill number.** Someone says "HB 112." They type it into the search. The bill page gives the title, one sentence on where it stands, and the docket under that. **Copy link** copies the address of that bill. On a phone, the same control opens the system share sheet when the phone has one. **Weigh in** sends them to the House or Senate sign-in form and says the form will not open on that bill. They pick the hearing date, then the number. Citizens Count is there when they want a staff summary. A roll call on the bill has a name search. If they do not know the name, that search points them to who represents their town.
 
-**They care about a subject, not a number.** They choose Education, or Housing, on the home page. The list is bills still moving. They open two or three, read the sentence, and leave. They do not start on Past hearings or on the board calendar.
+**They care about a subject, not a number.** They choose Education, or Housing, on the home page. On a phone that list comes before the session ring, so they do not have to pass the chart to reach it. The list is bills still moving. They open two or three, read the sentence, and leave. They do not start on Past hearings or on the board calendar.
 
 **They want to show up.** They use **Speak**. A public hearing is where they can testify. An executive session is where the committee votes and they can watch. From January through June this is the useful page. In a quiet month it says Concord is quiet, which is not the same as finished, and it still tells them they do not have to be a lawyer and they do have to be brief. The boards listed under the hearings are labeled as not the meeting where the public testifies.
 
-**They want the week in one sitting.** **This week** separates what was signed, vetoed, or ended from everything that only moved. If the last seven days are empty, the page says it is showing the newest week in the record instead.
+**They want the week in one sitting.** **This week** separates what was signed, vetoed, or ended from everything that only moved. If the last seven days are empty, the page says it is showing the newest week in the record instead, and the home card names those dates.
 
-**They want their town.** This visit is not served by a search on this site. Searching Dunbarton returns nothing, because nobody's mailing address says Dunbarton. Searching Bow finds legislators who list a Bow address and misses others who represent the town. The home card **Who represents my town** leaves for Citizens Count, which has wards. The Legislators page repeats the warning. Do not make a town search look like it answers this.
+**They want their town.** The home card **Who represents you** opens Legislators. The search is the first thing on that page. A town name returns the senator and the representatives from the General Court town list, with a phone when that list has one. That town is remembered on this device, and the next bill shows those people and how they voted, if the roll call has them. It is a guess they can forget. The party bars are below the list. They are the shape of the whole roster, not the answer to the search. A city split into wards is still easier on Citizens Count, and the page says so. A town the last reading missed says so, and points at the official page. Do not make a missed town look like nobody represents it.
 
-What they are here for is a bill they can name, a topic they can name, or a hearing they might still attend. The rest of the menu is the stack behind those doors.
+What they are here for is a bill they can name, a topic they can name, a hearing they might still attend, or the people for their town. The rest of the menu is the stack behind those doors.
 
 ## A legislator
 
@@ -32,7 +32,7 @@ They already have the official site, a committee clerk, and a calendar email. Th
 
 **They were home last week.** This week is the catch-up, with the same rule about an empty week. A member will assume "this week" means the week they missed, so the page has to say when it does not.
 
-They do not come here to find their district, to file a bill, or to read testimony. The sign-in forms are for the public. There is no roll call.
+They do not come here to find their district, to file a bill, or to read testimony. The sign-in forms are for the public. A roll call is on the bill, and on the legislator. It says yea or nay on that motion. It does not say whether the bill passed.
 
 ## What the menu is for
 
@@ -43,7 +43,7 @@ They do not come here to find their district, to file a bill, or to read testimo
 | Find a bill or a topic | Bills, or the home search |
 | See a hearing that already happened | Past hearings |
 | See what a named legislator filed | Legislators |
-| Find who represents a town | The home card, which leaves for Citizens Count |
+| Find who represents a town | Who represents you, on the home page. Legislators searches the town. Citizens Count is for wards. |
 | Open the official site, or the board calendar | The footer |
 
 Past hearings and the board calendar sound alike and are not. One is the history of bill hearings. The other is mostly boards and commissions on a short official calendar. The board calendar stays out of the menu for that reason.
@@ -51,8 +51,9 @@ Past hearings and the board calendar sound alike and are not. One is the history
 ## What a change should not do
 
 - Add a door that does not match a job in this file.
-- Make Legislators imply it can answer "who represents my town."
+- Make Legislators imply a mailing address is the same as a town. The town list is the answer. A ward, or a town the reading missed, is said out loud.
+- Put the party bars above the legislator search. The search is the visit. The bars are the second look.
 - Put the board calendar back beside Past hearings.
 - Give a legislator a different status sentence from the one a neighbor sees.
 - Hide Speak or This week behind Bills. Those are the two visits that are about time, not about search.
-- Add a row of share icons. Copy link belongs on a bill and on a legislator, and nowhere else.
+- Add a row of share icons. Copy link belongs on a bill and on a legislator, and nowhere else. On a phone it may open the system share sheet. It is still one control.
