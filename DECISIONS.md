@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-05 — A home town and a list, on this device
+
+Settings holds two facts, both in `localStorage`. A home town is chosen on purpose, and a bill uses it instead of the last town someone searched. Bills in the menu opens on one topic or one chamber. A link to `/bills` stays the public list, so a shared address does not become personal. The home page says what was chosen, under For you. There is still no account. The keys are in [THIS-DEVICE.md](THIS-DEVICE.md).
+
 ## 2026-12-05 — Watching lives with the bills
 
 The top menu is the public record. A private list was sitting in it. The list is a link under the title on Bills, next to the button on a bill, and in the footer. Bills stays underlined on that page. A count shows on the Bills link only when this browser has at least one. No dropdown. A Settings footer item waits. One remembered town is not a panel, and a panel with one field looks like an account. The town is still set by a search on Legislators and cleared on the bill.

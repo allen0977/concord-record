@@ -613,6 +613,11 @@ function memberContact(id: string) {
   return { phone, staff, staffEmail };
 }
 
+export function preferenceChoices() {
+  const towns = [...new Set(townFile.towns.map((town) => town.town))].sort((a, b) => a.localeCompare(b));
+  return { towns, topics: lookups.topics.slice().sort((a, b) => a.localeCompare(b)) };
+}
+
 export function getMember(id: string) {
   const member = membersById.get(id);
   if (!member) return null;

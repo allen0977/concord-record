@@ -118,3 +118,8 @@ export const loadMember = createServerFn({ method: "GET" })
     const { getMember } = await import("./store.server");
     return getMember(data);
   });
+
+export const loadPreferences = createServerFn({ method: "GET" }).handler(async () => {
+  const { preferenceChoices } = await import("./store.server");
+  return preferenceChoices();
+});

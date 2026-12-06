@@ -2,13 +2,12 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { SideMark, sectionClass } from "@/components/shell";
 import { loadTown } from "@/lib/legislature/api";
+import { SEARCHED_TOWN_KEY, readHomeTown, writeHomeTown } from "@/lib/legislature/device";
 import { voteWord } from "@/lib/legislature/votes";
-
-const KEY = "concord-record-town";
 
 export function RememberTown({ town }: { town: string }) {
   useEffect(() => {
-    localStorage.setItem(KEY, town);
+    localStorage.setItem(SEARCHED_TOWN_KEY, town);
   }, [town]);
   return null;
 }
@@ -36,21 +35,41 @@ function latest(memberId: string, votes: Vote[]) {
 
 export function YourTown({ votes }: { votes: Vote[] }) {
   const [town, setTown] = useState<string | null>(null);
+  const [chosen, setChosen] = useState(false);
   const [record, setRecord] = useState<Town | null | undefined>(undefined);
 
   useEffect(() => {
-    const saved = localStorage.getItem(KEY);
-    if (!saved) return;
-    setTown(saved);
-    void loadTown({ data: saved }).then((found) => setRecord(found));
+    const home = readHomeTown();
+    const searched = localStorage.getItem(SEARCHED_TOWN_KEY) || "";
+    const name = home || searched;
+    if (!name) return;
+    setChosen(Boolean(home));
+    setTown(name);
+    void loadTown({ data: name }).then((found) => setRecord(found));
   }, []);
 
   if (!town || record === undefined) return null;
 
   function forget() {
-    localStorage.removeItem(KEY);
-    setTown(null);
+    if (chosen) writeHomeTown("");
+    else localStorage.removeItem(SEARCHED_TOWN_KEY);
+    const home = readHomeTown();
+    const searched = localStorage.getItem(SEARCHED_TOWN_KEY) || "";
+    const name = home || searched;
+    if (!name) {
+      setTown(null);
+      setRecord(undefined);
+      return;
+    }
+    setChosen(Boolean(home));
+    setTown(name);
     setRecord(undefined);
+    void loadTown({ data: name }).then((found) => setRecord(found));
+  }
+
+  function claim() {
+    writeHomeTown(town || "");
+    setChosen(true);
   }
 
   const people = record ? [record.senator ? { ...record.senator, role: "Senator" } : null, ...record.representatives.map((person) => ({ ...person, role: "Representative" }))].filter((person) => person !== null) : [];
@@ -59,14 +78,28 @@ export function YourTown({ votes }: { votes: Vote[] }) {
     <section className="mt-8 max-w-3xl" id="your-town">
       <h2 className={sectionClass}>For {town}</h2>
       <p className="mt-2 max-w-3xl text-sm text-muted">
-        Saved on this device when you looked the town up. It is a guess, not an account.{" "}
+        {chosen ? "Your town, chosen in Settings. It stays in this browser." : "Saved on this device when you looked the town up. It is a guess, not an account."}{" "}
+        {chosen ? null : (
+          <>
+            <button type="button" onClick={claim} className="font-medium text-accent">
+              This is my town
+            </button>
+            {" · "}
+          </>
+        )}
         <button type="button" onClick={forget} className="font-medium text-accent">
           Forget it
         </button>
         {" · "}
-        <Link to="/members" search={{ q: "", chamber: "", county: "", party: "", page: 1 }} className="font-medium text-accent">
-          Change town
-        </Link>
+        {chosen ? (
+          <Link to="/settings" className="font-medium text-accent">
+            Settings
+          </Link>
+        ) : (
+          <Link to="/members" search={{ q: "", chamber: "", county: "", party: "", page: 1 }} className="font-medium text-accent">
+            Change town
+          </Link>
+        )}
         .
       </p>
       {!record ? (

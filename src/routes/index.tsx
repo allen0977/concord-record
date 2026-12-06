@@ -3,6 +3,7 @@ import { BillList } from "@/components/bill-row";
 import { AddToCalendar } from "@/components/calendar";
 import { SessionRing } from "@/components/figures";
 import { ExternalMark, Field, OnThisPage, PageIntro, PersonMark, SearchMark, SpeakMark, WeekMark, buttonClass, controlClass, sectionClass } from "@/components/shell";
+import { ForYou } from "@/components/preferences";
 import { loadHome } from "@/lib/legislature/api";
 import { CITIZENS_TOWN } from "@/lib/legislature/civic";
 import { searchAction } from "@/lib/legislature/query";
@@ -71,6 +72,7 @@ function Home() {
           <p className="mt-1 text-sm text-muted">A town, then the senator, the representatives, and a phone.</p>
         </Link>
       </div>
+      <ForYou />
       <p className="mt-3 text-sm text-muted">
         A city split into wards is still easier on{" "}
         <a href={CITIZENS_TOWN} className="font-medium text-accent" target="_blank" rel="noreferrer">

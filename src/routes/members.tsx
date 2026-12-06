@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShareBar } from "@/components/figures";
+import { MakeHomeTown } from "@/components/preferences";
 import { RememberTown } from "@/components/your-town";
 import { Offsite, Field, MailLink, OnThisPage, PageIntro, PageWord, Pager, PhoneLink, SearchMark, SideMark, StaffLine, buttonClass, controlClass, pageLinkClass, pageNextClass, sectionClass } from "@/components/shell";
 import { loadMembers } from "@/lib/legislature/api";
@@ -260,6 +261,7 @@ function TownCard({
         </Offsite>
         .
       </p>
+      <MakeHomeTown town={town.town} />
       {town.unread ? (
         <p className="mt-3 max-w-3xl text-sm text-muted">This town was not in the last reading. Use the official page until the next one.</p>
       ) : town.disagree ? (

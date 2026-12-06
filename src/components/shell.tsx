@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
+import { billsSearchFor, readFocus, type Focus } from "@/lib/legislature/device";
 import { formatRead } from "@/lib/legislature/format";
 
 const LINKS = [
@@ -81,6 +82,11 @@ export function Shell({
   children: React.ReactNode;
 }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const [billFocus, setBillFocus] = useState<Focus | null>(null);
+
+  useEffect(() => {
+    setBillFocus(readFocus());
+  }, [pathname]);
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -107,7 +113,21 @@ export function Shell({
                 pathname === link.to ||
                 pathname.startsWith(`${link.to}/`) ||
                 link.also.some((path) => pathname === path || pathname.startsWith(`${path}/`));
-              return (
+              return link.to === "/bills" && billFocus ? (
+                <Link
+                  key={link.to}
+                  to="/bills"
+                  search={billsSearchFor(billFocus)}
+                  aria-current={active ? "page" : undefined}
+                  className={
+                    active
+                      ? "inline-flex h-11 items-center px-3 text-sm font-medium whitespace-nowrap text-ink underline decoration-2 underline-offset-8"
+                      : "inline-flex h-11 items-center px-3 text-sm font-medium whitespace-nowrap text-ink hover:text-accent"
+                  }
+                >
+                  {link.label}
+                </Link>
+              ) : (
                 <Link
                   key={link.to}
                   to={link.to}
@@ -150,6 +170,9 @@ export function Shell({
               </Link>
               <Link to="/watching" className="font-medium text-accent">
                 Watching
+              </Link>
+              <Link to="/settings" className="font-medium text-accent">
+                Settings
               </Link>
             </nav>
             <p>Record read {formatRead(generatedAt)}.</p>
