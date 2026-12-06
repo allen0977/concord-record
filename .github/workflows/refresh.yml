@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -26,6 +28,7 @@ jobs:
           git add src/data/legislature data/raw
           git diff --staged --quiet && exit 0
           git commit -m "Refresh the General Court record"
+          git pull --rebase origin main
           git push
       - name: Fail the job when the read was refused
         if: steps.read.outcome == 'failure'

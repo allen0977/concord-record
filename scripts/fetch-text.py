@@ -36,19 +36,21 @@ class BillText(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = {key: (value or "") for key, value in attrs}
-        if tag == "div" and "bill-text" in values.get("class", "").split():
-            self.depth += 1
+        if self.depth == 0 and "bill-text" in values.get("class", "").split():
+            self.depth = 1
             return
-        if self.depth and tag == "div":
-            self.depth += 1
-        if self.depth and tag in {"p", "br", "tr", "h1", "h2", "h3", "li"}:
+        if not self.depth:
+            return
+        self.depth += 1
+        if tag in {"p", "br", "tr", "h1", "h2", "h3", "li"}:
             self.parts.append("\n")
 
     def handle_endtag(self, tag: str) -> None:
-        if self.depth and tag == "div":
-            self.depth -= 1
-            if self.depth == 0:
-                self.parts.append("\n")
+        if not self.depth:
+            return
+        self.depth -= 1
+        if self.depth == 0:
+            self.parts.append("\n")
 
     def handle_data(self, data: str) -> None:
         if self.depth:

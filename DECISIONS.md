@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-05 — A job rebases before it pushes
+
+Two jobs can finish in the same minute. A plain push then loses, which is what happened to the first wording run. Both workflows fetch the whole branch and rebase onto main before pushing. The wording of a bill is inside `main.bill-text`, not a `div`. The first run treated that as "no text." That note never landed, so those bills are still unread.
+
 ## 2026-12-05 — A dropped town list does not throw out the rest
 
 The town list is one page, `wml.aspx`. When that page does not answer, or more than a tenth of the town pages do not, the refresh keeps the previous `towns.json` and still accepts the bills, the docket, and the roll calls. A first read, with no previous town file, still stops. The last good towns stay on the site until a later read replaces them.
