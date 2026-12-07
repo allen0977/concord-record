@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ShareBar } from "@/components/figures";
-import { SideMark, controlClass, sectionClass, Offsite } from "@/components/shell";
+import { SideMark, controlClass, lifeClass, sectionClass, Offsite } from "@/components/shell";
 import { VOTE_ORDER, voteWord } from "@/lib/legislature/votes";
 
 type Person = { id: string; name: string; party: string; linked: boolean };
@@ -27,6 +27,9 @@ export type MemberVote = {
   chamber: string;
   number: string;
   billId: string;
+  title: string;
+  plain: string;
+  life: string;
   motion: string;
   vote: string;
 };
@@ -253,7 +256,14 @@ function VoteRows({ votes }: { votes: MemberVote[] }) {
             ) : vote.number ? (
               <span className="font-medium">{vote.number}</span>
             ) : null}
+            {vote.title ? <span className="mt-0.5 line-clamp-2 block text-sm leading-snug text-ink">{vote.title}</span> : null}
             <span className="mt-0.5 block text-sm">{vote.motion}</span>
+            {vote.life ? (
+              <span className="mt-0.5 line-clamp-2 block text-sm">
+                <span className={`font-medium ${lifeClass(vote.life)}`}>{vote.life}</span>
+                {vote.plain ? <span className="text-muted"> · {vote.plain}</span> : null}
+              </span>
+            ) : null}
           </span>
           <span className="shrink-0 text-sm font-medium">{voteWord(vote.vote)}</span>
         </li>

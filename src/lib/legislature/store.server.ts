@@ -205,6 +205,8 @@ function memberVotes(id: string) {
       if (!call) return null;
       const yearKey = `${call.id.slice(0, 4)}|${call.numberKey}`;
       const billId = call.numberKey && !ambiguousNumbers.has(yearKey) ? (billIdByNumber.get(yearKey) ?? "") : "";
+      const bill = billId ? billsById.get(billId) : undefined;
+      const outcome = bill ? outcomeFor(bill) : null;
       return {
         id: call.id,
         when: call.at ? formatWhen(call.at) : "",
@@ -212,6 +214,9 @@ function memberVotes(id: string) {
         chamber: chamberName(call.chamber),
         number: call.number,
         billId,
+        title: bill?.title || "",
+        plain: outcome?.sentence || "",
+        life: outcome ? lifeLabel(outcome.kind) : "",
         motion: call.motion || "Recorded vote",
         vote: ballot.vote,
       };

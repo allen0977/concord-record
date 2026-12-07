@@ -4,6 +4,12 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-06 — Follow is the word, and a vote names the bill
+
+A visitor looked for a way to follow a bill and did not find one. The control said Watch, in the same size as the caption under it. The button now says Follow this bill, with a border, on the bill itself. Stop following is the same button once it is on. The list under the Bills title, and the footer, say Following. The address stays `/watching`, and the mark stays in `concord-record-watching`, so a bill already marked is not lost. It is still not the state's email list, and it is still not a menu item.
+
+On a legislator's page, a roll call was a number and a motion. The number now sits on the title, and the line under the motion says where that bill stands now. Yea or nay is still the vote on that motion, not whether the bill passed.
+
 ## 2026-12-06 — Wording is filed by session, from 2026 on
 
 A fiscal year is not the cut. One bill's note already names several of them. The cut is the legislative session, which is already the first half of the bill id.

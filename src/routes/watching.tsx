@@ -7,7 +7,7 @@ import { moved, readWatch, writeWatch, type WatchMark } from "@/lib/legislature/
 import { privateHead } from "@/lib/legislature/page-head";
 
 export const Route = createFileRoute("/watching")({
-  head: () => privateHead("Watching"),
+  head: () => privateHead("Following"),
   component: WatchingPage,
 });
 
@@ -54,7 +54,7 @@ function WatchingPage() {
   return (
     <div>
       <PageIntro
-        title="Bills you're watching."
+        title="Bills you're following."
         lede="Marked on this device. When the docket moves, it shows up here. No account, and no email."
       />
       <p className="mb-6 max-w-3xl text-sm text-muted">
@@ -68,7 +68,7 @@ function WatchingPage() {
         <p className="text-muted">Looking up the ones you marked.</p>
       ) : listed.length === 0 ? (
         <p className="max-w-3xl text-muted">
-          None yet. Open a bill and mark it. The list stays in this browser.{" "}
+          None yet. Open a bill and follow it. The list stays in this browser.{" "}
           <Link to="/bills" search={{ q: "", topic: "", chamber: "", status: "", year: "current", committee: "", moving: "moving", sort: "recent", page: 1 }} className="font-medium text-accent">
             Browse bills
           </Link>
@@ -94,7 +94,7 @@ function WatchingPage() {
           ) : null}
           {same.length ? (
             <section className="mt-10">
-              <h2 className={sectionClass}>{changed.length ? "Still the same" : "Watching"}</h2>
+              <h2 className={sectionClass}>{changed.length ? "Still the same" : "Following"}</h2>
               <WatchList
                 rows={same}
                 marks={marks}
@@ -151,7 +151,7 @@ function WatchList({
                 </button>
               ) : null}
               <button type="button" onClick={() => onStop(row.id)} className="font-medium text-accent">
-                Stop watching
+                Stop following
               </button>
             </p>
           </li>

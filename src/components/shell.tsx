@@ -169,7 +169,7 @@ export function Shell({
                 Meeting schedule
               </Link>
               <Link to="/watching" className="font-medium text-accent">
-                Watching
+                Following
               </Link>
               <Link to="/settings" className="font-medium text-accent">
                 Settings
