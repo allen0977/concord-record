@@ -19,7 +19,7 @@ export function SessionRow({
 }) {
   const where = [item.when, item.place].filter(Boolean).join(" · ");
   return (
-    <Link to="/bill/$billId" params={{ billId: item.billId }} className="block px-4 py-4 hover:bg-paper sm:px-5">
+    <Link to="/bill/$billId" params={{ billId: item.billId }} className="block px-4 py-4 hover:bg-chip/70 sm:px-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <p className="text-sm text-muted">{item.kind}</p>
         {where ? <p className="text-sm text-muted">{where}</p> : null}

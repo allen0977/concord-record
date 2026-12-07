@@ -95,9 +95,9 @@ function OfficialPage() {
           <section id={group.id} key={group.title} className="scroll-mt-6">
             <h2 className={sectionClass}>{group.title}</h2>
             <p className="mt-2 max-w-3xl text-sm text-muted">{group.note}</p>
-            <ul className="mt-3 flex flex-col gap-2">
+            <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line bg-raised shadow-[0_1px_2px_rgba(28,25,22,0.05)]">
               {group.links.map((link) => (
-                <li key={link.href}>
+                <li key={link.href} className="px-4 py-3">
                   <Offsite href={link.href} className="font-medium text-accent">
                     {link.label}
                   </Offsite>

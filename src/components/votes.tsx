@@ -73,7 +73,7 @@ export function NamedVotes({
           ))}
         </div>
       ) : (
-        <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
+        <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line bg-raised shadow-[0_1px_2px_rgba(28,25,22,0.05)]">
           {journals.map((call) => (
             <li key={`${call.url}-${call.motion}`} className="px-4 py-4 sm:px-5">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -142,7 +142,7 @@ function VoteCard({ vote }: { vote: NamedVote }) {
     ? groups.flatMap((group) => group.people.filter((person) => person.name.toLowerCase().includes(query)).map((person) => ({ ...person, vote: group.vote })))
     : [];
   return (
-    <div className="rounded-md border border-line px-4 py-4 sm:px-5">
+    <div className="rounded-md border border-line bg-raised px-4 py-4 shadow-[0_1px_2px_rgba(28,25,22,0.05)] sm:px-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <p className="text-sm text-muted">
           {vote.chamber}
@@ -194,7 +194,7 @@ function VoteCard({ vote }: { vote: NamedVote }) {
             <details
               key={group.vote}
               id={`names-${vote.id}-${group.vote}`}
-              className="rounded-md border border-line px-3 py-2"
+              className="rounded-md border border-line bg-paper px-3 py-2"
               open={openVote === group.vote}
               onToggle={(event) => setOpenVote(event.currentTarget.open ? group.vote : null)}
             >
@@ -244,7 +244,7 @@ export function MemberVotes({ votes }: { votes: MemberVote[] }) {
 
 function VoteRows({ votes }: { votes: MemberVote[] }) {
   return (
-    <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
+    <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line bg-raised shadow-[0_1px_2px_rgba(28,25,22,0.05)]">
       {votes.map((vote) => (
         <li key={vote.id} className="flex items-start justify-between gap-3 px-4 py-3">
           <span className="min-w-0">

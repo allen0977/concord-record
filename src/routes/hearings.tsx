@@ -38,7 +38,7 @@ function HearingsPage() {
         key={JSON.stringify(search)}
         action="/hearings"
         method="get"
-        className="grid grid-cols-1 gap-3 rounded-md border border-line p-4 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid grid-cols-1 gap-3 rounded-md border border-line bg-raised p-4 shadow-[0_1px_2px_rgba(28,25,22,0.05)] sm:grid-cols-2 lg:grid-cols-3"
         onSubmit={(event) => {
           event.preventDefault();
           window.location.assign(searchAction(event.currentTarget));
@@ -109,7 +109,7 @@ function HearingsPage() {
       {data.items.length === 0 ? (
         <p className="mt-8 text-muted">No hearing lines matched.</p>
       ) : (
-        <ul className="mt-4 divide-y divide-line overflow-hidden rounded-md border border-line">
+        <ul className="mt-4 divide-y divide-line overflow-hidden rounded-md border border-line bg-raised shadow-[0_1px_2px_rgba(28,25,22,0.05)]">
           {data.items.map((item, index) => (
             <li key={`${item.billId}-${item.when}-${index}`}>
               <SessionRow

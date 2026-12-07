@@ -63,7 +63,7 @@ function CommitteePage() {
             {committee.hearings.map((day) => (
               <section key={day.day}>
                 <h3 className="font-medium">{day.label}</h3>
-                <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
+                <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line bg-raised shadow-[0_1px_2px_rgba(28,25,22,0.05)]">
                   {day.items.map((item) => (
                     <li key={`${item.billId}-${item.start}`}>
                       <SessionRow
@@ -134,7 +134,7 @@ function CommitteePage() {
         {committee.members.length === 0 ? (
           <p className="mt-3 text-muted">No one in that roster is listed here. The state's page has the names.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
+          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line bg-raised shadow-[0_1px_2px_rgba(28,25,22,0.05)]">
             {committee.members.map((person) => (
               <li key={person.id} className="flex flex-wrap items-center gap-2 px-4 py-3">
                 <Link to="/member/$personId" params={{ personId: person.id }} className="font-medium text-accent">

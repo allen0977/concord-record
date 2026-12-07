@@ -55,7 +55,7 @@ function BillPage() {
           isPartOf: `New Hampshire General Court, ${bill.year}`,
         }}
       />
-      <header className="lead rounded-md border-2 border-ink px-4 py-5 sm:px-6">
+      <header className="lead rounded-md border-2 border-ink px-4 py-5 shadow-[0_1px_2px_rgba(28,25,22,0.06)] sm:px-6">
         <div className="flex items-start justify-between gap-4">
           <p className="text-sm text-muted">
             {bill.year} session · LSR {bill.lsrNo || bill.lsr}
@@ -161,7 +161,7 @@ function BillPage() {
               .
             </p>
             {bill.text.clipped ? <p className="mt-2 text-sm text-muted">This record stops after the first part. The official copy has the rest.</p> : null}
-            <blockquote className="mt-4 max-h-[32rem] overflow-y-auto border border-line bg-paper p-4 font-serif whitespace-pre-wrap text-sm leading-relaxed text-ink">
+            <blockquote className="mt-4 max-h-[32rem] overflow-y-auto rounded-md border border-line bg-field p-4 font-serif whitespace-pre-wrap text-sm leading-relaxed text-ink shadow-[inset_0_1px_3px_rgba(28,25,22,0.05)]">
               {bill.text.text}
             </blockquote>
           </>
@@ -190,7 +190,7 @@ function BillPage() {
           {bill.fiscal.unfunded ? <p className="mt-2 text-sm">This bill does not provide funding.</p> : null}
           {bill.fiscal.none ? <p className="mt-2 text-sm">The note says this bill has no fiscal impact.</p> : null}
           {bill.fiscal.lines.length ? (
-            <dl className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
+            <dl className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line bg-raised shadow-[0_1px_2px_rgba(28,25,22,0.05)]">
               {bill.fiscal.lines.map((line) => (
                 <div key={`${line.who}-${line.kind}`} className="grid gap-1 px-4 py-3 sm:grid-cols-[11rem_1fr] sm:gap-4">
                   <dt className="text-sm text-muted">
@@ -210,7 +210,7 @@ function BillPage() {
         <section id="statutes" className="mt-8 max-w-3xl scroll-mt-6">
           <h2 className={sectionClass}>Statutes cited</h2>
           <p className="mt-2 text-sm text-muted">Named in this bill. The chapter opens on the state's site.</p>
-          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
+          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line bg-raised shadow-[0_1px_2px_rgba(28,25,22,0.05)]">
             {bill.statutes.shown.map((statute) => (
               <li key={statute.chapter} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3">
                 <p>
@@ -254,7 +254,7 @@ function BillPage() {
         {bill.sponsors.length === 0 ? (
           <p className="mt-3 text-muted">No sponsors on the current roster.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
+          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line bg-raised shadow-[0_1px_2px_rgba(28,25,22,0.05)]">
             {bill.sponsors.map((sponsor) => {
               const seat = [sponsor.chamber, sponsor.district ? `District ${sponsor.district}` : "", sponsor.county].filter(Boolean).join(" · ");
               return (
@@ -294,7 +294,7 @@ function BillPage() {
         {bill.hearings.length === 0 ? (
           <p className="mt-3 text-muted">No hearing on the record.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
+          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line bg-raised shadow-[0_1px_2px_rgba(28,25,22,0.05)]">
             {bill.hearings.map((hearing, index) => (
               <li key={`${hearing.when}-${index}`} className="px-4 py-3">
                 <p className="text-sm text-muted">
@@ -421,7 +421,7 @@ function Shorthand({ texts }: { texts: string[] }) {
   const key = keyFor(texts);
   if (key.phrases.length === 0 && key.codes.length === 0) return null;
   return (
-    <section className="mt-8 rounded-md border border-line px-4 py-4 sm:px-5">
+    <section className="mt-8 rounded-md border border-line bg-raised px-4 py-4 shadow-[0_1px_2px_rgba(28,25,22,0.05)] sm:px-5">
       <h3 className="font-serif text-xl font-medium">Shorthand on this bill</h3>
       <p className="mt-1 text-sm text-muted">The dotted words, spelled out.</p>
       {key.phrases.length ? (

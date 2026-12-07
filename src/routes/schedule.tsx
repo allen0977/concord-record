@@ -63,7 +63,7 @@ function MeetingList({
       {meetings.length === 0 ? (
         <p className="mt-3 text-muted">{empty}</p>
       ) : (
-        <ul className="mt-4 divide-y divide-line overflow-hidden rounded-md border border-line">
+        <ul className="mt-4 divide-y divide-line overflow-hidden rounded-md border border-line bg-raised shadow-[0_1px_2px_rgba(28,25,22,0.05)]">
           {meetings.map((meeting) => (
             <li key={meeting.id} className="px-4 py-4 sm:px-5">
               <p className="text-sm text-muted">

@@ -89,25 +89,26 @@ export function Shell({
   }, [pathname]);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="min-h-screen bg-desk sm:px-4 sm:py-6">
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-20 focus:rounded-lg focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-fg"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-30 focus:rounded-lg focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-fg"
       >
         Skip to content
       </a>
-      <header className="bg-paper">
-        <div className="mx-auto w-full max-w-6xl px-4 pt-5">
+      <div className="sheet mx-auto flex min-h-screen w-full max-w-6xl flex-col sm:min-h-[calc(100vh-3rem)] sm:rounded-md">
+      <header>
+        <div className="px-4 pt-5 sm:px-6">
           <Link to="/" className="block">
-            <p className="text-xs font-medium tracking-[0.16em] text-muted uppercase">The Unofficial NH General Court</p>
-            <p className="mt-1 font-serif text-3xl font-medium tracking-tight text-ink hover:text-accent">Concord Record</p>
+            <p className="text-xs font-medium tracking-[0.18em] text-accent uppercase">The Unofficial NH General Court</p>
+            <p className="mt-1 font-serif text-4xl font-medium tracking-tight text-ink hover:text-accent">Concord Record</p>
           </Link>
           <div className="mt-3 h-0.5 bg-ink" />
-          <div className="mt-0.5 h-px bg-ink" />
+          <div className="mt-0.5 h-px bg-accent" />
         </div>
       </header>
-      <nav className="sticky top-0 z-20 bg-paper" aria-label="Primary">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap px-4">
+      <nav className="sticky top-0 z-20 border-b border-line/70 bg-paper/95 backdrop-blur-sm" aria-label="Primary">
+        <div className="flex w-full flex-wrap px-2 sm:px-4">
             {LINKS.map((link) => {
               const active =
                 pathname === link.to ||
@@ -121,8 +122,8 @@ export function Shell({
                   aria-current={active ? "page" : undefined}
                   className={
                     active
-                      ? "inline-flex h-11 items-center px-3 text-sm font-medium whitespace-nowrap text-ink underline decoration-2 underline-offset-8"
-                      : "inline-flex h-11 items-center px-3 text-sm font-medium whitespace-nowrap text-ink hover:text-accent"
+                      ? "inline-flex h-11 items-center px-3 text-sm font-medium whitespace-nowrap text-ink underline decoration-accent decoration-2 underline-offset-8"
+                      : "inline-flex h-11 items-center px-3 text-sm font-medium whitespace-nowrap text-muted hover:text-ink"
                   }
                 >
                   {link.label}
@@ -134,8 +135,8 @@ export function Shell({
                   aria-current={active ? "page" : undefined}
                   className={
                     active
-                      ? "inline-flex h-11 items-center px-3 text-sm font-medium whitespace-nowrap text-ink underline decoration-2 underline-offset-8"
-                      : "inline-flex h-11 items-center px-3 text-sm font-medium whitespace-nowrap text-ink hover:text-accent"
+                      ? "inline-flex h-11 items-center px-3 text-sm font-medium whitespace-nowrap text-ink underline decoration-accent decoration-2 underline-offset-8"
+                      : "inline-flex h-11 items-center px-3 text-sm font-medium whitespace-nowrap text-muted hover:text-ink"
                   }
                 >
                   {link.label}
@@ -145,17 +146,17 @@ export function Shell({
         </div>
       </nav>
       {readOk ? null : (
-        <p className="border-b border-line bg-paper" role="status">
-          <span className="mx-auto block w-full max-w-6xl px-4 py-3 text-sm text-ink">
+        <p className="border-b border-line bg-raised" role="status">
+          <span className="block w-full px-4 py-3 text-sm text-ink sm:px-6">
             The last read failed. This is the previous record{lastSuccess ? `, from ${formatRead(lastSuccess)}` : ""}. {readError}
           </span>
         </p>
       )}
-      <main id="content" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+      <main id="content" className="w-full flex-1 px-4 py-8 sm:px-6">
         {children}
       </main>
-      <footer className="border-t border-line">
-        <div className="mx-auto w-full max-w-6xl px-4 py-6 text-sm text-muted">
+      <footer className="mt-auto border-t-2 border-ink">
+        <div className="w-full px-4 py-6 text-sm text-muted sm:px-6">
           <p>Public legislative data, rearranged. Not an official General Court site.</p>
           <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between">
             <nav aria-label="Also on the record" className="flex flex-wrap gap-x-4 gap-y-1">
@@ -179,6 +180,7 @@ export function Shell({
           </div>
         </div>
       </footer>
+      </div>
     </div>
   );
 }
@@ -231,11 +233,11 @@ export function OnThisPage({ links }: { links: { href: string; label: string }[]
 export const chipClass = "rounded-md border border-line bg-chip px-2 py-1 text-xs font-medium text-ink";
 export const buttonClass =
   "inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-accent px-4 font-medium text-accent-fg";
-export const pageLinkClass = "inline-flex h-11 items-center rounded-md border border-line px-3 font-medium";
+export const pageLinkClass = "inline-flex h-11 items-center rounded-md border border-line bg-raised px-3 font-medium shadow-[0_1px_2px_rgba(28,25,22,0.05)]";
 export const pageNextClass = "inline-flex h-11 items-center rounded-md bg-accent px-3 font-medium text-accent-fg";
 
 export const controlClass =
-  "h-11 w-full rounded-md border border-line bg-raised px-3 text-base text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "h-11 w-full rounded-md border border-line bg-field px-3 text-base text-ink shadow-[inset_0_1px_2px_rgba(28,25,22,0.04)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export function Pager({
   page,

@@ -48,7 +48,7 @@ function SettingsPage() {
       {!ready ? (
         <p className="text-muted">Reading what this browser has saved.</p>
       ) : (
-        <form className="grid max-w-xl grid-cols-1 gap-4" onSubmit={(event) => event.preventDefault()}>
+        <form className="grid max-w-xl grid-cols-1 gap-4 rounded-md border border-line bg-raised p-4 shadow-[0_1px_2px_rgba(28,25,22,0.05)] sm:p-5" onSubmit={(event) => event.preventDefault()}>
           <Field label="Home town">
             <select
               value={home}

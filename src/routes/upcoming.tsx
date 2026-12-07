@@ -63,7 +63,7 @@ function UpcomingPage() {
             {data.days.map((day) => (
               <section key={day.day}>
                 <h3 className="font-medium">{day.label}</h3>
-                <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
+                <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line bg-raised shadow-[0_1px_2px_rgba(28,25,22,0.05)]">
                   {day.items.map((item) => (
                     <li key={`${item.billId}-${item.time}-${item.note}`}>
                       <SessionRow
@@ -113,7 +113,7 @@ function UpcomingPage() {
             {data.calendar.map((day) => (
               <section key={day.day}>
                 <h3 className="font-medium">{day.label}</h3>
-                <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
+                <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line bg-raised shadow-[0_1px_2px_rgba(28,25,22,0.05)]">
                   {day.items.map((meeting) => (
                     <li key={meeting.id} className="px-4 py-4 sm:px-5">
                       <p className="text-sm text-muted">{meeting.time}</p>

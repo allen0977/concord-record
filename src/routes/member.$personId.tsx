@@ -69,7 +69,7 @@ function MemberPage() {
           jobTitle: member.chamber === "Senate" ? "New Hampshire State Senator" : "New Hampshire State Representative",
         }}
       />
-      <header className="lead rounded-md border-2 border-ink px-4 py-5 sm:px-6">
+      <header className="lead rounded-md border-2 border-ink px-4 py-5 shadow-[0_1px_2px_rgba(28,25,22,0.06)] sm:px-6">
         <div className="flex items-center justify-between gap-4">
           <h1 className="flex flex-wrap items-center gap-x-3 gap-y-2 font-serif text-4xl font-medium tracking-tight">
             {member.name}
@@ -114,7 +114,7 @@ function MemberPage() {
         <section id="committees" className="mt-10 scroll-mt-6">
           <h2 className={sectionClass}>Committees</h2>
           <p className="mt-2 max-w-3xl text-sm text-muted">Where they sit. The phone is the committee's, not theirs.</p>
-          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
+          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line bg-raised shadow-[0_1px_2px_rgba(28,25,22,0.05)]">
             {member.committees.map((post) => (
               <li key={`${post.name}-${post.code}`} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3">
                 {post.code ? (

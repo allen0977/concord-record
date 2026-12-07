@@ -75,7 +75,7 @@ export function TopicChips({ topics }: { topics: string[] }) {
 
 export function BillList<T extends BillRowBill>({ bills, roleFor }: { bills: T[]; roleFor?: (bill: T) => string | undefined }) {
   return (
-    <ul className="divide-y divide-line overflow-hidden rounded-md border border-line">
+    <ul className="divide-y divide-line overflow-hidden rounded-md border border-line bg-raised shadow-[0_1px_2px_rgba(28,25,22,0.05)]">
       {bills.map((bill) => (
         <li key={bill.id}>
           <BillRow bill={bill} role={roleFor?.(bill)} />

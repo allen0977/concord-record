@@ -124,7 +124,7 @@ function WatchList({
   onCatchUp?: (row: Row) => void;
 }) {
   return (
-    <ul className="mt-4 divide-y divide-line overflow-hidden rounded-md border border-line">
+    <ul className="mt-4 divide-y divide-line overflow-hidden rounded-md border border-line bg-raised shadow-[0_1px_2px_rgba(28,25,22,0.05)]">
       {rows.map((row) => {
         const mark = marks[row.id];
         const didMove = !row.missing && mark && moved(mark, { action: row.action || "", plain: row.plain || "" });

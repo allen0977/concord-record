@@ -4,8 +4,10 @@
   --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
   --font-serif: "Source Serif 4", Georgia, serif;
 
+  --color-desk: #e3d7c4;
   --color-paper: #f3f0e8;
   --color-raised: #faf8f3;
+  --color-field: #fffdf8;
   --color-ink: #1c1916;
   --color-muted: #5e584f;
   --color-faint: #8a8378;
@@ -25,7 +27,7 @@
 
 @layer base {
   html {
-    background: var(--color-paper);
+    background: var(--color-desk);
     color: var(--color-ink);
     scroll-padding-top: 3.5rem;
   }
@@ -71,7 +73,14 @@
 
 @layer components {
   .lead {
-    background: linear-gradient(180deg, #e4dccf 0%, var(--color-paper) 78%);
+    background: linear-gradient(165deg, #efe4d2 0%, var(--color-raised) 62%);
+  }
+
+  .sheet {
+    background: var(--color-paper);
+    box-shadow:
+      0 0 0 1px rgba(28, 25, 22, 0.08),
+      0 18px 40px rgba(28, 25, 22, 0.08);
   }
 }
 

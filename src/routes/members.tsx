@@ -47,7 +47,7 @@ function MembersPage() {
         key={`${search.q}|${search.chamber}|${search.county}|${search.party}`}
         action="/members"
         method="get"
-        className="grid grid-cols-1 gap-3 rounded-md border border-line p-4 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid grid-cols-1 gap-3 rounded-md border border-line bg-raised p-4 shadow-[0_1px_2px_rgba(28,25,22,0.05)] sm:grid-cols-2 lg:grid-cols-3"
         onSubmit={(event) => {
           event.preventDefault();
           window.location.assign(searchAction(event.currentTarget));
@@ -113,12 +113,12 @@ function MembersPage() {
           {data.town ? "No one on the roster uses this as a mailing address. The card above is who represents the town." : "No legislator matched. Try a last name, a town, or set the chamber back to either."}
         </p>
       ) : (
-        <ul className="mt-4 divide-y divide-line overflow-hidden rounded-md border border-line">
+        <ul className="mt-4 divide-y divide-line overflow-hidden rounded-md border border-line bg-raised shadow-[0_1px_2px_rgba(28,25,22,0.05)]">
           {data.items.map((member) => {
             const place = [member.county, member.district ? `District ${member.district}` : ""].filter(Boolean).join(" · ");
             return (
               <li key={member.id}>
-                <Link to="/member/$personId" params={{ personId: member.id }} className="flex items-start justify-between gap-3 px-4 py-3 hover:bg-paper">
+                <Link to="/member/$personId" params={{ personId: member.id }} className="flex items-start justify-between gap-3 px-4 py-3 hover:bg-chip/70">
                   <span className="min-w-0">
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="font-medium">{member.name}</span>
@@ -254,7 +254,7 @@ function TownCard({
   };
 }) {
   return (
-    <section id="town" className="mt-6 scroll-mt-6 rounded-md border border-line p-4 sm:p-5">
+    <section id="town" className="mt-6 scroll-mt-6 rounded-md border border-line bg-raised p-4 shadow-[0_1px_2px_rgba(28,25,22,0.05)] sm:p-5">
       <h2 className={sectionClass}>Who represents {town.town}</h2>
       <p className="mt-2 max-w-3xl text-sm text-muted">
         From the state's town page, as of {town.read}. The phone is theirs. A street address is not copied.{" "}

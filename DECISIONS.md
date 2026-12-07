@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-07 — The sheet sits on a desk
+
+One color for the page and the lists made the record look unfinished. The ground behind the page is now a darker warm desk. The record is a sheet on that desk, with a margin on a wide screen and none on a phone. Lists, search, and the story you opened sit on a lighter panel. A text field is the lightest of the three, so it still reads as something you type in. The spruce line under the name, and the spruce underline on the page you are on, are the only new color. Party marks, the type, and the double rule did not change.
+
 ## 2026-12-07 — Four joins, and the roster file for who sits where
 
 A hearing that shares a time, a room, and a kind names the other bills on that notice. Six are listed, then a count. The page does not copy the notice.

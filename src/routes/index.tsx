@@ -41,7 +41,7 @@ function Home() {
       <form
         action="/bills"
         method="get"
-        className="rounded-md border border-line p-4 sm:p-5"
+        className="rounded-md border border-line bg-raised p-4 shadow-[0_1px_2px_rgba(28,25,22,0.05)] sm:p-5"
         onSubmit={(event) => {
           event.preventDefault();
           window.location.assign(searchAction(event.currentTarget));
@@ -63,14 +63,14 @@ function Home() {
       </form>
 
       <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Link to="/upcoming" className="lead rounded-md border border-line border-l-2 border-l-accent px-4 py-4 hover:border-accent">
+        <Link to="/upcoming" className="lead rounded-md border border-line border-l-4 border-l-accent px-4 py-4 shadow-[0_1px_2px_rgba(28,25,22,0.05)] hover:border-accent">
           <p className="flex items-center gap-2 font-medium">
             <SpeakMark />
             Where you can still speak
           </p>
           <p className="mt-1 text-sm text-muted">Hearings you can still make. A public hearing is where you testify.</p>
         </Link>
-        <Link to="/week" className="rounded-md border border-line px-4 py-4 hover:border-accent">
+        <Link to="/week" className="rounded-md border border-line bg-raised px-4 py-4 shadow-[0_1px_2px_rgba(28,25,22,0.05)] hover:border-accent">
           <p className="flex items-center gap-2 text-muted">
             <WeekMark />
             What happened this week
@@ -79,7 +79,7 @@ function Home() {
             {data.week.usingLatest ? `Nothing in the last seven days. This is ${data.week.span}.` : "The last seven days."}
           </p>
         </Link>
-        <Link to="/members" search={{ q: "", chamber: "", county: "", party: "", page: 1 }} className="rounded-md border border-line px-4 py-4 hover:border-accent sm:col-span-2">
+        <Link to="/members" search={{ q: "", chamber: "", county: "", party: "", page: 1 }} className="rounded-md border border-line bg-raised px-4 py-4 shadow-[0_1px_2px_rgba(28,25,22,0.05)] hover:border-accent sm:col-span-2">
           <p className="flex items-center gap-2 text-muted">
             <PersonMark />
             Who represents you
@@ -124,7 +124,7 @@ function Home() {
               <Link
                 to="/bills"
                 search={{ q: "", topic: topic.name, chamber: "", status: "", year: "current", committee: "", moving: "moving", sort: "recent", page: 1 }}
-                className="flex h-full items-center justify-between rounded-md border border-line px-4 py-4 hover:border-accent"
+                className="flex h-full items-center justify-between rounded-md border border-line bg-raised px-4 py-4 shadow-[0_1px_2px_rgba(28,25,22,0.04)] hover:border-accent"
               >
                 <span className="font-medium">{topic.name}</span>
                 <span className="rounded-md bg-chip px-2 py-1 text-sm tabular-nums text-muted">{topic.count}</span>
@@ -159,7 +159,7 @@ function Home() {
           {data.upcoming.length === 0 ? (
             <p className="text-muted">Nothing on the schedule from today on.</p>
           ) : (
-            <ul className="divide-y divide-line overflow-hidden rounded-md border border-line">
+            <ul className="divide-y divide-line overflow-hidden rounded-md border border-line bg-raised shadow-[0_1px_2px_rgba(28,25,22,0.05)]">
               {data.upcoming.map((meeting) => (
                 <li key={meeting.id} className="px-4 py-4">
                   <p className="text-sm text-muted">{meeting.kind} · {meeting.when}</p>
