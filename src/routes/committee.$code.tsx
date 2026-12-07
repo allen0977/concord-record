@@ -2,7 +2,7 @@ import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { BillList } from "@/components/bill-row";
 import { AddToCalendar } from "@/components/calendar";
 import { SessionRow } from "@/components/session-row";
-import { Offsite, OnThisPage, PageIntro, sectionClass } from "@/components/shell";
+import { Offsite, OnThisPage, PageIntro, SideMark, sectionClass } from "@/components/shell";
 import { loadCommittee } from "@/lib/legislature/api";
 import { pageHead } from "@/lib/legislature/page-head";
 
@@ -38,7 +38,7 @@ function CommitteePage() {
       <PageIntro
         kicker={`${committee.chamber} committee`}
         title={committee.name}
-        lede="Hearings you can still attend, then the bills that have not left. The state kept the seating chart."
+        lede="Hearings you can still attend, then the bills that have not left. Who sits here is listed. The biography stayed on the state's page."
       />
       {committee.officialUrl ? (
         <p className="mt-4 text-sm font-medium">
@@ -51,6 +51,7 @@ function CommitteePage() {
         links={[
           { href: "#hearings", label: "Hearings" },
           { href: "#here", label: "Still here" },
+          { href: "#members", label: "Who sits here" },
         ]}
       />
       <section id="hearings" className="scroll-mt-6">
@@ -123,6 +124,28 @@ function CommitteePage() {
             </Link>
           </p>
         ) : null}
+      </section>
+      <section id="members" className="mt-10 scroll-mt-6">
+        <h2 className={sectionClass}>
+          Who sits here
+          {committee.members.length > 1 ? <span className="ml-2 text-base font-normal text-muted">{committee.members.length}</span> : null}
+        </h2>
+        <p className="mt-2 max-w-3xl text-sm text-muted">From the posted roster. A home street is not copied.</p>
+        {committee.members.length === 0 ? (
+          <p className="mt-3 text-muted">No one in that roster is listed here. The state's page has the names.</p>
+        ) : (
+          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
+            {committee.members.map((person) => (
+              <li key={person.id} className="flex flex-wrap items-center gap-2 px-4 py-3">
+                <Link to="/member/$personId" params={{ personId: person.id }} className="font-medium text-accent">
+                  {person.name}
+                </Link>
+                <SideMark side={person.party} />
+                {person.district ? <span className="text-sm text-muted">District {person.district}</span> : null}
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </div>
   );

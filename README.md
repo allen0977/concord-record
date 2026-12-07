@@ -51,11 +51,11 @@ Each public page has its own title and description. A bill's title is the number
 
 ## Data
 
-There is no SQLite database and no Postgres tables for bills. On startup the server reads six JSON files into memory: bills, dockets, hearings, meetings, members, and lookups. Search is a scan of that memory, not a SQL query.
+There is no SQLite database and no Postgres tables for bills. On startup the server reads the JSON files into memory: bills, dockets, hearings, meetings, members, lookups, and the committee assignments. Search is a scan of that memory, not a SQL query.
 
 A refresh replaces the files. It does not insert rows. The files currently in the repo are a snapshot. `src/data/legislature/meta.json` says when they were read.
 
-The ingest reads the public dump at `https://gc.nh.gov/dynamicdatadump/` plus the House and Senate calendar services. Run it with `python3 scripts/ingest-gc.py` from the repo root. It writes both `data/raw/` and `src/data/legislature/`.
+The ingest reads the public dump at `https://gc.nh.gov/dynamicdatadump/` plus the House and Senate calendar services, and the posted roster at `https://gc.nh.gov/downloads/members.txt` for who sits on a committee. Run it with `python3 scripts/ingest-gc.py` from the repo root. `python3 scripts/ingest-gc.py assignments` refreshes only that roster file. It writes both `data/raw/` and `src/data/legislature/`.
 
 ## Pages
 

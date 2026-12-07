@@ -77,6 +77,7 @@ function MemberPage() {
           </h1>
           <div className="shrink-0 text-right">
             <p className="text-2xl text-muted">{member.chamber}</p>
+            {member.seat ? <p className="text-sm text-muted">Seat {member.seat}</p> : null}
             <div className="mt-1">
               <CopyLink />
             </div>
@@ -104,10 +105,31 @@ function MemberPage() {
       </header>
       <OnThisPage
         links={[
+          ...(member.committees.length ? [{ href: "#committees", label: "Committees" }] : []),
           ...(member.votes.length ? [{ href: "#how-they-voted", label: "How they voted" }] : []),
           { href: "#sponsored-bills", label: "Sponsored bills" },
         ]}
       />
+      {member.committees.length ? (
+        <section id="committees" className="mt-10 scroll-mt-6">
+          <h2 className={sectionClass}>Committees</h2>
+          <p className="mt-2 max-w-3xl text-sm text-muted">Where they sit. The phone is the committee's, not theirs.</p>
+          <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line">
+            {member.committees.map((post) => (
+              <li key={`${post.name}-${post.code}`} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3">
+                {post.code ? (
+                  <Link to="/committee/$code" params={{ code: post.code }} className="font-medium text-accent">
+                    {post.name}
+                  </Link>
+                ) : (
+                  <span className="font-medium">{post.name}</span>
+                )}
+                {post.phone ? <PhoneLink phone={post.phone} className="text-sm font-medium text-accent" /> : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       <MemberVotes votes={member.votes} />
       <h2 id="sponsored-bills" className={`mt-10 scroll-mt-6 ${sectionClass}`}>
         Sponsored bills

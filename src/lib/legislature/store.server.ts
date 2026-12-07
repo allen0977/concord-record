@@ -10,6 +10,7 @@ import rollcallsRaw from "../../data/legislature/rollcalls.json?raw";
 import townsRaw from "../../data/legislature/towns.json?raw";
 import rsaRaw from "../../data/legislature/rsa-chapters.json?raw";
 import rsaNamesRaw from "../../data/legislature/rsa-names.json?raw";
+import assignmentsRaw from "../../data/legislature/assignments.json?raw";
 import { citizensCountUrl } from "./civic";
 import { readBills, readDockets, readHearings, readLookups, readMeetings, readMembers, readMeta, readRollCalls, readTexts, readTowns } from "./corpus";
 import { currentSession, keptSession } from "./session";
@@ -17,7 +18,7 @@ import { deskExit, deskExitLabel, deskKind, type DeskExit } from "./desk";
 import { citesIn, statuteUrl } from "./statutes";
 import { fiscalNote } from "./fiscal";
 import { addDays, chamberName, formatDay, formatRead, formatSpan, formatWhen, generalLabel, kindLabel, roomOnly, todayInConcord, weekdayLabel } from "./format";
-import { rollCalls } from "./rollcall";
+import { rollCalls, journalCite } from "./rollcall";
 import { describeBill, hearingFactLabel, lifeLabel, readDocketLine } from "./plain";
 import { partyMark, sponsorSide } from "./side";
 import { formatPerson } from "./name";
@@ -60,6 +61,28 @@ const texts = readTexts(
 const rsaTitles = JSON.parse(rsaRaw) as Record<string, string>;
 const rsaNames = JSON.parse(rsaNamesRaw) as Record<string, string>;
 const readStatus = readStatusFile(readStatusRaw);
+const assignments = readAssignments(assignmentsRaw);
+
+function readAssignments(raw: string): Map<string, { seat: string; committees: { name: string; phone: string; code: string }[] }> {
+  try {
+    const parsed = JSON.parse(raw) as { people?: Record<string, { seat?: unknown; committees?: unknown }> };
+    const people = new Map<string, { seat: string; committees: { name: string; phone: string; code: string }[] }>();
+    for (const [id, row] of Object.entries(parsed.people ?? {})) {
+      const committees = Array.isArray(row.committees)
+        ? row.committees.flatMap((item) => {
+            if (!item || typeof item !== "object") return [];
+            const post = item as { name?: unknown; phone?: unknown; code?: unknown };
+            if (typeof post.name !== "string" || !post.name) return [];
+            return [{ name: post.name, phone: typeof post.phone === "string" ? post.phone : "", code: typeof post.code === "string" ? post.code : "" }];
+          })
+        : [];
+      people.set(id, { seat: typeof row.seat === "string" ? row.seat : "", committees });
+    }
+    return people;
+  } catch {
+    return new Map();
+  }
+}
 
 function readStatusFile(raw: string): { ok: boolean; error: string; lastSuccess: string } {
   try {
@@ -96,6 +119,28 @@ for (const bill of bills) {
   else billIdByNumber.set(key, bill.id);
 }
 const membersById = new Map(members.map((member) => [member.id, member]));
+const noticeMates = new Map<string, string[]>();
+{
+  const seen = new Map<string, Set<string>>();
+  for (const hearing of hearings) {
+    if (!hearing.at) continue;
+    const key = `${hearing.at}|${hearing.place}|${hearing.kind}`;
+    const set = seen.get(key) ?? new Set<string>();
+    set.add(hearing.billId);
+    seen.set(key, set);
+  }
+  for (const [key, set] of seen) noticeMates.set(key, [...set]);
+}
+const membersByCommittee = new Map<string, string[]>();
+for (const [id, assignment] of assignments) {
+  for (const post of assignment.committees) {
+    if (!post.code) continue;
+    const key = post.code.toLowerCase();
+    const list = membersByCommittee.get(key) ?? [];
+    list.push(id);
+    membersByCommittee.set(key, list);
+  }
+}
 const rollcalls = readRollCalls(rollcallsRaw);
 const townFile = readTowns(townsRaw);
 const callById = new Map(rollcalls.calls.map((call) => [call.id, call]));
@@ -576,6 +621,7 @@ export function getCommittee(code: string) {
     bills: here,
     named,
     session: liveYear(),
+    members: committeeMembers(found.code),
   };
 }
 
@@ -649,17 +695,23 @@ export function getBill(id: string) {
       body: chamberName(entry.body),
       text: entry.text,
       reading: readDocketLine(entry.text, entry.body),
+      journal: journalCite(entry.body, entry.text),
     })),
     rollCalls: rollCalls(history),
     namedVotes: (callsByNumber.get(`${bill.year}|${bill.numberKey}`) ?? []).map(namedVote).sort((a, b) => b.id.localeCompare(a.id)),
-    hearings: related.map((hearing) => ({
-      when: hearing.at ? formatWhen(hearing.at) : "Date not parsed",
-      start: hearing.at && hearing.at.slice(0, 10) >= today ? hearing.at : "",
-      kind: kindLabel(hearing.kind),
-      place: roomOnly(hearing.place) || hearing.place,
-      detail: hearing.detail,
-      source: hearing.source,
-    })),
+    hearings: related.map((hearing) => {
+      const company = alsoOnNotice(hearing);
+      return {
+        when: hearing.at ? formatWhen(hearing.at) : "Date not parsed",
+        start: hearing.at && hearing.at.slice(0, 10) >= today ? hearing.at : "",
+        kind: kindLabel(hearing.kind),
+        place: roomOnly(hearing.place) || hearing.place,
+        detail: hearing.detail,
+        source: hearing.source,
+        also: company.also,
+        alsoMore: company.alsoMore,
+      };
+    }),
   };
 }
 
@@ -771,6 +823,33 @@ function partyTally(chamber: "H" | "S") {
   return tally;
 }
 
+function alsoOnNotice(hearing: { at: string; place: string; kind: string; billId: string }) {
+  const ids = noticeMates.get(`${hearing.at}|${hearing.place}|${hearing.kind}`) ?? [];
+  const others = [];
+  for (const id of ids) {
+    if (id === hearing.billId) continue;
+    const bill = billsById.get(id);
+    if (!bill?.number) continue;
+    others.push({ id, number: bill.number, title: bill.title || "" });
+  }
+  others.sort((a, b) => a.number.localeCompare(b.number, undefined, { numeric: true }));
+  return { also: others.slice(0, 6), alsoMore: Math.max(0, others.length - 6) };
+}
+
+function committeeMembers(code: string) {
+  const ids = membersByCommittee.get(code.toLowerCase()) ?? [];
+  return ids
+    .map((id) => membersById.get(id))
+    .filter((member): member is NonNullable<typeof member> => Boolean(member))
+    .sort((a, b) => a.last.localeCompare(b.last, "en", { sensitivity: "base" }) || a.name.localeCompare(b.name, "en", { sensitivity: "base" }))
+    .map((member) => ({
+      id: member.id,
+      name: formatPerson(member.name),
+      party: partyMark(member.party),
+      district: member.district,
+    }));
+}
+
 function memberContact(id: string) {
   let phone = "";
   let staff = "";
@@ -817,6 +896,8 @@ export function getMember(id: string) {
     phone: contact.phone,
     staff: contact.staff,
     staffEmail: contact.staffEmail,
+    seat: assignments.get(member.id)?.seat ?? "",
+    committees: assignments.get(member.id)?.committees ?? [],
     bills: linked,
     votes: memberVotes(id),
   };

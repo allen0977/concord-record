@@ -27,17 +27,29 @@ function oneRollCall(body: string, text: string): RollCall | null {
   const senateDate = /(\d{2})\/(\d{2})\/(\d{4})/.exec(text);
   const senateJournal = /SJ\s+(\d+)/i.exec(text);
   if (house) {
-    return finish("House", "H", house[1], house[2], house[3], house[4], house[5], house[6], text);
+    return finish("House", house[1], house[2], house[3], house[4], house[5], house[6], text);
   }
   if (senate && senateDate && senateJournal && body !== "H") {
-    return finish("Senate", "S", senate[1], senate[2], senateDate[1], senateDate[2], senateDate[3], senateJournal[1], text);
+    return finish("Senate", senate[1], senate[2], senateDate[1], senateDate[2], senateDate[3], senateJournal[1], text);
   }
   return null;
 }
 
+function journalFile(chamber: "House" | "Senate", month: string, day: string, year: string, journal: string) {
+  const journalNumber = journal.padStart(2, "0");
+  const monthName = MONTHS[Number(month) - 1] ?? month;
+  const dayNumber = String(Number(day));
+  const stem = chamber === "House" ? "house" : "senate";
+  const file = chamber === "House" ? "HJ" : "SJ";
+  const ext = chamber === "House" ? "PDF" : "pdf";
+  return {
+    journal: `${chamber} Journal ${Number(journal)}`,
+    url: `https://gc.nh.gov/${stem}/calendars_journals/Journals/${year}/${file}%20${journalNumber}%20${monthName}%20${dayNumber},%20${year}.${ext}`,
+  };
+}
+
 function finish(
   chamber: "House" | "Senate",
-  code: "H" | "S",
   yeas: string,
   nays: string,
   month: string,
@@ -49,20 +61,30 @@ function finish(
   const motion = text.split(/\bRC\b/i)[0].replace(/\b(MA|MF)\b/g, "").replace(/[:,\s]+$/g, "").replace(/\s+/g, " ").trim();
   const adopted = /\bMA\b/.test(text);
   const failed = /\bMF\b/.test(text);
-  const journalNumber = journal.padStart(2, "0");
-  const monthName = MONTHS[Number(month) - 1] ?? month;
-  const dayNumber = String(Number(day));
-  const stem = code === "H" ? "house" : "senate";
-  const file = code === "H" ? "HJ" : "SJ";
-  const ext = code === "H" ? "PDF" : "pdf";
+  const file = journalFile(chamber, month, day, year, journal);
   return {
     chamber,
     yeas: Number(yeas),
     nays: Number(nays),
     motion: motion || "Recorded vote",
     result: adopted ? "Adopted" : failed ? "Failed" : "",
-    when: `${monthName} ${Number(day)}, ${year}`,
-    journal: `${chamber} Journal ${Number(journal)}`,
-    url: `https://gc.nh.gov/${stem}/calendars_journals/Journals/${year}/${file}%20${journalNumber}%20${monthName}%20${dayNumber},%20${year}.${ext}`,
+    when: `${MONTHS[Number(month) - 1] ?? month} ${Number(day)}, ${year}`,
+    journal: file.journal,
+    url: file.url,
   };
+}
+
+function findCite(text: string, mark: "HJ" | "SJ") {
+  const found = new RegExp(`(\\d{2})\\/(\\d{2})\\/(\\d{4})\\s*[,;]?\\s*${mark}\\s+(\\d+)`, "i").exec(text);
+  if (!found) return null;
+  return { month: found[1], day: found[2], year: found[3], journal: found[4], mark };
+}
+
+/** A docket line that names a journal, whether or not the vote was a roll call. */
+export function journalCite(body: string, text: string): { journal: string; url: string } | null {
+  const house = findCite(text, "HJ");
+  const senate = findCite(text, "SJ");
+  const pick = body === "S" ? (senate ?? house) : (house ?? senate);
+  if (!pick) return null;
+  return journalFile(pick.mark === "SJ" ? "Senate" : "House", pick.month, pick.day, pick.year, pick.journal);
 }

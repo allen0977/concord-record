@@ -4,6 +4,18 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-07 — Four joins, and the roster file for who sits where
+
+A hearing that shares a time, a room, and a kind names the other bills on that notice. Six are listed, then a count. The page does not copy the notice.
+
+A town with two House districts is told that the higher number is floterial. That is the order on the state's town page. A city listed as three or more districts is the wards together, and it is not called floterial. The 2022 district PDF is not ingested.
+
+A docket line that cites `HJ` or `SJ` links that day's journal PDF. The PDF is not stored. A committee mark that says RC and names no journal stays a mark.
+
+Bills that name a town are the ordinary bill search, every year, including ones that are done. The line says a hearing in that town matches too.
+
+Who sits on a committee comes from `https://gc.nh.gov/downloads/members.txt`, refreshed with the dump (`python3 scripts/ingest-gc.py assignments` writes only that file). The match is the current roster. Former members are dropped. A home street and the gender code are not stored. A House seat is kept when the file has one. A committee name that matches ours links. Finance divisions do not, and the name is still shown. The state's committee page keeps the biography.
+
 ## 2026-12-06 — Follow is the word, and a vote names the bill
 
 A visitor looked for a way to follow a bill and did not find one. The control said Watch, in the same size as the caption under it. The button now says Follow this bill, with a border, on the bill itself. Stop following is the same button once it is on. The list under the Bills title, and the footer, say Following. The address stays `/watching`, and the mark stays in `concord-record-watching`, so a bill already marked is not lost. It is still not the state's email list, and it is still not a menu item.

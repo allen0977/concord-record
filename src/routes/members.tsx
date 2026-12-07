@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShareBar } from "@/components/figures";
 import { MakeHomeTown } from "@/components/preferences";
 import { RememberTown } from "@/components/your-town";
+import { houseSeats } from "@/lib/legislature/seats";
 import { Offsite, Field, MailLink, OnThisPage, PageIntro, PageWord, Pager, PhoneLink, SearchMark, SideMark, StaffLine, buttonClass, controlClass, pageLinkClass, pageNextClass, sectionClass } from "@/components/shell";
 import { loadMembers } from "@/lib/legislature/api";
 import { CITIZENS_TOWN } from "@/lib/legislature/civic";
@@ -278,6 +279,7 @@ function TownCard({
       {town.representatives.length ? (
         <div className="mt-4">
           <h3 className="text-sm font-medium text-muted">Representatives</h3>
+          <HouseDistrictNote districts={town.representatives.map((person) => person.district)} town={town.town} />
           <ul className="mt-2 divide-y divide-line">
             {town.representatives.map((person) => (
               <li key={`${person.name}-${person.district}`}>
@@ -287,8 +289,37 @@ function TownCard({
           </ul>
         </div>
       ) : null}
+      <p className="mt-4 text-sm">
+        <Link
+          to="/bills"
+          search={{ q: town.town, topic: "", chamber: "", status: "", year: "all", committee: "", moving: "all", sort: "recent", page: 1 }}
+          className="font-medium text-accent"
+        >
+          Bills that name {town.town}
+        </Link>
+      </p>
+      <p className="mt-1 max-w-3xl text-sm text-muted">The wording and the docket both count. A hearing in {town.town} matches too.</p>
     </section>
   );
+}
+
+function HouseDistrictNote({ districts, town }: { districts: string[]; town: string }) {
+  const seats = houseSeats(districts);
+  if (seats.kind === "floterial") {
+    return (
+      <p className="mt-2 max-w-3xl text-sm text-muted">
+        District {seats.extra} is floterial. It sits on top of District {seats.base}.
+      </p>
+    );
+  }
+  if (seats.kind === "several") {
+    return (
+      <p className="mt-2 max-w-3xl text-sm text-muted">
+        {town} is listed as more than one House district. The wards are together here. The official page separates them.
+      </p>
+    );
+  }
+  return null;
 }
 
 function TownPersonRow({ person, role }: { person: TownPerson; role: string }) {

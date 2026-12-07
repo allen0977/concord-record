@@ -3,6 +3,7 @@
 
 Sources (all published by gc.nh.gov, no login):
   https://gc.nh.gov/dynamicdatadump/   bills, roster, and roll calls
+  https://gc.nh.gov/downloads/members.txt   committees a current member sits on, and the House seat
   https://gc.nh.gov/senate/members/wml/wmlResults.aspx?town=   who represents a town
   SOAP GetEvents on the House and Senate CalendarWS.asmx services
   eventDetails.aspx for room, building, and the bill agenda
@@ -390,6 +391,57 @@ def roster_index(members_by_id: dict[str, dict]) -> dict[tuple[str, str], list[s
     return index
 
 
+def write_assignments(members_by_id: dict[str, dict], committees: dict[str, str]) -> None:
+    """Committees and the House seat, from the posted roster. No street, no gender, no former member."""
+    import csv
+    from io import StringIO
+
+    raw = fetch(f"{BASE}/downloads/members.txt")
+    text = raw.decode("utf-16") if raw.startswith(b"\xff\xfe") or raw.startswith(b"\xfe\xff") else raw.decode("utf-8-sig", errors="replace")
+    index = roster_index(members_by_id)
+    by_name: dict[tuple[str, str], str] = {}
+    for code, name in committees.items():
+        chamber = "S" if code.upper().startswith("S") else "H" if code.upper().startswith("H") else ""
+        if chamber:
+            by_name.setdefault((chamber, name.strip().lower()), code)
+    people: dict[str, dict] = {}
+    former = 0
+    unmatched = 0
+    for row in csv.DictReader(StringIO(text), delimiter="\t"):
+        status = (row.get("electedStatus") or "").strip().lower()
+        if status.startswith("former"):
+            former += 1
+            continue
+        body = (row.get("LegislativeBody") or "").strip().upper()
+        chamber = "S" if body == "S" else "H" if body == "H" else ""
+        if not chamber:
+            continue
+        name = " ".join(bit.strip(" .") for bit in (row.get("FirstName"), row.get("MiddleName"), row.get("LastName")) if bit and bit.strip())
+        member_id, note = match_member(index, chamber, name)
+        if note != "matched":
+            unmatched += 1
+            continue
+        seat = (row.get("seatno") or "").strip()
+        if seat in ("", "0"):
+            seat = ""
+        posts = []
+        for number in range(1, 6):
+            committee_name = (row.get(f"Committee{number}") or "").strip()
+            phone = (row.get(f"Committee{number}Phone") or "").strip()
+            if not committee_name:
+                continue
+            posts.append({"name": committee_name, "phone": phone, "code": by_name.get((chamber, committee_name.lower()), "")})
+        people[member_id] = {"seat": seat, "committees": posts}
+    payload = {
+        "fetchedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": f"{BASE}/downloads/members.txt",
+        "people": people,
+    }
+    path = OUT / "assignments.json"
+    path.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+    print(f"wrote {path.relative_to(ROOT)} {len(people)} matched, {unmatched} unmatched, {former} former")
+
+
 def match_member(index: dict[tuple[str, str], list[str]], chamber: str, name: str) -> tuple[str, str]:
     """Return (member id or '', note). note is matched, missing, or ambiguous."""
     ids = index.get((chamber, person_key(name)), [])
@@ -662,6 +714,10 @@ def main() -> None:
             "city": parts[11].strip(),
             "email": parts[14].strip(),
         }
+    try:
+        write_assignments(members_by_id, committees)
+    except Exception as exc:
+        print(f"keeping previous assignments: {exc}")
 
     sponsors: dict[str, list[dict]] = defaultdict(list)
     for row in dump("LsrSponsors.txt"):
@@ -924,6 +980,7 @@ def main() -> None:
         "memberCount": len(members),
         "sources": [
             f"{BASE}/dynamicdatadump/",
+            f"{BASE}/downloads/members.txt",
             f"{BASE}/house/schedule/dailyschedule.aspx",
             f"{BASE}/senate/schedule/dailyschedule.aspx",
         ],
@@ -976,5 +1033,9 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "people":
         write_rollcalls()
         write_towns(load_roster())
+    elif len(sys.argv) > 1 and sys.argv[1] == "assignments":
+        members = json.loads((OUT / "members.json").read_text(encoding="utf-8"))
+        lookups = json.loads((OUT / "lookups.json").read_text(encoding="utf-8"))
+        write_assignments({member["id"]: member for member in members}, {item["code"]: item["name"] for item in lookups["committees"]})
     else:
         main()

@@ -314,6 +314,22 @@ function BillPage() {
                     />
                   </p>
                 ) : null}
+                {hearing.also.length ? (
+                  <div className="mt-3">
+                    <p className="text-sm text-muted">Also on this notice</p>
+                    <ul className="mt-1 space-y-1">
+                      {hearing.also.map((other) => (
+                        <li key={other.id}>
+                          <Link to="/bill/$billId" params={{ billId: other.id }} className="text-sm">
+                            <span className="font-medium text-accent">{other.number}</span>
+                            {other.title ? <span className="text-ink"> · {other.title}</span> : null}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                    {hearing.alsoMore ? <p className="mt-1 text-sm text-muted">and {hearing.alsoMore} more</p> : null}
+                  </div>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -341,6 +357,13 @@ function BillPage() {
                   </p>
                   {entry.reading ? <p className="mt-1">{entry.reading}</p> : null}
                   <OfficialLine text={entry.text} muted={Boolean(entry.reading)} />
+                  {entry.journal ? (
+                    <p className="mt-1 text-sm">
+                      <Offsite href={entry.journal.url} className="font-medium text-accent">
+                        {entry.journal.journal}
+                      </Offsite>
+                    </p>
+                  ) : null}
                 </li>
               ))}
             </ol>

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { rollCalls } from "./rollcall.ts";
+import { journalCite, rollCalls } from "./rollcall.ts";
 
 describe("rollCalls", () => {
   it("reads a House floor count and skips a committee calendar mark", () => {
@@ -19,5 +19,14 @@ describe("rollCalls", () => {
     assert.equal(calls[1].yeas, 15);
     assert.equal(calls[1].nays, 8);
     assert.equal(calls[1].motion, "Ought to Pass with Amendment #2025-0144s");
+  });
+
+  it("links a journal on a voice vote, and ignores a committee mark", () => {
+    const voice = journalCite("H", "Ought to Pass: MA VV 01/08/2026 HJ 3 P. 4");
+    assert.equal(voice?.journal, "House Journal 3");
+    assert.match(voice?.url ?? "", /HJ%2003%20January%208,%202026\.PDF$/);
+    assert.equal(journalCite("H", "Majority Committee Report: Ought to Pass 05/06/2025 (Vote 9-6; RC)"), null);
+    const senate = journalCite("S", "Ought to Pass, MA; 01/30/2025; SJ 4");
+    assert.equal(senate?.journal, "Senate Journal 4");
   });
 });
