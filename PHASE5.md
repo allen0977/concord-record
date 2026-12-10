@@ -64,7 +64,9 @@ The endpoint increments. It does not answer with the tables. `/visits` reads the
 
 The corpus stays in the JSON files. This is a second store, and it is small: a few hundred rows a day once people arrive, and almost none before that.
 
-**Use Turso.** It is SQLite, which is the shape this project already trusts, and the free tier needs no credit card. As published in late 2026 that tier is 100 databases, 5 GB, 500 million row reads a month, and 10 million row writes a month. A visit is one write. The free tier archives a database after 10 days with no traffic. Open the site once in a quiet stretch so the baseline is still there on the day of the post. The variables are `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`. They are not committed.
+**Use Turso.** It is SQLite, which is the shape this project already trusts, and the free tier needs no credit card. As published in late 2026 that tier is 100 databases, 5 GB, 500 million row reads a month, and 10 million row writes a month. A visit is one write. The variables are `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`. They are not committed.
+
+Ten days with no queries archives the free group. The rows stay. The next query fails until the group is unarchived, which is one call to Turso's API, or the same call from the Turso CLI. It is not a delete. Do not keep it awake with a pretend visit. That visit would sit in `hits` beside a real person. A scheduled `select 1` every few days keeps the group awake and writes nothing we count. Doing nothing is also fine: unarchive on the morning you want the report. The baseline is still in the tables. Deleting the database is the thing that loses it, and the free plan does not promise to bring a deleted database back.
 
 The others, and why they are not the default:
 

@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-09 — A quiet fortnight does not wipe the visit counts
+
+Turso archives a free group after 10 days without a query. The rows stay. Unarchive brings them back. A scheduled visit is not the way to prevent that. It would be a person who was not there. A `select 1` on a timer keeps the group awake and is not a count. No timer is also fine.
+
 ## 2026-12-09 — The visit counter does not reserve a bigger database
 
 Neon would not make a later idea easier. An empty Postgres is not a second platform. The corpus stays in the JSON files. A login, or a search that does not read those files, would be its own phase and would pick a store then. The two tally tables can move off Turso in an afternoon. That is the whole migration this choice leaves behind.
