@@ -71,12 +71,14 @@ The others, and why they are not the default:
 | Service | Free, late 2026 | Why it is not the one |
 |---|---|---|
 | GoatCounter | Hosted counts for a public site, no database to run | The right tool if the search table is given up. It will not hold the five kinds cleanly. |
-| Neon | Postgres, about 1 GB, compute sleeps after 5 minutes | More database than these two tables. The data stays. A cold start on the first visit of the day is the cost. |
+| Neon | Postgres, about 1 GB, compute sleeps after 5 minutes | More database than these two tables. An empty Postgres is not a second platform. Moving the corpus into it later is a different project, and these two tables do not make that move cheaper. |
 | Cloudflare D1 | SQLite, 5 GB across the account, 500 MB on one database, 5 million reads a day | Only pays off if the site itself runs on Cloudflare Workers. This one does not. |
 | Supabase | Postgres, 500 MB, pauses after 7 days idle | It is an account system beside a database. This phase does not grow a login. |
 | Upstash | Redis, a small daily command cap | A counter fits. A list of phrases over 28 days does not, without inventing a second store. |
 
 GoatCounter remains the escape if a token and a table are more than the launch is worth. Page views and campaign links would still answer "did anyone come." They would not answer "number or words."
+
+Do not pick a larger database now so that a later idea has somewhere to live. The later idea is not chosen. A login, a live corpus, and a search that does not read the JSON are each a phase of their own, and each would pick a store for the job in front of it. Two tally tables move off Turso in an afternoon if that day comes. The bill files are the part that would be hard to move, and they are not going into this database.
 
 ## What the reading is for
 

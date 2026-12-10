@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-09 — The visit counter does not reserve a bigger database
+
+Neon would not make a later idea easier. An empty Postgres is not a second platform. The corpus stays in the JSON files. A login, or a search that does not read those files, would be its own phase and would pick a store then. The two tally tables can move off Turso in an afternoon. That is the whole migration this choice leaves behind.
+
 ## 2026-12-09 — Phase 5 counts visits, and it is not built yet
 
 The count is a separate database, not a file in this repo. The plan is [PHASE5.md](PHASE5.md).
