@@ -18,4 +18,6 @@ A town named in a bill is already a bills search. The search box reads the wordi
 
 ## Still later
 
-Finish reading a bill again after its text changes. The 2026 wording is already in: 1,387 titled bills, one text each, in `texts/2026.json`. A later session is the next file, not a rewrite of this one. The page does not yet say whether a text is the introduced bill, an amendment, the chapter, or the final version of a veto. No model. No mailing list of our own. Wording from 2025 stays off.
+The wording work moved to [PHASE4.md](PHASE4.md). It is planned and not built. The wording job still stores a bill once and does not ask again.
+
+No model. No mailing list of our own. Wording from 2025 stays off.

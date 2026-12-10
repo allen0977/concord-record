@@ -4,6 +4,16 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-09 — Phase 4 is the wording, and it is not built yet
+
+The wording job stores a bill once. It does not notice an amendment. The plan is [PHASE4.md](PHASE4.md).
+
+The status page has one Bill Text link. The version is the title on that page, after the dash. An amendment number in the docket is not a separate file. The text page is the bill with the amendment already in it.
+
+A stored text will keep the day it was fetched and a hash. The job asks again only when a docket line is newer than that day, at most 40 bills a run. The body is replaced only when the hash changes. The draft it replaced is kept once, on the bill, and is not searched. The first runs are a backfill, because 1,386 texts are labeled "Official text" and have no hash.
+
+One effective date is shown when the wording states one. Two dates are not picked between. There is no generated diff, no model, and no floor calendar in this phase.
+
 ## 2026-12-07 — The sheet sits on a desk
 
 One color for the page and the lists made the record look unfinished. The ground behind the page is now a darker warm desk. The record is a sheet on that desk, with a margin on a wide screen and none on a phone. Lists, search, and the story you opened sit on a lighter panel. A text field is the lightest of the three, so it still reads as something you type in. The spruce line under the name, and the spruce underline on the page you are on, are the only new color. Party marks, the type, and the double rule did not change.
