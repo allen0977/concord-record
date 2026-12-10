@@ -1,0 +1,1 @@
+var e=[`Yea`,`Nay`,`Not Voting/Excused`,`Not Voting/Not Excused`,`Presiding`];function t(e){return e===`Not Voting/Excused`?`Excused`:e===`Not Voting/Not Excused`?`Not voting`:e}export{t as n,e as t};

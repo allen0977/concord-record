@@ -1,0 +1,1 @@
+import{s as e}from"./link-CbLTYCOY.js";var t=e();function n({data:e}){return(0,t.jsx)(`script`,{type:`application/ld+json`,dangerouslySetInnerHTML:{__html:JSON.stringify(e).replaceAll(`<`,`\\u003c`)}})}export{n as t};
