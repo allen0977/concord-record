@@ -18,6 +18,6 @@ A town named in a bill is already a bills search. The search box reads the wordi
 
 ## Still later
 
-The wording work moved to [PHASE4.md](PHASE4.md). It is planned and not built. The wording job still stores a bill once and does not ask again.
+The wording work is in [PHASE4.md](PHASE4.md). A bill is reread when its docket has a newer line. The page names the draft from the text already on file.
 
 No model. No mailing list of our own. Wording from 2025 stays off.

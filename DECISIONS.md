@@ -4,6 +4,18 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-09 — A draft is reread when the docket moves
+
+The wording job no longer stops at the first copy. `scripts/fetch-text.py` asks for a bill with no text, a bill with no hash, or a bill whose newest docket line is dated after the day the words were fetched. At most 40 a run. It stops if the state's site stops answering.
+
+The same words update the day we checked. Different words replace the text, and the previous draft is kept once, on the bill, under "This replaced the earlier draft." Search reads the current words only.
+
+The name on the page is read from the first lines of the text already stored: as introduced, as amended by the House or the Senate, the final version, or the chapter. The state's title is the fallback. If neither names it, the page says so. The 1,386 labels that say "Official text" do not have to be rewritten before the name shows.
+
+One "this act shall take effect" sentence, ahead of the fiscal note, is shown. Two are not picked between. A signature that already says Effective is not repeated.
+
+A text that is still clipped after it has a hash is not asked again until the docket moves. Otherwise one long bill would fill every batch. That is a narrower reading than "a clipped text stays in the queue."
+
 ## 2026-12-09 — Phase 4 is the wording, and it is not built yet
 
 The wording job stores a bill once. It does not notice an amendment. The plan is [PHASE4.md](PHASE4.md).

@@ -1,4 +1,15 @@
-export type BillText = { label: string; url: string; text: string; clipped: boolean };
+export type PriorDraft = { label: string; text: string; at: string };
+
+export type BillText = {
+  label: string;
+  url: string;
+  text: string;
+  clipped: boolean;
+  hash?: string;
+  fetchedAt?: string;
+  checkedAt?: string;
+  prior?: PriorDraft;
+};
 
 export function textExcerpt(body: string, terms: string[], surface: string): string {
   const hidden = terms.filter((term) => term.length > 2 && !surface.includes(term));

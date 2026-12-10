@@ -66,12 +66,12 @@ describe("the current snapshot", () => {
     assert.ok(rolls.ballots.length > 1000);
   });
 
-  it("still reads HB 112 as passed by the House and tabled by the Senate", () => {
+  it("reads HB 112 as dead after the session, and still links the year it was introduced", () => {
     const bill = bills.find((item) => item.number === "HB 112");
     assert.ok(bill);
     const outcome = describeBill(bill, dockets[bill.id] ?? []);
-    assert.equal(outcome.sentence, "Passed the House. The Senate laid it on the table.");
-    assert.equal(outcome.moving, true);
+    assert.equal(outcome.sentence, "It died when the session ended.");
+    assert.equal(outcome.moving, false);
     assert.equal(citizensCountUrl(bill.number, dockets[bill.id] ?? [], bill.year), "https://www.citizenscount.org/bills/hb-112-2025");
   });
 });

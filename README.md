@@ -97,7 +97,7 @@ Updating the JSON in this repo does not update [concord-record.grok.me](https://
 
 The daily job, Refresh the record, updates the dumps in this project. It cannot publish.
 
-A second job, Read new bill wording, runs Sunday morning and can be started by hand from Actions. It asks for at most 20 bills whose wording is not already stored. It is a different button from Refresh the record.
+A second job, Read new bill wording, runs Sunday morning and can be started by hand from Actions. It asks for at most 40 bills that have no wording, no hash yet, or a docket line newer than the wording. It is a different button from Refresh the record.
 
 ## What not to add without a new decision
 

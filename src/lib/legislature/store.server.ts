@@ -17,6 +17,7 @@ import { currentSession, keptSession } from "./session";
 import { deskExit, deskExitLabel, deskKind, type DeskExit } from "./desk";
 import { citesIn, statuteUrl } from "./statutes";
 import { fiscalNote } from "./fiscal";
+import { draftName, effectLine } from "./draft";
 import { addDays, chamberName, formatDay, formatRead, formatSpan, formatWhen, generalLabel, kindLabel, roomOnly, todayInConcord, weekdayLabel } from "./format";
 import { rollCalls, journalCite } from "./rollcall";
 import { describeBill, hearingFactLabel, lifeLabel, readDocketLine } from "./plain";
@@ -686,7 +687,16 @@ export function getBill(id: string) {
     nextHearingAt: bill.nextHearing && bill.nextHearing.slice(0, 10) >= today ? bill.nextHearing : "",
     nextPlace: bill.nextPlace,
     text: texts[bill.id]
-      ? { label: texts[bill.id].label, url: texts[bill.id].url, text: texts[bill.id].text, clipped: texts[bill.id].clipped }
+      ? {
+          label: texts[bill.id].label,
+          url: texts[bill.id].url,
+          text: texts[bill.id].text,
+          clipped: texts[bill.id].clipped,
+          fetchedAt: texts[bill.id].fetchedAt ?? "",
+          draft: draftName(texts[bill.id].text, texts[bill.id].label),
+          effect: effectLine(texts[bill.id].text, outcome.sentence),
+          prior: texts[bill.id].prior ?? null,
+        }
       : null,
     statutes: texts[bill.id] ? statuteHits(bill.id, texts[bill.id].text) : { shown: [], rest: 0 },
     fiscal: texts[bill.id] ? fiscalNote(texts[bill.id].text) : null,

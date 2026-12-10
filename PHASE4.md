@@ -1,8 +1,8 @@
 # Phase 4
 
-The wording has to keep up with the bill. This is the plan. It is not built yet.
+The wording keeps up with the bill. This is built.
 
-The daily job refreshes the docket. The wording job does not. `scripts/fetch-text.py` stores a bill once and never asks again. Of the 1,387 texts on file, 1,386 are labeled "Official text." The state's own page titles the draft. HB 112's page says "As Amended by the Senate." We stored the body and missed the name.
+The daily job refreshes the docket. The wording job asks again when a docket line is dated after the day the words were fetched. A bill with no hash is asked once, so the draft can be named. The body is replaced only when the words changed, and the draft it replaced is kept once. One run still asks for at most 40, and stops when the state's site stops answering.
 
 The status page has one Bill Text link. An amendment is not a second file there. The docket names the amendment (`Amendment # 2025-1934h`, and the Senate form of the same). The text page is the bill with that amendment already folded in. There is no redline to download.
 
@@ -14,7 +14,7 @@ The status page has one Bill Text link. An amendment is not a second file there.
 
 **The body is replaced only when the words changed.** The page is fetched. The hash is compared. The same words update the day we checked, and nothing else. Different words replace the text. The draft they replaced stays, once. The page names it: "This replaced the draft from March 12." Search reads the current words only. The previous draft is on the bill, not in the search.
 
-**The first pass is a backfill, not a crawl.** The queue starts as every titled bill from the floor year on, because the labels are wrong and we have no hash yet. Forty a run, Sundays and by hand, the same as now. After a bill has a hash, it leaves that queue and returns only when its docket moves. A clipped text is in the first queue again.
+**The first pass is a backfill, not a crawl.** The queue starts as every titled bill from the floor year on, because the labels are wrong and we have no hash yet. Forty a run, Sundays and by hand, the same as now. After a bill has a hash, it leaves that queue and returns only when its docket moves. A clipped text with no hash is in that first queue. Once it has a hash, it waits for a new docket line, so one long bill does not fill every batch.
 
 **The day it would take effect, when the bill states one.** Read from the wording, ahead of the fiscal note, the way that note is already read. One date is shown. More than one date is not picked between. The line says they are in the wording. A signed bill already has the date on the docket. That sentence is not replaced by a second one.
 

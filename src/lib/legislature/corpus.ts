@@ -1,4 +1,5 @@
 import type { Bill, DocketEntry, Hearing, Lookups, Meeting, Member, Meta, RollCallFile, TownsFile } from "./types";
+import type { BillText } from "./text";
 
 export class CorpusError extends Error {
   constructor(message: string) {
@@ -125,7 +126,7 @@ export function readMeta(raw: string): Meta {
   return parsed as Meta;
 }
 
-export function readTexts(raw: string): Record<string, { label: string; url: string; text: string; clipped: boolean }> {
+export function readTexts(raw: string): Record<string, BillText> {
   const parsed = parse(raw, "texts.json");
   if (!isRecord(parsed)) throw new CorpusError("texts.json must be an object.");
   for (const [id, row] of Object.entries(parsed)) {
@@ -134,8 +135,14 @@ export function readTexts(raw: string): Record<string, { label: string; url: str
     textField(row, "text", id);
     stringField(row, "label", id);
     if (typeof row.clipped !== "boolean") row.clipped = false;
+    if (row.prior !== undefined) {
+      if (!isRecord(row.prior)) throw new CorpusError(`texts.json ${id} prior is not an object.`);
+      stringField(row.prior, "label", id);
+      textField(row.prior, "text", id);
+      stringField(row.prior, "at", id);
+    }
   }
-  return parsed as Record<string, { label: string; url: string; text: string; clipped: boolean }>;
+  return parsed as Record<string, BillText>;
 }
 
 const ROSTER_NOTES = new Set(["matched", "missing", "ambiguous"]);

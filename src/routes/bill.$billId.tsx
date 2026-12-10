@@ -11,6 +11,7 @@ import { CHAPTERED, CITIZENS_TESTIFY, HOUSE_SIGN_IN, SENATE_SIGN_IN, VOTING_RECO
 import { billPath } from "@/lib/legislature/path";
 import { clipWords, pageHead } from "@/lib/legislature/page-head";
 import { keptSession } from "@/lib/legislature/session";
+import { formatWhen } from "@/lib/legislature/format";
 import { keyFor, splitOfficial, type Code } from "@/lib/legislature/shorthand";
 import { JsonLd } from "@/components/json-ld";
 
@@ -154,13 +155,29 @@ function BillPage() {
         {bill.text ? (
           <>
             <p className="mt-2 text-sm text-muted">
-              The {bill.text.label.toLowerCase()} wording, as published. Not a summary.{" "}
+              {bill.text.draft}{" "}
+              {bill.text.fetchedAt ? `Taken ${formatWhen(bill.text.fetchedAt.slice(0, 10))}. ` : ""}
               <Offsite href={bill.text.url} className="font-medium text-accent">
                 Official copy
               </Offsite>
               .
             </p>
+            {bill.text.effect === "several" ? (
+              <p className="mt-2 text-sm text-muted">More than one date. They are in the wording.</p>
+            ) : bill.text.effect ? (
+              <p className="mt-2 text-sm">{bill.text.effect}</p>
+            ) : null}
             {bill.text.clipped ? <p className="mt-2 text-sm text-muted">This record stops after the first part. The official copy has the rest.</p> : null}
+            {bill.text.prior ? (
+              <details className="mt-3">
+                <summary className="cursor-pointer text-sm font-medium">
+                  {bill.text.prior.at ? `This replaced the draft from ${formatWhen(bill.text.prior.at.slice(0, 10))}.` : "This replaced the earlier draft."}
+                </summary>
+                <blockquote className="mt-3 max-h-64 overflow-y-auto rounded-md border border-line bg-paper p-4 font-serif whitespace-pre-wrap text-sm leading-relaxed text-muted">
+                  {bill.text.prior.text}
+                </blockquote>
+              </details>
+            ) : null}
             <blockquote className="mt-4 max-h-[32rem] overflow-y-auto rounded-md border border-line bg-field p-4 font-serif whitespace-pre-wrap text-sm leading-relaxed text-ink shadow-[inset_0_1px_3px_rgba(28,25,22,0.05)]">
               {bill.text.text}
             </blockquote>
