@@ -4,6 +4,14 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-09 — Phase 5 counts visits, and it is not built yet
+
+The count is a separate database, not a file in this repo. The plan is [PHASE5.md](PHASE5.md).
+
+A sitemap does not count visitors. The beacon sends a path, the campaign marks, and phone or desk. It does not send an address or a user-agent. A search is stored as a kind: a bill number, a topic, a town, other words, or withheld. An email, a phone number, and a street number are withheld. A phrase is kept, because "property tax" is the cold visit this phase exists to see. The tally is not tied to a person.
+
+The store is Turso, on its free tier, because it is SQLite and these are two small tables. GoatCounter is the alternative if the search table is given up. Neon, D1, Supabase, and Upstash are recorded in the plan and are not the default. Supabase is declined because it is an account system. The corpus stays in JSON. There is still no login.
+
 ## 2026-12-09 — A draft is reread when the docket moves
 
 The wording job no longer stops at the first copy. `scripts/fetch-text.py` asks for a bill with no text, a bill with no hash, or a bill whose newest docket line is dated after the day the words were fetched. At most 40 a run. It stops if the state's site stops answering.

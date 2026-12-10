@@ -101,7 +101,7 @@ A second job, Read new bill wording, runs Sunday morning and can be started by h
 
 ## What not to add without a new decision
 
-- A database for the corpus.
+- A database for the corpus. Visit counts, if they are built, are a separate store. The plan is [PHASE5.md](PHASE5.md). They are not written into the JSON.
 - A town-to-district table inferred from where a legislator lives.
 - A drawing of the State House, a moose, or a covered bridge.
 - Jokes on official text.
