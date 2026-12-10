@@ -1,6 +1,6 @@
 import { n as TSS_SERVER_FUNCTION, t as createServerFn } from "./ssr.mjs";
 import { i as normalizeYear, t as asQuery } from "./session-CQjkjCdw.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/api-DsK3tqwH.js
+//#region node_modules/.nitro/vite/services/ssr/assets/api-BFMpJ7Qu.js
 var createServerRpc = (serverFnMeta, splitImportFn) => {
 	const url = "/_serverFn/" + serverFnMeta.id;
 	return Object.assign(splitImportFn, {
@@ -64,7 +64,7 @@ var loadMeta_createServerFn_handler = createServerRpc({
 }, (opts) => loadMeta.__executeServer(opts));
 var loadMeta = createServerFn({ method: "GET" }).handler(loadMeta_createServerFn_handler, async () => {
 	const { getMeta, preferenceChoices } = await import("./store.server-By-Mz5Kb.mjs");
-	const { countingEnabled } = await import("./traffic.server-CnT6Z1EI.mjs");
+	const { countingEnabled } = await import("./traffic.server-Ikaa7CUg.mjs");
 	const choices = preferenceChoices();
 	return {
 		...getMeta(),
@@ -207,7 +207,7 @@ var recordHit_createServerFn_handler = createServerRpc({
 	filename: "src/lib/legislature/api.ts"
 }, (opts) => recordHit.__executeServer(opts));
 var recordHit = createServerFn({ method: "POST" }).validator((input) => input).handler(recordHit_createServerFn_handler, async ({ data }) => {
-	const { writeHit } = await import("./traffic.server-CnT6Z1EI.mjs");
+	const { writeHit } = await import("./traffic.server-Ikaa7CUg.mjs");
 	await writeHit(data);
 	return { ok: true };
 });
@@ -217,7 +217,7 @@ var recordSearch_createServerFn_handler = createServerRpc({
 	filename: "src/lib/legislature/api.ts"
 }, (opts) => recordSearch.__executeServer(opts));
 var recordSearch = createServerFn({ method: "POST" }).validator((input) => input).handler(recordSearch_createServerFn_handler, async ({ data }) => {
-	const { writeSearch } = await import("./traffic.server-CnT6Z1EI.mjs");
+	const { writeSearch } = await import("./traffic.server-Ikaa7CUg.mjs");
 	await writeSearch(data);
 	return { ok: true };
 });
@@ -227,7 +227,7 @@ var loadVisits_createServerFn_handler = createServerRpc({
 	filename: "src/lib/legislature/api.ts"
 }, (opts) => loadVisits.__executeServer(opts));
 var loadVisits = createServerFn({ method: "GET" }).handler(loadVisits_createServerFn_handler, async () => {
-	const { readVisits } = await import("./traffic.server-CnT6Z1EI.mjs");
+	const { readVisits } = await import("./traffic.server-Ikaa7CUg.mjs");
 	return readVisits();
 });
 //#endregion

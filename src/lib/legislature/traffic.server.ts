@@ -1,4 +1,4 @@
-import { env, isWorkspacePreview } from "../env.server";
+import { env } from "../env.server";
 import { acceptSearch, cleanMark, cleanPath, cleanScreen, concordDay, reportFrom, tablesFrom, windowStart, type VisitReport } from "./traffic";
 
 type Arg = string;
@@ -7,9 +7,20 @@ function configured(): boolean {
   return Boolean(env("TURSO_DATABASE_URL") && env("TURSO_AUTH_TOKEN"));
 }
 
+/**
+ * True on a published host that can receive Turso secrets.
+ * - Grok deployer sets `GROK_PROJECT_ID`
+ * - Cursor apps hosting sets `CURSOR_APP_ID`
+ * Sandbox preview and a laptop have neither, so they do not fill the chart
+ * even if someone points local env at Turso.
+ */
+function onPublishedHost(): boolean {
+  return Boolean(env("GROK_PROJECT_ID") || env("CURSOR_APP_ID"));
+}
+
 /** Writes happen on the published host only. A preview and a laptop do not fill the chart. */
 export function countingEnabled(): boolean {
-  return configured() && !isWorkspacePreview();
+  return configured() && onPublishedHost();
 }
 
 async function query(statements: { sql: string; args: Arg[] }[]): Promise<string[][][]> {

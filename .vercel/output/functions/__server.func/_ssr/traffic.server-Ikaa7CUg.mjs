@@ -1,23 +1,24 @@
 import { a as cleanScreen, c as tablesFrom, i as cleanPath, l as windowStart, o as concordDay, r as cleanMark, s as reportFrom, t as acceptSearch } from "./traffic-t5VJgQOa.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/traffic.server-CnT6Z1EI.js
+//#region node_modules/.nitro/vite/services/ssr/assets/traffic.server-Ikaa7CUg.js
 function env(key) {
 	return process.env[key]?.trim() || void 0;
-}
-/**
-* Workspace preview vs deployed app. The deployer writes GROK_PROJECT_ID on
-* every publish; the sandbox preview never has it. Single source of truth for
-* the split — gate audience, gate endpoints and connector-token semantics all
-* key off this predicate.
-*/
-function isWorkspacePreview() {
-	return !env("GROK_PROJECT_ID");
 }
 function configured() {
 	return Boolean(env("TURSO_DATABASE_URL") && env("TURSO_AUTH_TOKEN"));
 }
+/**
+* True on a published host that can receive Turso secrets.
+* - Grok deployer sets `GROK_PROJECT_ID`
+* - Cursor apps hosting sets `CURSOR_APP_ID`
+* Sandbox preview and a laptop have neither, so they do not fill the chart
+* even if someone points local env at Turso.
+*/
+function onPublishedHost() {
+	return Boolean(env("GROK_PROJECT_ID") || env("CURSOR_APP_ID"));
+}
 /** Writes happen on the published host only. A preview and a laptop do not fill the chart. */
 function countingEnabled() {
-	return configured() && !isWorkspacePreview();
+	return configured() && onPublishedHost();
 }
 async function query(statements) {
 	const database = env("TURSO_DATABASE_URL");
