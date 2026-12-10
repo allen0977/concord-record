@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { billsSearchFor, readFocus, type Focus } from "@/lib/legislature/device";
 import { formatRead } from "@/lib/legislature/format";
+import { configureTraffic, sendVisit } from "@/lib/legislature/traffic-client";
 
 const LINKS = [
   { to: "/week", label: "This week", also: [] },
@@ -73,16 +74,31 @@ export function Shell({
   readOk = true,
   readError = "",
   lastSuccess = "",
+  counting = false,
+  topics = [],
+  towns = [],
   children,
 }: {
   generatedAt: string;
   readOk?: boolean;
   readError?: string;
   lastSuccess?: string;
+  counting?: boolean;
+  topics?: string[];
+  towns?: string[];
   children: React.ReactNode;
 }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [billFocus, setBillFocus] = useState<Focus | null>(null);
+
+  useEffect(() => {
+    configureTraffic({ counting, topics, towns });
+  }, [counting, topics, towns]);
+
+  useEffect(() => {
+    if (!counting) return;
+    sendVisit(pathname);
+  }, [pathname, counting]);
 
   useEffect(() => {
     setBillFocus(readFocus());
@@ -158,6 +174,7 @@ export function Shell({
       <footer className="mt-auto border-t-2 border-ink">
         <div className="w-full px-4 py-6 text-sm text-muted sm:px-6">
           <p>Public legislative data, rearranged. Not an official General Court site.</p>
+          <p className="mt-1">This site counts visits. It does not keep a name or an address.</p>
           <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between">
             <nav aria-label="Also on the record" className="flex flex-wrap gap-x-4 gap-y-1">
               <Offsite href="https://gc.nh.gov" className="font-medium text-accent">

@@ -66,6 +66,10 @@ Past hearings and the board calendar sound alike and are not. One is the history
 - Relabel the wording from the stored label. It says "Official text." The version is the header inside the wording.
 - Turn "repealed" or "appropriation" into a filter. The words show up where they are not the point of the bill.
 
+## The person who keeps the site
+
+They want to know if anyone came, before they post about it. `/visits` is not in the menu. It shows 28 days: how many, which door, which campaign, which bills, and whether the searches were numbers or phrases. A marked link is how a Reddit post is told from a Facebook post. The page is a tally. It is not a list of people. The footer says the site counts visits and does not keep a name or an address. The sentence is not a link.
+
 ## Left on purpose
 
 These are real jobs. They do not have a door yet.

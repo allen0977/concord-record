@@ -7,6 +7,7 @@ import { loadBills } from "@/lib/legislature/api";
 import { pageHead } from "@/lib/legislature/page-head";
 import type { BillSearch } from "@/lib/legislature/types";
 import { asQuery, searchAction } from "@/lib/legislature/query";
+import { rememberSearch } from "@/lib/legislature/traffic-client";
 import { normalizeYear } from "@/lib/legislature/session";
 
 const pageLink = pageLinkClass;
@@ -106,7 +107,7 @@ function BillFilters({
   }
 
   return (
-    <form action="/bills" method="get" className="grid grid-cols-1 gap-3 rounded-md border border-line bg-raised p-4 shadow-[0_1px_2px_rgba(28,25,22,0.05)] sm:grid-cols-2 lg:grid-cols-3" onSubmit={(event) => { event.preventDefault(); window.location.assign(searchAction(event.currentTarget)); }}>
+    <form action="/bills" method="get" className="grid grid-cols-1 gap-3 rounded-md border border-line bg-raised p-4 shadow-[0_1px_2px_rgba(28,25,22,0.05)] sm:grid-cols-2 lg:grid-cols-3" onSubmit={(event) => { event.preventDefault(); rememberSearch(event.currentTarget); window.location.assign(searchAction(event.currentTarget)); }}>
       <input type="hidden" name="sort" value={search.sort} />
       <div className="sm:col-span-2 lg:col-span-3">
         <Field label="Search">

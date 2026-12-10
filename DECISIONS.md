@@ -4,6 +4,10 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-09 — Visits are counted, and the count is not a person
+
+Phase 5 is built. A page view on the published host increments `hits`. A search is classified in the browser as a bill number, a topic, a town, other words, or withheld, then held in `sessionStorage` only until the next page so a navigation does not drop it. That key is not a cookie. An email, a phone number, and a street address are withheld and the text is not sent. `/visits` reads the last 28 days and is not in the menu. `robots.txt` disallows it. The preview does not write. The published host writes only when `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` are set in its environment. Those values are not in the repo.
+
 ## 2026-12-09 — A quiet fortnight does not wipe the visit counts
 
 Turso archives a free group after 10 days without a query. The rows stay. Unarchive brings them back. A scheduled visit is not the way to prevent that. It would be a person who was not there. A `select 1` on a timer keeps the group awake and is not a count. No timer is also fine.

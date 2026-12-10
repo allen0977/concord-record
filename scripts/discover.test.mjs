@@ -10,6 +10,7 @@ describe("discover", () => {
     assert.match(text, /Allow: \//);
     assert.match(text, /Disallow: \/settings/);
     assert.match(text, /Disallow: \/watching/);
+    assert.match(text, /Disallow: \/visits/);
     assert.match(text, /Sitemap: https:\/\/example\.test\/sitemap\.xml/);
   });
 

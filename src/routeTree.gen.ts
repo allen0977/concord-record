@@ -18,6 +18,7 @@ import { Route as OfficialRouteImport } from './routes/official'
 import { Route as ScheduleRouteImport } from './routes/schedule'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as UpcomingRouteImport } from './routes/upcoming'
+import { Route as VisitsRouteImport } from './routes/visits'
 import { Route as WatchingRouteImport } from './routes/watching'
 import { Route as WeekRouteImport } from './routes/week'
 import { Route as BillBillIdRouteImport } from './routes/bill.$billId'
@@ -70,6 +71,11 @@ const UpcomingRoute = UpcomingRouteImport.update({
   path: '/upcoming',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VisitsRoute = VisitsRouteImport.update({
+  id: '/visits',
+  path: '/visits',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WatchingRoute = WatchingRouteImport.update({
   id: '/watching',
   path: '/watching',
@@ -111,6 +117,7 @@ export interface FileRoutesByFullPath {
   '/schedule': typeof ScheduleRoute
   '/settings': typeof SettingsRoute
   '/upcoming': typeof UpcomingRoute
+  '/visits': typeof VisitsRoute
   '/watching': typeof WatchingRoute
   '/week': typeof WeekRoute
   '/bill/$billId': typeof BillBillIdRoute
@@ -128,6 +135,7 @@ export interface FileRoutesByTo {
   '/schedule': typeof ScheduleRoute
   '/settings': typeof SettingsRoute
   '/upcoming': typeof UpcomingRoute
+  '/visits': typeof VisitsRoute
   '/watching': typeof WatchingRoute
   '/week': typeof WeekRoute
   '/bill/$billId': typeof BillBillIdRoute
@@ -146,6 +154,7 @@ export interface FileRoutesById {
   '/schedule': typeof ScheduleRoute
   '/settings': typeof SettingsRoute
   '/upcoming': typeof UpcomingRoute
+  '/visits': typeof VisitsRoute
   '/watching': typeof WatchingRoute
   '/week': typeof WeekRoute
   '/bill/$billId': typeof BillBillIdRoute
@@ -165,6 +174,7 @@ export interface FileRouteTypes {
     | '/schedule'
     | '/settings'
     | '/upcoming'
+    | '/visits'
     | '/watching'
     | '/week'
     | '/bill/$billId'
@@ -182,6 +192,7 @@ export interface FileRouteTypes {
     | '/schedule'
     | '/settings'
     | '/upcoming'
+    | '/visits'
     | '/watching'
     | '/week'
     | '/bill/$billId'
@@ -199,6 +210,7 @@ export interface FileRouteTypes {
     | '/schedule'
     | '/settings'
     | '/upcoming'
+    | '/visits'
     | '/watching'
     | '/week'
     | '/bill/$billId'
@@ -217,6 +229,7 @@ export interface RootRouteChildren {
   ScheduleRoute: typeof ScheduleRoute
   SettingsRoute: typeof SettingsRoute
   UpcomingRoute: typeof UpcomingRoute
+  VisitsRoute: typeof VisitsRoute
   WatchingRoute: typeof WatchingRoute
   WeekRoute: typeof WeekRoute
   BillBillIdRoute: typeof BillBillIdRoute
@@ -290,6 +303,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UpcomingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/visits': {
+      id: '/visits'
+      path: '/visits'
+      fullPath: '/visits'
+      preLoaderRoute: typeof VisitsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/watching': {
       id: '/watching'
       path: '/watching'
@@ -345,6 +365,7 @@ const rootRouteChildren: RootRouteChildren = {
   ScheduleRoute: ScheduleRoute,
   SettingsRoute: SettingsRoute,
   UpcomingRoute: UpcomingRoute,
+  VisitsRoute: VisitsRoute,
   WatchingRoute: WatchingRoute,
   WeekRoute: WeekRoute,
   BillBillIdRoute: BillBillIdRoute,

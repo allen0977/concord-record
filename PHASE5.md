@@ -1,10 +1,10 @@
 # Phase 5
 
-Count the visits. This is the plan. It is not built yet.
+Count the visits. This is built.
 
 The site does not know how many people came, which door they used, or what they typed. A sitemap cannot answer that. `/sitemap.xml` is a list of addresses for a crawler. The count has to exist before the first post on a New Hampshire forum, or that post has no quiet week to compare against.
 
-The count is not a record of a person. No account. No name. No address. The bill files stay the public record. The count lives in its own database, and the site still runs if that database is not connected.
+The count is not a record of a person. No account. No name. No address. The bill files stay the public record. The count lives in Turso, and the site still runs if that database is not connected. `/visits` is the tally. It is not in the menu. A search is classified in the browser, held for the next page in `sessionStorage` under `concord-record-search`, and then removed. That is not a cookie. An email never leaves the browser.
 
 ## What this phase builds
 

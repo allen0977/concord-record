@@ -6,6 +6,7 @@ import { loadHearings } from "@/lib/legislature/api";
 import { pageHead } from "@/lib/legislature/page-head";
 import type { HearingSearch } from "@/lib/legislature/types";
 import { asQuery, searchAction, stringifySearch } from "@/lib/legislature/query";
+import { rememberSearch } from "@/lib/legislature/traffic-client";
 
 export const Route = createFileRoute("/hearings")({
   validateSearch: (search: Record<string, unknown>): HearingSearch => ({
@@ -41,6 +42,7 @@ function HearingsPage() {
         className="grid grid-cols-1 gap-3 rounded-md border border-line bg-raised p-4 shadow-[0_1px_2px_rgba(28,25,22,0.05)] sm:grid-cols-2 lg:grid-cols-3"
         onSubmit={(event) => {
           event.preventDefault();
+          rememberSearch(event.currentTarget);
           window.location.assign(searchAction(event.currentTarget));
         }}
       >

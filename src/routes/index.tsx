@@ -9,6 +9,7 @@ import { loadHome } from "@/lib/legislature/api";
 import { pageHead } from "@/lib/legislature/page-head";
 import { CITIZENS_TOWN } from "@/lib/legislature/civic";
 import { searchAction } from "@/lib/legislature/query";
+import { rememberSearch } from "@/lib/legislature/traffic-client";
 
 export const Route = createFileRoute("/")({
   loader: () => loadHome(),
@@ -44,6 +45,7 @@ function Home() {
         className="rounded-md border border-line bg-raised p-4 shadow-[0_1px_2px_rgba(28,25,22,0.05)] sm:p-5"
         onSubmit={(event) => {
           event.preventDefault();
+          rememberSearch(event.currentTarget);
           window.location.assign(searchAction(event.currentTarget));
         }}
       >

@@ -7,6 +7,7 @@ import { Offsite, Field, MailLink, OnThisPage, PageIntro, PageWord, Pager, Phone
 import { loadMembers } from "@/lib/legislature/api";
 import { CITIZENS_TOWN } from "@/lib/legislature/civic";
 import { asQuery, searchAction, stringifySearch } from "@/lib/legislature/query";
+import { rememberSearch } from "@/lib/legislature/traffic-client";
 import { pageHead } from "@/lib/legislature/page-head";
 
 const pageLink = pageLinkClass;
@@ -50,6 +51,7 @@ function MembersPage() {
         className="grid grid-cols-1 gap-3 rounded-md border border-line bg-raised p-4 shadow-[0_1px_2px_rgba(28,25,22,0.05)] sm:grid-cols-2 lg:grid-cols-3"
         onSubmit={(event) => {
           event.preventDefault();
+          rememberSearch(event.currentTarget);
           window.location.assign(searchAction(event.currentTarget));
         }}
       >

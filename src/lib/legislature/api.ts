@@ -50,8 +50,10 @@ export const loadTown = createServerFn({ method: "GET" })
   });
 
 export const loadMeta = createServerFn({ method: "GET" }).handler(async () => {
-  const { getMeta } = await import("./store.server");
-  return getMeta();
+  const { getMeta, preferenceChoices } = await import("./store.server");
+  const { countingEnabled } = await import("./traffic.server");
+  const choices = preferenceChoices();
+  return { ...getMeta(), counting: countingEnabled(), topics: choices.topics, towns: choices.towns };
 });
 
 export const loadHome = createServerFn({ method: "GET" }).handler(async () => {
@@ -142,4 +144,25 @@ export const loadMember = createServerFn({ method: "GET" })
 export const loadPreferences = createServerFn({ method: "GET" }).handler(async () => {
   const { preferenceChoices } = await import("./store.server");
   return preferenceChoices();
+});
+
+export const recordHit = createServerFn({ method: "POST" })
+  .validator((input: unknown) => input)
+  .handler(async ({ data }) => {
+    const { writeHit } = await import("./traffic.server");
+    await writeHit(data);
+    return { ok: true };
+  });
+
+export const recordSearch = createServerFn({ method: "POST" })
+  .validator((input: unknown) => input)
+  .handler(async ({ data }) => {
+    const { writeSearch } = await import("./traffic.server");
+    await writeSearch(data);
+    return { ok: true };
+  });
+
+export const loadVisits = createServerFn({ method: "GET" }).handler(async () => {
+  const { readVisits } = await import("./traffic.server");
+  return readVisits();
 });

@@ -40,6 +40,7 @@ export function robotsTxt(origin) {
     "Allow: /",
     "Disallow: /settings",
     "Disallow: /watching",
+    "Disallow: /visits",
     "Crawl-delay: 11",
     "",
     `Sitemap: ${sitemap}`,
@@ -75,6 +76,7 @@ export function llmsTxt(origin) {
     "",
     "The wording on a bill is the text the state published. It is not a summary.",
     "Settings and Watching are saved in the browser. They are not part of the public record.",
+    "Visits is a tally of pages and searches. It is not a list of people, and it is not part of the public record.",
     "",
   ].join("\n");
 }
