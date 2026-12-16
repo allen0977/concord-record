@@ -222,7 +222,6 @@
 11360|Murphy|Mary||H|2067|6|27|R|PO Box 120||Francestown|NH|03043-0120|Mary.Murphy@gc.nh.gov
 11326|Bjelobrk|Marie Louise||H|2084|5|5|R|State House-House Member Mail|107 North Main Street|Concord|NH|03301|Marie.Bjelobrk@gc.nh.gov
 11461|Reardon|Tara||S||7|15|D||||NH||Tara.Reardon@gc.nh.gov
-11460|McGough|Tim||S||6|11|R|107 North Main Street|State House, Room 105-A|Concord|NH|03301|Tim.McGough@gc.nh.gov
 11895|Webber|Kurt||S||1|2|D|107 North Main Street|State House, Room 107|Concord|NH|03301|Kurt.Webber@gc.nh.gov
 11898|McLaughlin|Matthew||S||6|9|D||||NH||Matthew.McLaughlin@gc.nh.gov
 11899|Roy|Carryl||S||6|12|D||||NH||Carryl.Roy@gc.nh.gov
