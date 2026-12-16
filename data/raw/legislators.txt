@@ -20,14 +20,12 @@
 918|Southworth|Thomas|L|H|4076|9|11|D|56 Durham Road, Unit 26||Dover|NH|03820-4471|Thomas.Southworth@gc.nh.gov
 814|Varney|Peter|R. |H|2022|1|7|R|PO Box 1059||Alton|NH|03809-1059|pvarney@atsnh.com
 9404|Chandley|Shannon|E.|S||6|11|D||||NH||Shannon.Chandley@gc.nh.gov
-9406|Rosenwald|Cindy||S||6|13|D||||NH||Cindy.Rosenwald@gc.nh.gov
 904|Simpson|Alexis|H|H|6002|8|33|D|20 Main Street||Exeter|NH|03833-2438|Alexis.Simpson@gc.nh.gov
 8392|Edwards|Jess|C|H|2099|8|31|R|State House-House Member Mail|107 North Main Street|Concord|NH|03301|jess.edwards@gc.nh.gov
 926|Birdsell|Regina||S||8|19|R||||NH||Regina.Birdsell@gc.nh.gov
 35|Carson|Sharon|M.|S||8|14|R|107 North Main Street|State House, Room 120|Concord|NH|03301|Sharon.Carson@gc.nh.gov
 815|Avellani|Lino|M|H|2043|2|4|R||P.O. Box 516|Sanbornville|NH|03872-0516|lino.avellani@gc.nh.gov
 8739|Gray|James|P.|S||9|6|R|25 Capitol Street|State House Annex, Room 421I|Concord|NH|03301|James.Gray@gc.nh.gov
-8747|Innis|Daniel|E.|S||1|7|R||||NH||Daniel.Innis@gc.nh.gov
 8749|Pearson|Mark|A|H|1009|8|34|R|23 Faith Drive||Hampstead|NH|03841-2370|Mark.Pearson@gc.nh.gov
 43|Watters|David|H.|S||9|4|D|107 North State Street|State House, Room 106|Concord|NH|03301|David.Watters@gc.nh.gov
 501|Beaulieu|Jane|E.|H|3078|6|19|D|609 South Main Street||Manchester|NH|03102-5134|Jane.Beaulieu@gc.nh.gov
@@ -107,7 +105,6 @@
 9999|Turer|Eric|S|H|4024|8|6|D|33 Peabody Drive||Brentwood|NH|03833-6424|Eric.Turer@gc.nh.gov
 10692|Walsh|Lilli|M|H|3029|8|15|R|PO Box 4||Hampstead |NH|03841-0004|Lilli.Walsh@gc.nh.gov
 8613|Read|Ellen|D|H|5042|8|10|D|283 Lita Lane||Newmarket|NH|03857-2425|ellen4nh@gmail.com
-8740|Ward|Ruth||S||3|8|R||||NH||Ruth.Ward@gc.nh.gov
 8745|Gannon|Bill|M.|S||8|23|R||||NH||William.Gannon@gc.nh.gov
 10796|Mosley|Maxine||H|0|6|16|d|76 Sherburne Street||Manchester|NH|03104-5629|Maxine.Mosley@gc.nh.gov
 11041|Fracht|David||H|4046|5|16|D|PO Box 1065||Enfield|NH|03748-1065|David.fracht@gc.nh.gov 
@@ -134,7 +131,6 @@
 10678|Wood|Clayton|D|H|1015|7|13|R|State House-House Member Mail|107 North Main Street|Concord|NH|03301|Clayton.Wood@gc.nh.gov
 688|Carey|Lorrie|J.|H|3095|7|1|d|151 King Street||Boscawen|NH|03303-2107|Lorrie.Carey@gc.nh.gov
 10599|Fenton|Donovan||S||3|10|D||||NH||Donovan.Fenton@gc.nh.gov
-10698|Murphy|Keith|R.|S||6|16|R||||NH||Keith.Murphy@gc.nh.gov
 10604|Pearl|Howard||S||7|17|R||||NH||Howard.Pearl@gc.nh.gov
 10607|Abbas|Daryl||S||8|22|R||||NH||Daryl.Abbas@gc.nh.gov
 9754|Cascadden|Corinne|E|H|5031|4|7|d|1787 Hutchins Street||Berlin|NH|03570-3842|Corinne.Cascadden@gc.nh.gov
@@ -166,7 +162,6 @@
 10857|Manos|Zoe|R|H|4025|8|12|D|State House-House Member Mail|107 North Main Street|Concord|NH|03301|zoe.manos@gc.nh.gov
 10667|Mazur|Lisa|R|H|3009|6|44|R|State House-House Member Mail|107 North Main Street|Concord|NH|03301|Lisa.Mazur@gc.nh.gov
 10706|McDonnell|Valerie|E|H|2017|8|25|R|2 West Duston Road||Salem|NH|03079-1915|Valerie.McDonnell@gc.nh.gov
-10595|Lang|Timothy||S||1|2|R||||NH||Timothy.Lang@gc.nh.gov
 10288|Ming|Ben||H|3031|6|35|d|PO Box 962||Hollis|NH|03049|Ben.Ming@gc.nh.gov
 10574|Nagel|David|J|H|3109|1|6|D|PO Box 120||Gilmanton|NH|03237-0120|davidnagelmd@gmail.com
 10750|Newell|Jodi|K|H|4067|3|4|D|32 Leverette Street||Keene|NH|03431-2417|Jodi.Newell@gc.nh.gov
@@ -228,7 +223,6 @@
 11326|Bjelobrk|Marie Louise||H|2084|5|5|R|State House-House Member Mail|107 North Main Street|Concord|NH|03301|Marie.Bjelobrk@gc.nh.gov
 11461|Reardon|Tara||S||7|15|D||||NH||Tara.Reardon@gc.nh.gov
 11460|McGough|Tim||S||6|11|R|107 North Main Street|State House, Room 105-A|Concord|NH|03301|Tim.McGough@gc.nh.gov
-11462|Sullivan|Victoria||S||6|18|R||||NH||victoria.sullivan@gc.nh.gov
 11895|Webber|Kurt||S||1|2|D|107 North Main Street|State House, Room 107|Concord|NH|03301|Kurt.Webber@gc.nh.gov
 11898|McLaughlin|Matthew||S||6|9|D||||NH||Matthew.McLaughlin@gc.nh.gov
 11899|Roy|Carryl||S||6|12|D||||NH||Carryl.Roy@gc.nh.gov
