@@ -2,8 +2,9 @@
 """Read the General Court again. Keep the previous record if the new one is the wrong size.
 
 Writes into a staging folder, then replaces the live files only if the read is big enough.
-When the public dump rolls to a newer session year and drops prior years, those years are
-kept from the live record and filed beside the new session (see DECISIONS.md).
+When the public dump is current-session only and drops prior years, those years are kept
+from the live record and filed beside the dump years (see DECISIONS.md). That merge runs
+on the first rollover and on later nights while the dump stays on the same newest year.
 A failed read updates read-status.json and leaves the bills where they were.
 """
 
@@ -40,7 +41,7 @@ def accept(
     calls: int,
     old_calls: int | None,
     *,
-    session_advance: bool = False,
+    prior_years_merged: bool = False,
 ) -> str:
     bills = int(new.get("billCount") or 0)
     titled = int(new.get("titledBillCount") or 0)
@@ -48,18 +49,18 @@ def accept(
     # Empty or clearly broken dumps — never promote.
     if bills < 50 or titled < 10 or members < 150 or members > 450:
         return "The new read is the wrong size, so the previous record was kept."
-    # Mid-session floor: a full biennium dump is large. Early new-session dumps
+    # Mid-session floor: a full biennium dump is large. Current-session-only dumps
     # are small on their own; they only pass after prior years are merged in.
-    if not session_advance and (bills < 800 or titled < 400 or members < 380):
+    if not prior_years_merged and (bills < 800 or titled < 400 or members < 380):
         return "The new read is the wrong size, so the previous record was kept."
     if towns < 200:
         return "The new read is missing towns, so the previous record was kept."
     if old:
         if bills < int(old.get("billCount") or 0) * 0.85:
             return "The new read has too few bills, so the previous record was kept."
-        # Roster rebuilds when the dump moves to a new session; do not demand
-        # the old seat count until the new House file fills in.
-        if not session_advance and members < int(old.get("memberCount") or 0) * 0.9:
+        # Roster rebuilds for a new session and stays smaller early on; do not
+        # demand the old seat count while prior years are being filed beside it.
+        if not prior_years_merged and members < int(old.get("memberCount") or 0) * 0.9:
             return "The new read has too few legislators, so the previous record was kept."
     if old_calls is not None and old_calls > 50 and calls == 0:
         return "The new read dropped the roll calls, so the previous record was kept."
@@ -101,6 +102,17 @@ def bill_years(bills: list) -> set[int]:
     return years
 
 
+def year_counts(bills: list) -> dict[int, int]:
+    counts: dict[int, int] = {}
+    for bill in bills:
+        try:
+            year = int(bill["year"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        counts[year] = counts.get(year, 0) + 1
+    return counts
+
+
 def year_from_bill_id(bill_id: str) -> int | None:
     head = str(bill_id).split("-", 1)[0]
     if head.isdigit():
@@ -110,6 +122,32 @@ def year_from_bill_id(bill_id: str) -> int | None:
 
 def call_year(call_id: str) -> int | None:
     return year_from_bill_id(call_id)
+
+
+def prior_years_to_keep(
+    staging_years: set[int],
+    live_years: set[int],
+    staging_counts: dict[int, int],
+    live_counts: dict[int, int],
+) -> set[int] | None:
+    """Years to keep from live when the dump omits them.
+
+    Returns None when there is nothing to merge, or when a shared year shrank
+    hard enough that the dump looks truncated (leave staging alone for accept).
+    """
+    if not staging_years or not live_years:
+        return None
+    keep = live_years - staging_years
+    if not keep:
+        return None
+    # Shared years must not collapse — that is a bad current-session read, not
+    # the normal "dump is current session only" shape.
+    for year in staging_years & live_years:
+        live_n = live_counts.get(year, 0)
+        staging_n = staging_counts.get(year, 0)
+        if live_n > 50 and staging_n < live_n * 0.85:
+            return None
+    return keep
 
 
 def relink_members(members: list, bills: list) -> list:
@@ -130,9 +168,10 @@ def relink_members(members: list, bills: list) -> list:
 
 
 def merge_prior_sessions() -> bool:
-    """Keep live bills (and related rows) for years the new dump no longer ships.
+    """Keep live bills (and related rows) for years the dump no longer ships.
 
-    Returns True when the dump advanced and prior years were folded into staging.
+    Returns True when prior years were folded into staging (first rollover or
+    any later night while the dump stays current-session only).
     """
     if not (LIVE / "bills.json").exists() or not (STAGING / "bills.json").exists():
         return False
@@ -144,20 +183,18 @@ def merge_prior_sessions() -> bool:
 
     staging_years = bill_years(staging_bills)
     live_years = bill_years(live_bills)
-    if not staging_years or not live_years:
-        return False
-
-    keep_years = live_years - staging_years
+    keep_years = prior_years_to_keep(
+        staging_years,
+        live_years,
+        year_counts(staging_bills),
+        year_counts(live_bills),
+    )
     if not keep_years:
-        return False
-    if max(staging_years) <= max(live_years):
-        # Same or older max year with missing years looks like a truncated dump,
-        # not a session rollover. Leave staging alone so accept() refuses it.
         return False
 
     print(
-        f"session advance: dump years {sorted(staging_years)}; "
-        f"keeping live years {sorted(keep_years)}"
+        f"keeping prior years from live: dump years {sorted(staging_years)}; "
+        f"keeping {sorted(keep_years)}"
     )
 
     kept_bills = [bill for bill in live_bills if int(bill.get("year") or 0) in keep_years]
@@ -213,7 +250,11 @@ def merge_prior_sessions() -> bool:
                 merged_calls.append(call)
         staging_ballots = list(staging_roll.get("ballots") or [])
         live_ballots = list(live_roll.get("ballots") or [])
-        kept_call_ids = {call.get("id") for call in merged_calls if year_from_bill_id(str(call.get("id") or "")) in keep_years}
+        kept_call_ids = {
+            call.get("id")
+            for call in merged_calls
+            if year_from_bill_id(str(call.get("id") or "")) in keep_years
+        }
         staging_ballot_keys = {(row[0], row[1]) for row in staging_ballots if isinstance(row, list) and len(row) >= 2}
         merged_ballots = list(staging_ballots)
         for row in live_ballots:
@@ -318,13 +359,13 @@ def main() -> int:
         write_status(False, "The read did not finish, so the previous record was kept.", success)
         return ran.returncode or 1
     try:
-        session_advance = merge_prior_sessions()
+        prior_years_merged = merge_prior_sessions()
         new, towns, calls = counts(STAGING)
         old = json.loads((LIVE / "meta.json").read_text(encoding="utf-8")) if (LIVE / "meta.json").exists() else None
         old_calls = None
         if (LIVE / "rollcalls.json").exists():
             old_calls = len(json.loads((LIVE / "rollcalls.json").read_text(encoding="utf-8")).get("calls") or [])
-        reason = accept(new, old, towns, calls, old_calls, session_advance=session_advance)
+        reason = accept(new, old, towns, calls, old_calls, prior_years_merged=prior_years_merged)
     except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError):
         reason = "The new read could not be counted, so the previous record was kept."
     if reason:
@@ -356,7 +397,7 @@ if __name__ == "__main__":
             )
             == ""
         )
-        # Session advance: smaller new roster is allowed; empty bills are not.
+        # Prior years merged: smaller new roster is allowed; empty bills are not.
         assert (
             accept(
                 {"billCount": 2360, "titledBillCount": 1500, "memberCount": 237},
@@ -364,7 +405,7 @@ if __name__ == "__main__":
                 259,
                 419,
                 419,
-                session_advance=True,
+                prior_years_merged=True,
             )
             == ""
         )
@@ -374,7 +415,7 @@ if __name__ == "__main__":
             259,
             419,
             419,
-            session_advance=True,
+            prior_years_merged=True,
         ).startswith("The new read has too few")
         assert accept(
             {"billCount": 20, "titledBillCount": 5, "memberCount": 237},
@@ -382,8 +423,21 @@ if __name__ == "__main__":
             259,
             0,
             None,
-            session_advance=True,
+            prior_years_merged=True,
         )
+        # Same max year as live: still keep prior years the dump omits.
+        assert prior_years_to_keep({2027}, {2025, 2026, 2027}, {2027: 132}, {2025: 847, 2026: 1387, 2027: 132}) == {
+            2025,
+            2026,
+        }
+        # First rollover (dump newer than live max) still merges.
+        assert prior_years_to_keep({2027}, {2025, 2026}, {2027: 132}, {2025: 847, 2026: 1387}) == {2025, 2026}
+        # Truncated current session: shared year shrank — do not merge.
+        assert (
+            prior_years_to_keep({2027}, {2025, 2026, 2027}, {2027: 40}, {2025: 847, 2026: 1387, 2027: 132}) is None
+        )
+        # Full dump covering live years: nothing to keep.
+        assert prior_years_to_keep({2025, 2026}, {2025, 2026}, {2025: 847, 2026: 1387}, {2025: 847, 2026: 1387}) is None
         print("ok")
     else:
         sys.exit(main())
