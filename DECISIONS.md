@@ -4,11 +4,17 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-18 — A current-session dump keeps prior years every night
+
+After the first 2027 merge, live already had 2025, 2026, and 2027. The next nightly dump was still 2027-only. The merge had required the dump's newest year to be newer than live's, so it skipped, and the size gate refused the thin read again.
+
+The dump is always the current session only. Whenever it omits years the live record already holds, those years stay on file beside the dump years — on the first rollover and on later nights with the same newest year. A shared year that shrinks hard is treated as a truncated dump and is refused without merging. Empty dumps are still refused. Mid-session floors stay for a full multi-year dump with nothing to merge.
+
 ## 2026-12-17 — A new session dump keeps the years it dropped
 
 The General Court `dynamicdatadump` is the current session only. When it rolled from 2025/2026 to early 2027, the nightly read saw about 132 bills and about 237 legislators and the size gate refused it. That refusal was right: replacing the live record with the thin dump would have erased 2025 and 2026.
 
-The refresh still refuses an empty or mid-session truncated dump. When the dump's newest year is newer than the live record's newest year, prior years that are missing from the dump are kept from the live files and filed beside the new session. The new roster is taken from the dump even while it is still filling in. Towns and a shrunken subject list still fall back to the last good file. Mid-session floors (about 800 bills, 380 legislators) stay for ordinary nights. A session-advance read may promote a smaller roster once the prior years are merged and the bill count did not shrink.
+The refresh still refuses an empty or mid-session truncated dump. Prior years missing from the dump are kept from the live files and filed beside the dump years. The new roster is taken from the dump even while it is still filling in. Towns and a shrunken subject list still fall back to the last good file. Mid-session floors (about 800 bills, 380 legislators) stay for ordinary nights when nothing was merged. A read that merged prior years may promote a smaller roster once the bill count did not shrink.
 
 ## 2026-12-09 — Visits are counted, and the count is not a person
 
