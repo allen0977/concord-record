@@ -4,6 +4,12 @@ Newest first. When you change one of these, add a new entry. Do not silently rew
 
 The date is when the choice was made in this project, not the legislative date of a bill.
 
+## 2026-12-17 — A new session dump keeps the years it dropped
+
+The General Court `dynamicdatadump` is the current session only. When it rolled from 2025/2026 to early 2027, the nightly read saw about 132 bills and about 237 legislators and the size gate refused it. That refusal was right: replacing the live record with the thin dump would have erased 2025 and 2026.
+
+The refresh still refuses an empty or mid-session truncated dump. When the dump's newest year is newer than the live record's newest year, prior years that are missing from the dump are kept from the live files and filed beside the new session. The new roster is taken from the dump even while it is still filling in. Towns and a shrunken subject list still fall back to the last good file. Mid-session floors (about 800 bills, 380 legislators) stay for ordinary nights. A session-advance read may promote a smaller roster once the prior years are merged and the bill count did not shrink.
+
 ## 2026-12-09 — Visits are counted, and the count is not a person
 
 Phase 5 is built. A page view on the published host increments `hits`. A search is classified in the browser as a bill number, a topic, a town, other words, or withheld, then held in `sessionStorage` only until the next page so a navigation does not drop it. That key is not a cookie. An email, a phone number, and a street address are withheld and the text is not sent. `/visits` reads the last 28 days and is not in the menu. `robots.txt` disallows it. The preview does not write. The published host writes only when `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` are set in its environment. Those values are not in the repo.
