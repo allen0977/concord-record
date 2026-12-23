@@ -144,7 +144,7 @@
 11728|Marshall|Jim|J|H|3040|8|13|D|32 Kingsbury Street||Derry|NH|03038-1653|Jim.Marshall@gc.nh.gov
 11729|Provencher|David||H|4065|8|13|D|26 Miltimore Road||Derry|NH|03038-4443|David.Provencher@gc.nh.gov
 11730|Trow|Kristine|M|H|2046|8|13|D|15 Lawrence Street||Derry|NH|03038-2261|Kristine.Trow@gc.nh.gov
-11731|Paone|Paul|C|H|2064|8|14|D|7 Webster Landing Road||Kingston|NH|03848-3643|Paul.Paone@gc.nh.gov
+11731|Paone|Paul|C|H|4044|8|14|D|7 Webster Landing Road||Kingston|NH|03848-3643|Paul.Paone@gc.nh.gov
 11732|Cooper|Jane||H|3046|8|16|D|73 Winterwood Drive||Londonderry|NH|03053-3394|Jane.Cooper@gc.nh.gov
 11733|Cote|Bob|J|H|2085|8|16|D|50 Woodmont Avenue Unit D308||Londonderry|NH|03053-1441|Bob.Cote@gc.nh.gov
 11734|Fernandez|Isaac||H|3069|8|16|D|PO Box 144||Londonderry|NH|03053-0144|Isaac.Fernandez@gc.nh.gov
@@ -309,7 +309,7 @@
 11763|Chouinard|Samuel||H|2059|9|15|D|13 Rogers Street||Dover|NH|03820-3504|Samuel.Chouinard@gc.nh.gov
 11765|King|Jonathan|J|H|3084|9|19|D|88 Rochester Hill Road||Rochester|NH|03867-3318|Jonathan.King@gc.nh.gov
 11766|McIsaac|Justin||H|3036|9|19|D|68 Pine Street||Rochester|NH|03867-2521|Justin.McIsaac@gc.nh.gov
-11767|Paul|Nick|D|H|3031|9|19|D|PO Box 7018||Rochester|NH|03839-9996|Nick.Paul@gc.nh.gov
+11767|Paul|Nick||H|3031|9|19|D|PO Box 7018||Rochester|NH|03839-9996|Nick.Paul@gc.nh.gov
 11772|Thackaberry|Judith|M|H|3096|10|5|D|93 Ryder Corner Road||Sunapee|NH|03782-2815|Judith.Thackaberry@gc.nh.gov
 11773|Cogswell|Chris|F|H|3070|10|6|D|PO Box 33||Claremont|NH|03743-0033|Chris.Cogswell@gc.nh.gov
 11774|Gosselin|Lisa|R|H|1031|10|6|D|79 Durham Avenue||Claremont|NH|03743-5711|Lisa.Gosselin@gc.nh.gov
@@ -371,7 +371,7 @@
 11234|Martins|Germano|Mendes|H|3098|7|10|D|17 Stevens Drive||Hooksett|NH|03106-1684|Germano.Martins@gc.nh.gov
 11235|Bricchi|Tracy|Anne|H|2030|7|15|D|146 Village Street||Penacook|NH|03303-1960|Tracy.Bricchi@gc.nh.gov
 11237|Walker|Phillip|James|H|2074|7|27|D|State House-House Member Mail|107 North Main Street|Concord|NH|03301|Phillip.Walker@gc.nh.gov
-11240|Sanderson|Pamela||H|2088|8|1|D|132 Old Turnpike Road||Nothwood|NH|03261-3712|Pamela.Sanderson@gc.nh.gov
+11240|Sanderson|Pamela||H|2088|8|1|D|132 Old Turnpike Road||Northwood|NH|03261-3712|Pamela.Sanderson@gc.nh.gov
 10980|Thibault|James|R|H|4080|7|25|R|57 Freedom Drive||Franklin|NH|03235-1245|James.Thibault@gc.nh.gov
 11394|Ford|Mary|J|H|5032|8|3|R|67 Chester Street||Chester|NH|03036-4308|Mary.Ford@gc.nh.gov
 11395|Bennett|Cindy|Lynn|H|5029|8|4|R|101 Langford Road||Raymond|NH|03077-1709|Cindy.Bennett@gc.nh.gov
