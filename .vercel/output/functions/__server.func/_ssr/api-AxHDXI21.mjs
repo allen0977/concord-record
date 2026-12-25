@@ -1,6 +1,6 @@
 import { n as TSS_SERVER_FUNCTION, t as createServerFn } from "./ssr.mjs";
 import { i as normalizeYear, t as asQuery } from "./session-CQjkjCdw.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/api-9rzrWaAe.js
+//#region node_modules/.nitro/vite/services/ssr/assets/api-AxHDXI21.js
 var createServerRpc = (serverFnMeta, splitImportFn) => {
 	const url = "/_serverFn/" + serverFnMeta.id;
 	return Object.assign(splitImportFn, {
@@ -45,7 +45,7 @@ var loadWatched_createServerFn_handler = createServerRpc({
 	filename: "src/lib/legislature/api.ts"
 }, (opts) => loadWatched.__executeServer(opts));
 var loadWatched = createServerFn({ method: "GET" }).validator((ids) => Array.isArray(ids) ? ids.filter((id) => typeof id === "string").map((id) => id.slice(0, 40)).slice(0, 40) : []).handler(loadWatched_createServerFn_handler, async ({ data }) => {
-	const { watchedBills } = await import("./store.server-CfWqjtfZ.mjs");
+	const { watchedBills } = await import("./store.server-DjQKIYOe.mjs");
 	return watchedBills(data);
 });
 var loadTown_createServerFn_handler = createServerRpc({
@@ -54,7 +54,7 @@ var loadTown_createServerFn_handler = createServerRpc({
 	filename: "src/lib/legislature/api.ts"
 }, (opts) => loadTown.__executeServer(opts));
 var loadTown = createServerFn({ method: "GET" }).validator((town) => typeof town === "string" ? town.slice(0, 80) : "").handler(loadTown_createServerFn_handler, async ({ data }) => {
-	const { lookupTown } = await import("./store.server-CfWqjtfZ.mjs");
+	const { lookupTown } = await import("./store.server-DjQKIYOe.mjs");
 	return lookupTown(data);
 });
 var loadMeta_createServerFn_handler = createServerRpc({
@@ -63,7 +63,7 @@ var loadMeta_createServerFn_handler = createServerRpc({
 	filename: "src/lib/legislature/api.ts"
 }, (opts) => loadMeta.__executeServer(opts));
 var loadMeta = createServerFn({ method: "GET" }).handler(loadMeta_createServerFn_handler, async () => {
-	const { getMeta, preferenceChoices } = await import("./store.server-CfWqjtfZ.mjs");
+	const { getMeta, preferenceChoices } = await import("./store.server-DjQKIYOe.mjs");
 	const { countingEnabled } = await import("./traffic.server-Ikaa7CUg.mjs");
 	const choices = preferenceChoices();
 	return {
@@ -79,7 +79,7 @@ var loadHome_createServerFn_handler = createServerRpc({
 	filename: "src/lib/legislature/api.ts"
 }, (opts) => loadHome.__executeServer(opts));
 var loadHome = createServerFn({ method: "GET" }).handler(loadHome_createServerFn_handler, async () => {
-	const { getHome } = await import("./store.server-CfWqjtfZ.mjs");
+	const { getHome } = await import("./store.server-DjQKIYOe.mjs");
 	return getHome();
 });
 var loadBills_createServerFn_handler = createServerRpc({
@@ -88,7 +88,7 @@ var loadBills_createServerFn_handler = createServerRpc({
 	filename: "src/lib/legislature/api.ts"
 }, (opts) => loadBills.__executeServer(opts));
 var loadBills = createServerFn({ method: "GET" }).validator(billSearch).handler(loadBills_createServerFn_handler, async ({ data }) => {
-	const { searchBills } = await import("./store.server-CfWqjtfZ.mjs");
+	const { searchBills } = await import("./store.server-DjQKIYOe.mjs");
 	return searchBills(data);
 });
 var loadBill_createServerFn_handler = createServerRpc({
@@ -97,7 +97,7 @@ var loadBill_createServerFn_handler = createServerRpc({
 	filename: "src/lib/legislature/api.ts"
 }, (opts) => loadBill.__executeServer(opts));
 var loadBill = createServerFn({ method: "GET" }).validator((id) => id).handler(loadBill_createServerFn_handler, async ({ data }) => {
-	const { getBill } = await import("./store.server-CfWqjtfZ.mjs");
+	const { getBill } = await import("./store.server-DjQKIYOe.mjs");
 	return getBill(data);
 });
 var loadDesk_createServerFn_handler = createServerRpc({
@@ -106,7 +106,7 @@ var loadDesk_createServerFn_handler = createServerRpc({
 	filename: "src/lib/legislature/api.ts"
 }, (opts) => loadDesk.__executeServer(opts));
 var loadDesk = createServerFn({ method: "GET" }).handler(loadDesk_createServerFn_handler, async () => {
-	const { getDesk } = await import("./store.server-CfWqjtfZ.mjs");
+	const { getDesk } = await import("./store.server-DjQKIYOe.mjs");
 	return getDesk();
 });
 var loadCommittee_createServerFn_handler = createServerRpc({
@@ -115,7 +115,7 @@ var loadCommittee_createServerFn_handler = createServerRpc({
 	filename: "src/lib/legislature/api.ts"
 }, (opts) => loadCommittee.__executeServer(opts));
 var loadCommittee = createServerFn({ method: "GET" }).validator((code) => code).handler(loadCommittee_createServerFn_handler, async ({ data }) => {
-	const { getCommittee } = await import("./store.server-CfWqjtfZ.mjs");
+	const { getCommittee } = await import("./store.server-DjQKIYOe.mjs");
 	return getCommittee(data);
 });
 var loadStatute_createServerFn_handler = createServerRpc({
@@ -124,7 +124,7 @@ var loadStatute_createServerFn_handler = createServerRpc({
 	filename: "src/lib/legislature/api.ts"
 }, (opts) => loadStatute.__executeServer(opts));
 var loadStatute = createServerFn({ method: "GET" }).validator((chapter) => chapter).handler(loadStatute_createServerFn_handler, async ({ data }) => {
-	const { getStatute } = await import("./store.server-CfWqjtfZ.mjs");
+	const { getStatute } = await import("./store.server-DjQKIYOe.mjs");
 	return getStatute(data);
 });
 var loadSchedule_createServerFn_handler = createServerRpc({
@@ -133,7 +133,7 @@ var loadSchedule_createServerFn_handler = createServerRpc({
 	filename: "src/lib/legislature/api.ts"
 }, (opts) => loadSchedule.__executeServer(opts));
 var loadSchedule = createServerFn({ method: "GET" }).handler(loadSchedule_createServerFn_handler, async () => {
-	const { getSchedule } = await import("./store.server-CfWqjtfZ.mjs");
+	const { getSchedule } = await import("./store.server-DjQKIYOe.mjs");
 	return getSchedule();
 });
 var loadHearings_createServerFn_handler = createServerRpc({
@@ -142,7 +142,7 @@ var loadHearings_createServerFn_handler = createServerRpc({
 	filename: "src/lib/legislature/api.ts"
 }, (opts) => loadHearings.__executeServer(opts));
 var loadHearings = createServerFn({ method: "GET" }).validator(hearingSearch).handler(loadHearings_createServerFn_handler, async ({ data }) => {
-	const { searchHearings } = await import("./store.server-CfWqjtfZ.mjs");
+	const { searchHearings } = await import("./store.server-DjQKIYOe.mjs");
 	return searchHearings(data);
 });
 var loadUpcoming_createServerFn_handler = createServerRpc({
@@ -151,7 +151,7 @@ var loadUpcoming_createServerFn_handler = createServerRpc({
 	filename: "src/lib/legislature/api.ts"
 }, (opts) => loadUpcoming.__executeServer(opts));
 var loadUpcoming = createServerFn({ method: "GET" }).handler(loadUpcoming_createServerFn_handler, async () => {
-	const { getUpcoming } = await import("./store.server-CfWqjtfZ.mjs");
+	const { getUpcoming } = await import("./store.server-DjQKIYOe.mjs");
 	return getUpcoming();
 });
 var loadWeek_createServerFn_handler = createServerRpc({
@@ -160,7 +160,7 @@ var loadWeek_createServerFn_handler = createServerRpc({
 	filename: "src/lib/legislature/api.ts"
 }, (opts) => loadWeek.__executeServer(opts));
 var loadWeek = createServerFn({ method: "GET" }).handler(loadWeek_createServerFn_handler, async () => {
-	const { getWeek } = await import("./store.server-CfWqjtfZ.mjs");
+	const { getWeek } = await import("./store.server-DjQKIYOe.mjs");
 	return getWeek();
 });
 var loadMembers_createServerFn_handler = createServerRpc({
@@ -180,7 +180,7 @@ var loadMembers = createServerFn({ method: "GET" }).validator((input) => {
 		page: Number.isFinite(page) && page > 0 ? Math.floor(page) : 1
 	};
 }).handler(loadMembers_createServerFn_handler, async ({ data }) => {
-	const { searchMembers } = await import("./store.server-CfWqjtfZ.mjs");
+	const { searchMembers } = await import("./store.server-DjQKIYOe.mjs");
 	return searchMembers(data);
 });
 var loadMember_createServerFn_handler = createServerRpc({
@@ -189,7 +189,7 @@ var loadMember_createServerFn_handler = createServerRpc({
 	filename: "src/lib/legislature/api.ts"
 }, (opts) => loadMember.__executeServer(opts));
 var loadMember = createServerFn({ method: "GET" }).validator((id) => id).handler(loadMember_createServerFn_handler, async ({ data }) => {
-	const { getMember } = await import("./store.server-CfWqjtfZ.mjs");
+	const { getMember } = await import("./store.server-DjQKIYOe.mjs");
 	return getMember(data);
 });
 var loadPreferences_createServerFn_handler = createServerRpc({
@@ -198,7 +198,7 @@ var loadPreferences_createServerFn_handler = createServerRpc({
 	filename: "src/lib/legislature/api.ts"
 }, (opts) => loadPreferences.__executeServer(opts));
 var loadPreferences = createServerFn({ method: "GET" }).handler(loadPreferences_createServerFn_handler, async () => {
-	const { preferenceChoices } = await import("./store.server-CfWqjtfZ.mjs");
+	const { preferenceChoices } = await import("./store.server-DjQKIYOe.mjs");
 	return preferenceChoices();
 });
 var recordHit_createServerFn_handler = createServerRpc({
