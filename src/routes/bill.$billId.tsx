@@ -280,7 +280,7 @@ function BillPage() {
                     <div className="min-w-0">
                       <p className="flex flex-wrap items-center gap-2">
                         {sponsor.linked ? (
-                          <Link to="/member/$personId" params={{ personId: sponsor.id }} className="font-medium text-accent">
+                          <Link to="/member/$personId" params={{ personId: sponsor.id }} search={{ life: "" }} className="font-medium text-accent">
                             {sponsor.name}
                           </Link>
                         ) : (

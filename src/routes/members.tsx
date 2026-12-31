@@ -120,7 +120,7 @@ function MembersPage() {
             const place = [member.county, member.district ? `District ${member.district}` : ""].filter(Boolean).join(" · ");
             return (
               <li key={member.id}>
-                <Link to="/member/$personId" params={{ personId: member.id }} className="flex items-start justify-between gap-3 px-4 py-3 hover:bg-chip/70">
+                <Link to="/member/$personId" params={{ personId: member.id }} search={{ life: "" }} className="flex items-start justify-between gap-3 px-4 py-3 hover:bg-chip/70">
                   <span className="min-w-0">
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="font-medium">{member.name}</span>
@@ -326,7 +326,7 @@ function HouseDistrictNote({ districts, town }: { districts: string[]; town: str
 
 function TownPersonRow({ person, role }: { person: TownPerson; role: string }) {
   const name = person.memberId ? (
-    <Link to="/member/$personId" params={{ personId: person.memberId }} className="font-medium text-ink hover:text-accent">
+    <Link to="/member/$personId" params={{ personId: person.memberId }} search={{ life: "" }} className="font-medium text-ink hover:text-accent">
       {person.name}
     </Link>
   ) : (

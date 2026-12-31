@@ -137,7 +137,7 @@ function CommitteePage() {
           <ul className="mt-3 divide-y divide-line overflow-hidden rounded-md border border-line bg-raised shadow-[0_1px_2px_rgba(28,25,22,0.05)]">
             {committee.members.map((person) => (
               <li key={person.id} className="flex flex-wrap items-center gap-2 px-4 py-3">
-                <Link to="/member/$personId" params={{ personId: person.id }} className="font-medium text-accent">
+                <Link to="/member/$personId" params={{ personId: person.id }} search={{ life: "" }} className="font-medium text-accent">
                   {person.name}
                 </Link>
                 <SideMark side={person.party} />

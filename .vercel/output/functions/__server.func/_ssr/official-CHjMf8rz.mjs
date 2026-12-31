@@ -1,6 +1,6 @@
 import { C as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { S as WHO_IS_MY_SENATOR, _ as SENATE_CALENDAR, a as CHAPTERED, c as CONFERENCE, f as HOUSE_TESTIMONY, g as RSA_HOME, h as LSR_2027, i as CALENDAR_SUBSCRIBE, l as CONSTITUTION, m as HOW_TO_READ, n as AMENDED_BY_HOUSE, p as HOUSE_VIDEO, r as AMENDED_BY_SENATE, t as ADMIN_RULES, u as HOUSE_CALENDAR, x as VOTING_RECORDS, y as SENATE_VIDEO } from "./civic-Cg2QFGj-.mjs";
-import { C as Offsite, T as PageIntro, Y as sectionClass, w as OnThisPage } from "./router-BBM4HIiZ.mjs";
+import { C as Offsite, T as PageIntro, Y as sectionClass, w as OnThisPage } from "./router-C4P5IQbe.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/official-CHjMf8rz.js
 var import_jsx_runtime = require_jsx_runtime();
 var GROUPS = [

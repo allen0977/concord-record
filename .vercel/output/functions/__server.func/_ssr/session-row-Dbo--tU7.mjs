@@ -1,5 +1,5 @@
 import { C as require_jsx_runtime, b as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { M as SideMark, g as BillNumber, v as ChamberWord } from "./router-BBM4HIiZ.mjs";
+import { M as SideMark, g as BillNumber, v as ChamberWord } from "./router-C4P5IQbe.mjs";
 import { n as TopicChips } from "./bill-row-BARPKejt.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/session-row-Dbo--tU7.js
 var import_jsx_runtime = require_jsx_runtime();
