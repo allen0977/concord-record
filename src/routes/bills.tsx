@@ -102,8 +102,9 @@ function BillFilters({
   const groups = chamber === "H" ? ["House"] : chamber === "S" ? ["Senate"] : ["House", "Senate"];
 
   function changeChamber(next: string) {
-    setChamber(next);
-    setCommittee((current) => keptCommittee(facets.committees, next, current));
+    const chamber = next === "H" || next === "S" ? next : "";
+    setChamber(chamber);
+    setCommittee((current) => keptCommittee(facets.committees, chamber, current));
   }
 
   return (

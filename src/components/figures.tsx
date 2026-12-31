@@ -7,7 +7,7 @@ const RING = 2 * Math.PI * 40;
 const billSearch = {
   q: "",
   topic: "",
-  chamber: "",
+  chamber: "" as const,
   status: "",
   committee: "",
   sort: "recent" as const,

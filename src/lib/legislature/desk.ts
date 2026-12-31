@@ -27,7 +27,7 @@ export function deskExit(generalCode: string, lines: { at: string; text: string 
   let left: { kind: DeskExit; at: string } | null = null;
   for (const line of lines) {
     const low = line.text.toLowerCase();
-    const at = line.at || left?.at || "";
+    const at: string = line.at || left?.at || "";
     if (/signed by (the )?governor/.test(low)) left = { kind: "signed", at: line.at || at };
     else if (/veto overridden/.test(low)) left = { kind: "override", at: line.at || at };
     else if (/law without signature/.test(low)) left = { kind: "unsigned", at: line.at || at };

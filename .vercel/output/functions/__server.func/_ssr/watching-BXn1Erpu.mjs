@@ -1,7 +1,7 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { C as require_jsx_runtime, Z as require_react, b as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { b as SUBSCRIBE } from "./civic-Cg2QFGj-.mjs";
-import { C as Offsite, T as PageIntro, U as loadWatched, V as lifeClass, Y as sectionClass, g as BillNumber } from "./router-BBM4HIiZ.mjs";
+import { C as Offsite, T as PageIntro, U as loadWatched, V as lifeClass, Y as sectionClass, g as BillNumber } from "./router-C4P5IQbe.mjs";
 import { n as readWatch, r as writeWatch, t as moved } from "./watch-DZOYnQQG.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/watching-BXn1Erpu.js
 var import_react = /* @__PURE__ */ __toESM(require_react());

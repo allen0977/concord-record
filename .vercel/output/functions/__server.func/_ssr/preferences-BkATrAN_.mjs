@@ -1,6 +1,6 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { C as require_jsx_runtime, Z as require_react, b as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { B as focusLabel, I as billsSearchFor, K as readFocus, Z as writeHomeTown, q as readHomeTown } from "./router-BBM4HIiZ.mjs";
+import { B as focusLabel, I as billsSearchFor, K as readFocus, Z as writeHomeTown, q as readHomeTown } from "./router-C4P5IQbe.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/preferences-BkATrAN_.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();

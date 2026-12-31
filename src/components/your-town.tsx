@@ -122,7 +122,7 @@ export function YourTown({ votes }: { votes: Vote[] }) {
                 <li key={`${person.role}-${person.name}`} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2">
                   <span className="flex flex-wrap items-center gap-2">
                     {person.memberId ? (
-                      <Link to="/member/$personId" params={{ personId: person.memberId }} className="font-medium text-ink hover:text-accent">
+                      <Link to="/member/$personId" params={{ personId: person.memberId }} search={{ life: "" }} className="font-medium text-ink hover:text-accent">
                         {person.name}
                       </Link>
                     ) : (

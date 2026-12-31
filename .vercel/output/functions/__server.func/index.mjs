@@ -25,6 +25,7 @@ var PAGES = [
 	["/desk", "daily"],
 	["/official", "monthly"]
 ];
+/** @param {unknown} value */
 function xmlEscape(value) {
 	const amp = "&amp;";
 	const lt = "&lt;";
@@ -37,11 +38,16 @@ function xmlEscape(value) {
 		return quot;
 	});
 }
+/**
+* @param {unknown} host
+* @param {unknown} proto
+*/
 function originFromHost(host, proto) {
 	const name = String(host || "").split(",")[0].trim();
 	if (!name) return "";
 	return `${String(proto || "https").split(",")[0].trim() || "https"}://${name}`.replace(/\/$/, "");
 }
+/** @param {string} origin */
 function robotsTxt(origin) {
 	return [
 		"User-agent: AhrefsBot",
@@ -58,6 +64,7 @@ function robotsTxt(origin) {
 		""
 	].join("\n");
 }
+/** @param {string} origin */
 function llmsTxt(origin) {
 	const root = origin || "";
 	return [
@@ -90,6 +97,11 @@ function llmsTxt(origin) {
 		""
 	].join("\n");
 }
+/**
+* @param {string} origin
+* @param {{ id?: unknown; lastAction?: unknown; houseCommittee?: unknown; senateCommittee?: unknown; currentCommittee?: unknown }[]} bills
+* @param {{ id?: unknown }[]} members
+*/
 function sitemapXml(origin, bills, members) {
 	const root = origin || "";
 	const urls = [];
@@ -125,6 +137,12 @@ function sitemapXml(origin, bills, members) {
 		return `<url><loc>${xmlEscape(url.loc)}</loc>${last}${freq}</url>`;
 	}).join("")}</urlset>`;
 }
+/**
+* @param {string} path
+* @param {string} origin
+* @param {{ id?: unknown; lastAction?: unknown; houseCommittee?: unknown; senateCommittee?: unknown; currentCommittee?: unknown }[]} bills
+* @param {{ id?: unknown }[]} members
+*/
 function discoverBody(path, origin, bills, members) {
 	if (path === "/robots.txt") return {
 		type: "text/plain; charset=utf-8",

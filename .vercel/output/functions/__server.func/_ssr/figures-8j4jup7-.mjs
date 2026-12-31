@@ -1,5 +1,5 @@
 import { C as require_jsx_runtime, b as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { Y as sectionClass } from "./router-BBM4HIiZ.mjs";
+import { Y as sectionClass } from "./router-C4P5IQbe.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/figures-8j4jup7-.js
 var import_jsx_runtime = require_jsx_runtime();
 var RING = 2 * Math.PI * 40;

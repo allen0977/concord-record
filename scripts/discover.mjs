@@ -10,6 +10,7 @@ const PAGES = [
   ["/official", "monthly"],
 ];
 
+/** @param {unknown} value */
 export function xmlEscape(value) {
   const amp = "&" + "amp;";
   const lt = "&" + "lt;";
@@ -23,6 +24,10 @@ export function xmlEscape(value) {
   });
 }
 
+/**
+ * @param {unknown} host
+ * @param {unknown} proto
+ */
 export function originFromHost(host, proto) {
   const name = String(host || "").split(",")[0].trim();
   if (!name) return "";
@@ -30,6 +35,7 @@ export function originFromHost(host, proto) {
   return `${scheme}://${name}`.replace(/\/$/, "");
 }
 
+/** @param {string} origin */
 export function robotsTxt(origin) {
   const sitemap = origin ? `${origin}/sitemap.xml` : "/sitemap.xml";
   return [
@@ -48,6 +54,7 @@ export function robotsTxt(origin) {
   ].join("\n");
 }
 
+/** @param {string} origin */
 export function llmsTxt(origin) {
   const root = origin || "";
   return [
@@ -81,6 +88,11 @@ export function llmsTxt(origin) {
   ].join("\n");
 }
 
+/**
+ * @param {string} origin
+ * @param {{ id?: unknown; lastAction?: unknown; houseCommittee?: unknown; senateCommittee?: unknown; currentCommittee?: unknown }[]} bills
+ * @param {{ id?: unknown }[]} members
+ */
 export function sitemapXml(origin, bills, members) {
   const root = origin || "";
   const urls = [];
@@ -115,6 +127,12 @@ export function sitemapXml(origin, bills, members) {
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${body}</urlset>`;
 }
 
+/**
+ * @param {string} path
+ * @param {string} origin
+ * @param {{ id?: unknown; lastAction?: unknown; houseCommittee?: unknown; senateCommittee?: unknown; currentCommittee?: unknown }[]} bills
+ * @param {{ id?: unknown }[]} members
+ */
 export function discoverBody(path, origin, bills, members) {
   if (path === "/robots.txt") return { type: "text/plain; charset=utf-8", body: robotsTxt(origin) };
   if (path === "/llms.txt") return { type: "text/plain; charset=utf-8", body: llmsTxt(origin) };

@@ -36,7 +36,7 @@ export type MemberVote = {
 
 function PersonName({ person }: { person: Person }) {
   const name = person.linked ? (
-    <Link to="/member/$personId" params={{ personId: person.id }} className="font-medium text-ink hover:text-accent">
+    <Link to="/member/$personId" params={{ personId: person.id }} search={{ life: "" }} className="font-medium text-ink hover:text-accent">
       {person.name}
     </Link>
   ) : (
